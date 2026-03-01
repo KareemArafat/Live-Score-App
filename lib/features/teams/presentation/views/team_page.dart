@@ -47,7 +47,7 @@ class TeamPage extends StatelessWidget {
             CustomAppBar(),
             TeamPageTitle(team: team),
             Expanded(
-              child: TeamTabBar(teamId: team.teamId, leagueId: team.leagueId),
+              child: TeamTabBar(teamId: team.teamId, leagueId: team.leagueId!),
             ),
           ],
         ),

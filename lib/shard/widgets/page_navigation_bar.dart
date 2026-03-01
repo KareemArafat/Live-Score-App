@@ -4,9 +4,9 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
-import 'package:live_score_app/features/day_matches/presentation/views/day_matches_page.dart';
-import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
-import 'package:live_score_app/features/fav_teams/presentation/views/fav_page.dart';
+import 'package:live_score_app/features/day%20matches/presentation/views/day_matches_page.dart';
+import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
+import 'package:live_score_app/features/fav%20teams/presentation/views/fav_page.dart';
 import 'package:live_score_app/features/leagues/presentation/views/all_leagues_page.dart';
 
 class PageNavigationBar extends StatefulWidget {

@@ -20,6 +20,8 @@ abstract class ApiConst {
       "$_baseUrl/standings/?competitions=$leagueId&seasonNum=$season&withSeasonsFilter=true";
   static String leagueMatchesEndPoint(int leagueId) =>
       "$_baseUrl/games/results/?competitions=$leagueId";
+  static String leagueMoreMatchesEndPoint(String pageUrl) =>
+      "https://webws.365scores.com$pageUrl";
   static String leagueStatsEndPoint(int leagueId) =>
       "$_baseUrl/stats/?competitions=$leagueId";
   static String leagueNewsEndPoint(int leagueId) =>
@@ -47,4 +49,8 @@ abstract class ApiConst {
   // matches day feature
   static String dayMatchesEndPoint(String? day) =>
       "$_baseUrl/games/allscores/?appTypeId=5&timezoneName=Africa/Cairo&userCountryId=131&sports=1&startDate=$day&endDate=$day&onlyMajorGames=true&withTop=true";
+
+  // search feature
+  static String searchEndPoint(String? keyword) =>
+      "$_baseUrl/search/?appTypeId=5&langId=1&timezoneName=Africa/Cairo&userCountryId=131&query=$keyword&filter=all&sports=1";
 }
