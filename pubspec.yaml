@@ -25,6 +25,7 @@ dependencies:
   step_progress_indicator: ^1.0.2
   dropdown_button2: ^2.3.9
   equatable: ^2.0.8
+  flutter_typeahead: ^5.2.0
 
 
 dev_dependencies:

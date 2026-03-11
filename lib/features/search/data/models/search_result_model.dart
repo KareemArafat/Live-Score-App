@@ -1,13 +1,18 @@
 import 'package:live_score_app/features/search/data/models/search_athlete.dart';
 import 'package:live_score_app/features/search/data/models/search_competition.dart';
 import 'package:live_score_app/features/search/data/models/search_competitor.dart';
+import 'package:live_score_app/features/search/domain/entities/search_result_entity.dart';
 
-class SearchResultModel {
-  SearchResultModel({
+class SearchResultModel extends SearchResultEntity {
+  const SearchResultModel({
     required this.competitions,
     required this.competitors,
     required this.athletes,
-  });
+  }) : super(
+         leagueEntity: competitions,
+         teamEntity: competitors,
+         playerEntity: athletes,
+       );
   final List<SearchCompetition> competitions;
   final List<SearchCompetitor> competitors;
   final List<SearchAthlete> athletes;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/widgets/custom_search_field.dart';
+import 'package:live_score_app/features/search/presentation/widgets/search_field.dart';
 
 class HomeAppBar extends StatelessWidget {
   const HomeAppBar({super.key});
@@ -10,7 +10,7 @@ class HomeAppBar extends StatelessWidget {
       children: [
         IconButton(onPressed: () async {}, icon: Icon(Icons.menu, size: 25)),
         SizedBox(width: 10),
-        CustomSearchField(),
+        SearchField(),
       ],
     );
   }

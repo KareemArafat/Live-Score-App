@@ -23,6 +23,10 @@ import 'package:live_score_app/features/matches/data/repos/match_details_repo_im
 import 'package:live_score_app/features/matches/domain/repos/match_details_repo.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_details_use_case.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_stats_use_case.dart';
+import 'package:live_score_app/features/search/data/data%20sources/search_remote_data_source.dart';
+import 'package:live_score_app/features/search/data/repos/search_repo_impl.dart';
+import 'package:live_score_app/features/search/domain/repos/search_repo.dart';
+import 'package:live_score_app/features/search/domain/use_cases/search_use_case.dart';
 import 'package:live_score_app/features/teams/data/data_sources/team_remote_data_source.dart';
 import 'package:live_score_app/features/teams/data/repos/team_repo_impl.dart';
 import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
@@ -54,6 +58,9 @@ void setupGetIt() {
   );
   getIt.registerSingleton<FavTeamsRepo>(
     FavTeamsRepoImpl(FavTeamsLocalDataSourceImpl()),
+  );
+  getIt.registerSingleton<SearchRepo>(
+    SearchRepoImpl(SearchRemoteDataSourceImpl(getIt<ApiServices>())),
   );
 
   // league use cases
@@ -108,4 +115,7 @@ void setupGetIt() {
   getIt.registerSingleton<GetFavMatchesUseCase>(
     GetFavMatchesUseCase(getIt<DayMatchesRepo>()),
   );
+
+  // search use cases
+  getIt.registerSingleton<SearchUseCase>(SearchUseCase(getIt<SearchRepo>()));
 }
