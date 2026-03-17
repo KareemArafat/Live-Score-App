@@ -37,7 +37,6 @@ String getCountryName(int id) {
 
 Future<void> openUrl({required String newsUrl}) async {
   final Uri uri = Uri.parse(newsUrl);
-  // await launchUrl(uri);
   if (!await launchUrl(uri)) {
     throw Exception('Could not launch $uri');
   }

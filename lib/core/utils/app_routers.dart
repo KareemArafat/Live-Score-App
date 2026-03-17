@@ -1,4 +1,6 @@
 import 'package:go_router/go_router.dart';
+import 'package:live_score_app/features/slider%20menu/presentation/views/contact_us_page.dart';
+import 'package:live_score_app/features/slider%20menu/presentation/views/time_zone_page.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
 import 'package:live_score_app/shard/widgets/page_navigation_bar.dart';
@@ -15,6 +17,8 @@ abstract class AppRouters {
   static const leagueDetailsPage = '/leagueDetailsPage';
   static const matchPage = '/matchPage';
   static const teamPage = '/teamPage';
+  static const timeZonePage = '/timeZonePage';
+  static const contactUsPage = '/contactUsPage';
 
   static final GoRouter router = GoRouter(
     routes: <RouteBase>[
@@ -35,6 +39,8 @@ abstract class AppRouters {
         path: teamPage,
         builder: (context, state) => TeamPage(team: state.extra as TeamEntity),
       ),
+      GoRoute(path: timeZonePage, builder: (context, state) => TimeZonePage()),
+      GoRoute(path: contactUsPage, builder: (context, state) => ContactUs()),
     ],
   );
 }

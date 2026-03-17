@@ -6,9 +6,13 @@ class CustomScaffold extends StatelessWidget {
     super.key,
     required this.body,
     this.bottomNavigationBar,
+    this.appBar,
+    this.drawer,
   });
   final Widget body;
+  final Widget? drawer;
   final Widget? bottomNavigationBar;
+  final PreferredSizeWidget? appBar;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -21,6 +25,8 @@ class CustomScaffold extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         bottomNavigationBar: bottomNavigationBar,
+        appBar: appBar,
+        drawer: drawer,
         body: SafeArea(child: body),
       ),
     );

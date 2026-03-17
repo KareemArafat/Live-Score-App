@@ -26,4 +26,7 @@ class AppImages {
   static const score = 'assets/icons/score.png';
   static const assist = 'assets/icons/assist.png';
   static const crossbar = 'assets/icons/crossbar.png';
+
+  static const gmail = 'assets/icons/gmail.png';
+  static const whatsapp = 'assets/icons/whatsapp.png';
 }

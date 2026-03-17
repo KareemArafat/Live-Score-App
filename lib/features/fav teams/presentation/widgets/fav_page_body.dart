@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
-import 'package:live_score_app/shard/widgets/home_app_bar.dart';
+import 'package:live_score_app/features/slider%20menu/presentation/widgets/slider_menu.dart';
 import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
 import 'package:live_score_app/features/fav%20teams/presentation/widgets/fav_team_card.dart';
@@ -14,8 +14,6 @@ class FavPageBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        HomeAppBar(),
-        SizedBox(height: 10),
         Expanded(
           child: BlocBuilder<ManageFavTeamsCubit, ManageFavTeamsState>(
             builder: (context, state) {
