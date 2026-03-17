@@ -38,7 +38,7 @@ class ContactUs extends StatelessWidget {
                 icon: AppImages.gmail,
                 text: 'Email',
                 onPressed: () => openUrl(
-                  newsUrl:
+                  url:
                       'mailto:kareemarafat72@email.com?subject=Live Score App Support',
                 ),
               ),
@@ -50,7 +50,7 @@ class ContactUs extends StatelessWidget {
               SupportButton(
                 icon: AppImages.whatsapp,
                 text: 'WhatsApp',
-                onPressed: () => openUrl(newsUrl: 'https://wa.me/201066962146'),
+                onPressed: () => openUrl(url: 'https://wa.me/201066962146'),
               ),
               Text(
                 'For faster communication, you can contact us directly on WhatsApp.',

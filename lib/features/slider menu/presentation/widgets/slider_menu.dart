@@ -4,6 +4,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
+import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/slider%20menu/presentation/widgets/slider_menu_item.dart';
 
 class SliderMenu extends StatelessWidget {
@@ -37,6 +38,7 @@ class SliderMenu extends StatelessWidget {
           SliderMenuItem(
             iconData: Icons.notifications,
             tittle: 'Notifications',
+            onTap: () {},
           ),
           SliderMenuItem(
             iconData: Icons.timer_outlined,
@@ -48,7 +50,15 @@ class SliderMenu extends StatelessWidget {
             tittle: 'Contact US',
             onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
           ),
-          SliderMenuItem(iconData: Icons.share, tittle: 'Share App'),
+          SliderMenuItem(
+            iconData: Icons.share,
+            tittle: 'Share App',
+            onTap: () => shareFn(
+              url: 'https://your-app-link.com',
+              title: 'The best live score app is here! ⚽',
+              subTitle: 'Follow matches, results, and breaking news instantly!',
+            ),
+          ),
         ],
       ),
     );
