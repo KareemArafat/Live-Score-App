@@ -9,12 +9,17 @@ class SearchResultCubit extends Cubit<SearchResultState> {
   SearchResultCubit(this.searchUseCase) : super(SearchResultInitial());
 
   final SearchUseCase searchUseCase;
+  String lastQuery = '';
 
   Future<List<SearchResultEntity>> getSuggestions(String keyword) async {
-    if (keyword.isEmpty) return [];
+    if (keyword.length < 2 || keyword.length > 8) return [];
+    if (keyword == lastQuery) return [];
 
     final result = await searchUseCase.execute(keyword: keyword);
 
-    return result.fold((l) => [], (r) => [r]);
+    return result.fold((l) => [], (r) {
+      lastQuery = keyword;
+      return [r];
+    });
   }
 }

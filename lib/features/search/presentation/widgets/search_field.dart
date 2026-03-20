@@ -29,75 +29,70 @@ class _SearchFieldState extends State<SearchField> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: TypeAheadField<SearchResultEntity>(
-        hideOnEmpty: true,
-        hideOnError: true,
+    return TypeAheadField<SearchResultEntity>(
+      hideOnEmpty: true,
+      hideOnError: true,
+      controller: searchController,
+      debounceDuration: Duration(milliseconds: 400),
+      constraints: const BoxConstraints(maxHeight: 500),
+      onSelected: (item) {},
+      loadingBuilder: (context) =>
+          Container(color: AppColors.groundColor, child: CustomLoadingWidget()),
+      suggestionsCallback: (text) async =>
+          await context.read<SearchResultCubit>().getSuggestions(text),
+      builder: (context, searchController, searchFocusNode) => SearchTextField(
         controller: searchController,
-        debounceDuration: Duration(milliseconds: 400),
-        constraints: const BoxConstraints(maxHeight: 500),
-        onSelected: (item) {},
-        loadingBuilder: (context) => Container(
-          color: AppColors.groundColor,
-          child: CustomLoadingWidget(),
-        ),
-        suggestionsCallback: (text) async =>
-            await context.read<SearchResultCubit>().getSuggestions(text),
-        builder: (context, searchController, searchFocusNode) =>
-            SearchTextField(
-              controller: searchController,
-              focusNode: searchFocusNode,
-            ),
-        itemBuilder: (context, item) {
-          return Container(
-            color: AppColors.groundColor,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (item.leagueEntity.isNotEmpty) ...[
-                  ItemTitle(title: "Leagues"),
-                  ...item.leagueEntity.map(
-                    (league) => ItemView(
-                      itemName: league.leagueName,
-                      itemImage: league.leagueImage,
-                      onTap: () {
-                        GoRouter.of(
-                          context,
-                        ).push(AppRouters.leagueDetailsPage, extra: league);
-                        searchController.clear();
-                      },
-                    ),
-                  ),
-                ],
-                if (item.teamEntity.isNotEmpty) ...[
-                  ItemTitle(title: "Teams"),
-                  ...item.teamEntity.map(
-                    (team) => ItemView(
-                      itemName: team.teamName,
-                      itemImage: team.teamImage,
-                      onTap: () {
-                        GoRouter.of(
-                          context,
-                        ).push(AppRouters.teamPage, extra: team);
-                        searchController.clear();
-                      },
-                    ),
-                  ),
-                ],
-                if (item.playerEntity.isNotEmpty) ...[
-                  ItemTitle(title: "Players"),
-                  ...item.playerEntity.map(
-                    (player) => ItemView(
-                      itemName: player.playerName,
-                      itemImage: player.playerImage,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          );
-        },
+        focusNode: searchFocusNode,
       ),
+      itemBuilder: (context, item) {
+        return Container(
+          color: AppColors.groundColor,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (item.leagueEntity.isNotEmpty) ...[
+                ItemTitle(title: "Leagues"),
+                ...item.leagueEntity.map(
+                  (league) => ItemView(
+                    itemName: league.leagueName,
+                    itemImage: league.leagueImage,
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouters.leagueDetailsPage, extra: league);
+                      searchController.clear();
+                    },
+                  ),
+                ),
+              ],
+              if (item.teamEntity.isNotEmpty) ...[
+                ItemTitle(title: "Teams"),
+                ...item.teamEntity.map(
+                  (team) => ItemView(
+                    itemName: team.teamName,
+                    itemImage: team.teamImage,
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouters.teamPage, extra: team);
+                      searchController.clear();
+                    },
+                  ),
+                ),
+              ],
+              if (item.playerEntity.isNotEmpty) ...[
+                ItemTitle(title: "Players"),
+                ...item.playerEntity.map(
+                  (player) => ItemView(
+                    itemName: player.playerName,
+                    itemImage: player.playerImage,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }

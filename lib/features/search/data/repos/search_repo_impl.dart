@@ -20,9 +20,7 @@ class SearchRepoImpl extends SearchRepo {
       );
       return right(searchResult);
     } catch (e) {
-      if (e is DioException) {
-        return left(ServerFailure.fromDio(e));
-      }
+      if (e is DioException) return left(ServerFailure.fromDio(e));
       return left(ServerFailure(e.toString()));
     }
   }
