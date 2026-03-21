@@ -14,7 +14,7 @@ class CustomAppBar extends StatelessWidget {
           icon: Icon(Icons.arrow_back),
         ),
         SizedBox(width: 10),
-        SearchField(),
+        Expanded(child: SearchField()),
       ],
     );
   }

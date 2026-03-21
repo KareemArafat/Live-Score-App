@@ -34,7 +34,7 @@ class _SearchFieldState extends State<SearchField> {
       hideOnError: true,
       controller: searchController,
       debounceDuration: Duration(milliseconds: 400),
-      constraints: const BoxConstraints(maxHeight: 500),
+      constraints: BoxConstraints(maxHeight: 500),
       onSelected: (item) {},
       loadingBuilder: (context) =>
           Container(color: AppColors.groundColor, child: CustomLoadingWidget()),
