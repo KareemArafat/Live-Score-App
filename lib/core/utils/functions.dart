@@ -30,10 +30,17 @@ List<List<MatchEntity>> groupMatchesByLeague(List<MatchEntity> matches) {
 }
 
 String getCountryName(int id) {
-  final Map countriesMap = {
+  final Map countriesNamesMap = {
     for (var item in AppConst.countiesList) item['id']: item['name'],
   };
-  return countriesMap[id] ?? '';
+  return countriesNamesMap[id] ?? '';
+}
+
+String getCountryImage(int id) {
+  final Map countriesImagesMap = {
+    for (var item in AppConst.countiesList) item['id']: item['isoCode'],
+  };
+  return countriesImagesMap['id'];
 }
 
 Future<void> openUrl({required String url}) async {
