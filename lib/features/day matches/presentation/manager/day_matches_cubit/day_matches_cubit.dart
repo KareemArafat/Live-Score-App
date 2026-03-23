@@ -21,9 +21,15 @@ class DayMatchesCubit extends Cubit<DayMatchesState> {
 
     final result = await _getDayMatchesUseCase.execute(day: day);
 
-    result.fold((l) => emit(DayMatchesFailure(errMess: l.errMessage)), (r) {
-      final favMatches = _getFavMatchesUseCase.execute(allMatches: r);
-      emit(DayMatchesSuccess(allMatches: r, favMatches: favMatches));
-    });
+    result.fold(
+      (l) {
+        if (l.errMessage == 'cancelled') return;
+        emit(DayMatchesFailure(errMess: l.errMessage));
+      },
+      (r) {
+        final favMatches = _getFavMatchesUseCase.execute(allMatches: r);
+        emit(DayMatchesSuccess(allMatches: r, favMatches: favMatches));
+      },
+    );
   }
 }

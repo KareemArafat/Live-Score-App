@@ -14,6 +14,7 @@ class DayMatchesRepoImpl extends DayMatchesRepo {
   DayMatchesRepoImpl(this._dayMatchesRemoteDataSource);
 
   @override
+  @override
   Future<Either<Failure, List<MatchEntity>>> getAllMatches({
     String? day,
   }) async {
@@ -21,7 +22,12 @@ class DayMatchesRepoImpl extends DayMatchesRepo {
       final matches = await _dayMatchesRemoteDataSource.getDayMatches(day: day);
       return right(matches);
     } catch (e) {
-      if (e is DioException) return left(ServerFailure.fromDio(e));
+      if (e is DioException) {
+        if (e.type == DioExceptionType.cancel) {
+          return left(ServerFailure('cancelled'));
+        }
+        return left(ServerFailure.fromDio(e));
+      }
       return left(ServerFailure(e.toString()));
     }
   }

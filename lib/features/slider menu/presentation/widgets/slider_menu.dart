@@ -41,23 +41,18 @@ class SliderMenu extends StatelessWidget {
             onTap: () {},
           ),
           SliderMenuItem(
-            iconData: Icons.timer_outlined,
-            tittle: 'Time Zone',
-            onTap: () => GoRouter.of(context).push(AppRouters.timeZonePage),
+            iconData: Icons.share,
+            tittle: 'Share App',
+            onTap: () => shareFn(
+              url:
+                  'The best live score app is here! ⚽\n\n'
+                  'https://github.com/KareemArafat/Live-score',
+            ),
           ),
           SliderMenuItem(
             iconData: Icons.support_agent,
             tittle: 'Contact US',
             onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
-          ),
-          SliderMenuItem(
-            iconData: Icons.share,
-            tittle: 'Share App',
-            onTap: () => shareFn(
-              url: 'https://your-app-link.com',
-              title: 'The best live score app is here! ⚽',
-              subTitle: 'Follow matches, results, and breaking news instantly!',
-            ),
           ),
         ],
       ),
