@@ -38,7 +38,7 @@ class SliderMenu extends StatelessWidget {
           SliderMenuItem(
             iconData: Icons.notifications,
             tittle: 'Notifications',
-            onTap: () {},
+            onTap: () => GoRouter.of(context).push(AppRouters.createUserPage),
           ),
           SliderMenuItem(
             iconData: Icons.share,

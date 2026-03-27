@@ -1,6 +1,8 @@
 abstract class AppConst {
   static const kFavTeam = 'kFavTeam';
 
+  static const kUser = 'kUser';
+
   static const leaguesList = [
     7,
     552,

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:live_score_app/features/profile/presentation/views/create_user_page.dart';
 import 'package:live_score_app/features/slider%20menu/presentation/views/contact_us_page.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
@@ -11,17 +12,22 @@ import 'package:live_score_app/features/matches/presentation/views/match_page.da
 import 'package:live_score_app/features/teams/presentation/views/team_page.dart';
 
 abstract class AppRouters {
-  static const homePage = '/homePage';
+  static const homePage = '/';
+  static const dayMatchesPage = '/dayMatchesPage';
   static const leaguesPage = '/leaguesPage';
   static const leagueDetailsPage = '/leagueDetailsPage';
   static const matchPage = '/matchPage';
   static const teamPage = '/teamPage';
   static const contactUsPage = '/contactUsPage';
+  static const createUserPage = '/createUserPage';
 
   static final GoRouter router = GoRouter(
     routes: <RouteBase>[
-      GoRoute(path: '/', builder: (context, state) => PageNavigationBar()),
-      GoRoute(path: homePage, builder: (context, state) => DayMatchesPage()),
+      GoRoute(path: homePage, builder: (context, state) => PageNavigationBar()),
+      GoRoute(
+        path: dayMatchesPage,
+        builder: (context, state) => DayMatchesPage(),
+      ),
       GoRoute(path: leaguesPage, builder: (context, state) => AllLeaguesPage()),
       GoRoute(
         path: leagueDetailsPage,
@@ -38,6 +44,10 @@ abstract class AppRouters {
         builder: (context, state) => TeamPage(team: state.extra as TeamEntity),
       ),
       GoRoute(path: contactUsPage, builder: (context, state) => ContactUs()),
+      GoRoute(
+        path: createUserPage,
+        builder: (context, state) => CreateUserPage(),
+      ),
     ],
   );
 }

@@ -1,5 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
+import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
 import 'package:share_plus/share_plus.dart';
@@ -8,7 +9,9 @@ import 'package:url_launcher/url_launcher.dart';
 Future<void> setUpHive() async {
   await Hive.initFlutter();
   Hive.registerAdapter(TeamEntityAdapter());
+  Hive.registerAdapter(UserEntityAdapter());
   await Hive.openBox<TeamEntity>(AppConst.kFavTeam);
+  await Hive.openBox<UserEntity>(AppConst.kUser);
 }
 
 String leagueNameSplit(String name) {
