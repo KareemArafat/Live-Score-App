@@ -24,7 +24,7 @@ class FavMatchesList extends StatelessWidget {
             child: CustomGradientBorder(
               linearGradient: AppColors.blueGradient,
               border: 8,
-              widget: Padding(
+              child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10, vertical: 14),
                 child: Row(
                   children: [

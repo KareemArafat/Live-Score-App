@@ -14,7 +14,7 @@ class UserNameTextField extends StatelessWidget {
       child: CustomGradientBorder(
         border: 100,
         linearGradient: AppColors.blueGradient,
-        widget: TextField(
+        child: TextField(
           onChanged: (value) =>
               context.read<ProfileCubit>().updateName(name: value),
           maxLength: 20,

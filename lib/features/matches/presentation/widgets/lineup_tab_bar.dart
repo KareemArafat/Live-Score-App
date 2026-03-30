@@ -81,7 +81,7 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
   Widget tabButton(String text, bool isSelected) {
     return isSelected
         ? CustomGradientBorder(
-            widget: Center(child: Text(text, style: AppStyles.body10)),
+            child: Center(child: Text(text, style: AppStyles.body10)),
             height: 40,
             width: 300,
             border: 8,

@@ -92,7 +92,7 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: isSelected
           ? CustomGradientBorder(
-              widget: Center(child: Text(text, style: AppStyles.body14)),
+              child: Center(child: Text(text, style: AppStyles.body14)),
               height: 40,
               width: 300,
               border: 8,

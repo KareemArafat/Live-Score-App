@@ -66,7 +66,7 @@ class MatchResultState extends StatelessWidget {
               CustomGradientBorder(
                 linearGradient: AppColors.greenGradient,
                 border: 18,
-                widget: Center(
+                child: Center(
                   child: Text(_getMatchState(), style: AppStyles.body10),
                 ),
                 height: radius,

@@ -24,7 +24,7 @@ class SquadPositionSection extends StatelessWidget {
       child: CustomGradientBorder(
         border: 8,
         linearGradient: AppColors.blueGradient,
-        widget: Padding(
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

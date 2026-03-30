@@ -20,7 +20,7 @@ class FavTeamCard extends StatelessWidget {
       child: CustomGradientBorder(
         linearGradient: AppColors.blueGradient,
         border: 12,
-        widget: SizedBox(
+        child: SizedBox(
           child: Padding(
             padding: const EdgeInsets.only(left: 12, top: 20, bottom: 15),
             child: Column(
