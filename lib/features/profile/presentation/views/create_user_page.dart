@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -33,6 +33,20 @@ class CreateUserPage extends StatelessWidget {
             Text('Get Started !', style: AppStyles.heading18),
             UserImagesList(),
             UserNameTextField(),
+            BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                if (state is ProfileFailure) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      state.errMess,
+                      style: AppStyles.body12.copyWith(color: Colors.redAccent),
+                    ),
+                  );
+                }
+                return SizedBox();
+              },
+            ),
             SizedBox(height: 50),
             StartButton(),
             Spacer(flex: 3),

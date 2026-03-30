@@ -12,17 +12,22 @@ import 'package:live_score_app/features/matches/presentation/views/match_page.da
 import 'package:live_score_app/features/teams/presentation/views/team_page.dart';
 
 abstract class AppRouters {
-  static const homePage = '/';
+  static const createUserPage = '/createUserPage';
+  static const homePage = '/homePage';
   static const dayMatchesPage = '/dayMatchesPage';
   static const leaguesPage = '/leaguesPage';
   static const leagueDetailsPage = '/leagueDetailsPage';
   static const matchPage = '/matchPage';
   static const teamPage = '/teamPage';
   static const contactUsPage = '/contactUsPage';
-  static const createUserPage = '/createUserPage';
 
-  static final GoRouter router = GoRouter(
+  static GoRouter router(bool isSeen) => GoRouter(
+    initialLocation: isSeen ? homePage : createUserPage,
     routes: <RouteBase>[
+      GoRoute(
+        path: createUserPage,
+        builder: (context, state) => CreateUserPage(),
+      ),
       GoRoute(path: homePage, builder: (context, state) => PageNavigationBar()),
       GoRoute(
         path: dayMatchesPage,
@@ -44,10 +49,6 @@ abstract class AppRouters {
         builder: (context, state) => TeamPage(team: state.extra as TeamEntity),
       ),
       GoRoute(path: contactUsPage, builder: (context, state) => ContactUs()),
-      GoRoute(
-        path: createUserPage,
-        builder: (context, state) => CreateUserPage(),
-      ),
     ],
   );
 }

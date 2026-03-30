@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
+import 'package:live_score_app/core/utils/shard_pref.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
 
@@ -17,7 +18,7 @@ class StartButton extends StatelessWidget {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileSuccess) {
-          GoRouter.of(context).pushReplacement(AppRouters.homePage);
+          GoRouter.of(context).go(AppRouters.homePage);
         }
       },
       builder: (context, state) {
@@ -39,7 +40,10 @@ class StartButton extends StatelessWidget {
             borderRadius: radius,
             child: InkWell(
               borderRadius: radius,
-              onTap: () => context.read<ProfileCubit>().createUser(),
+              onTap: () async {
+                context.read<ProfileCubit>().createUser();
+                await ShardPref.setOnBoarding();
+              },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 child: Text('Join Now', style: AppStyles.heading16),

@@ -23,7 +23,7 @@ import 'package:live_score_app/features/matches/data/repos/match_details_repo_im
 import 'package:live_score_app/features/matches/domain/repos/match_details_repo.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_details_use_case.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_stats_use_case.dart';
-import 'package:live_score_app/features/profile/data/profile%20data%20source/profile_local_data_source.dart';
+import 'package:live_score_app/features/profile/data/data%20source/profile_local_data_source.dart';
 import 'package:live_score_app/features/profile/data/repos/profile_repo_imp.dart';
 import 'package:live_score_app/features/profile/domain/repos/profile_repo.dart';
 import 'package:live_score_app/features/profile/domain/use%20cases/create_user_use_case.dart';

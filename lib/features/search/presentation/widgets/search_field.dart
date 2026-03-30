@@ -32,6 +32,7 @@ class _SearchFieldState extends State<SearchField> {
     return TypeAheadField<SearchResultEntity>(
       hideOnEmpty: true,
       hideOnError: true,
+      hideWithKeyboard: false,
       controller: searchController,
       debounceDuration: Duration(milliseconds: 400),
       constraints: BoxConstraints(maxHeight: 500),
@@ -56,12 +57,9 @@ class _SearchFieldState extends State<SearchField> {
                   (league) => ItemView(
                     itemName: league.leagueName,
                     itemImage: league.leagueImage,
-                    onTap: () {
-                      GoRouter.of(
-                        context,
-                      ).push(AppRouters.leagueDetailsPage, extra: league);
-                      searchController.clear();
-                    },
+                    onTap: () => GoRouter.of(
+                      context,
+                    ).push(AppRouters.leagueDetailsPage, extra: league),
                   ),
                 ),
               ],
@@ -71,12 +69,9 @@ class _SearchFieldState extends State<SearchField> {
                   (team) => ItemView(
                     itemName: team.teamName,
                     itemImage: team.teamImage,
-                    onTap: () {
-                      GoRouter.of(
-                        context,
-                      ).push(AppRouters.teamPage, extra: team);
-                      searchController.clear();
-                    },
+                    onTap: () => GoRouter.of(
+                      context,
+                    ).push(AppRouters.teamPage, extra: team),
                   ),
                 ),
               ],

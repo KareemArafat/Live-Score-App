@@ -16,9 +16,16 @@ class ProfileCubit extends Cubit<ProfileState> {
   void updateName({required String name}) => cubitName = name;
 
   Future<void> createUser() async {
-    if (cubitImage == null || cubitName == null) return;
     emit(ProfileLoading());
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 1));
+    if (cubitName == null || cubitName!.isEmpty) {
+      emit(ProfileFailure(errMess: "Please enter your name"));
+      return;
+    }
+    if (cubitName!.length <= 2) {
+      emit(ProfileFailure(errMess: "User Name must be at least 3 characters"));
+      return;
+    }
     await createUserUseCase.execute(image: cubitImage!, name: cubitName!);
     emit(ProfileSuccess());
   }

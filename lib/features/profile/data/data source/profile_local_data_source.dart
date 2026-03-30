@@ -14,6 +14,6 @@ class ProfileLocalDataSourceImp extends ProfileLocalDataSource {
   }) async {
     final box = Hive.box<UserEntity>(AppConst.kUser);
     final user = UserEntity(image: image, name: name);
-    await box.add(user);
+    await box.put(AppConst.kUser, user);
   }
 }

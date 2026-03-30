@@ -9,7 +9,7 @@ import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_
 import 'package:live_score_app/features/fav%20teams/presentation/views/fav_page.dart';
 import 'package:live_score_app/features/leagues/presentation/views/all_leagues_page.dart';
 import 'package:live_score_app/features/search/presentation/widgets/search_field.dart';
-import 'package:live_score_app/features/slider%20menu/presentation/widgets/slider_menu.dart';
+import 'package:live_score_app/features/slider%20menu/presentation/views/slider_menu.dart';
 
 class PageNavigationBar extends StatefulWidget {
   const PageNavigationBar({super.key});

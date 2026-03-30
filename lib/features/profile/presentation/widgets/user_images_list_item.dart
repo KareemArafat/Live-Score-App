@@ -14,7 +14,6 @@ class UserImagesListItem extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         return Container(
-          width: size,
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,

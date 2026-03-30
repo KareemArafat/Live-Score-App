@@ -15,22 +15,19 @@ class CustomScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-      child: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AppImages.background),
-            fit: BoxFit.fill,
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppImages.background),
+          fit: BoxFit.fill,
         ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          bottomNavigationBar: bottomNavigationBar,
-          appBar: appBar,
-          drawer: drawer,
-          body: SafeArea(child: body),
-        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        bottomNavigationBar: bottomNavigationBar,
+        appBar: appBar,
+        drawer: drawer,
+        body: SafeArea(child: body),
       ),
     );
   }

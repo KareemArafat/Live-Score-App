@@ -1,4 +1,4 @@
-import 'package:live_score_app/features/profile/data/profile%20data%20source/profile_local_data_source.dart';
+import 'package:live_score_app/features/profile/data/data%20source/profile_local_data_source.dart';
 import 'package:live_score_app/features/profile/domain/repos/profile_repo.dart';
 
 class ProfileRepoImp extends ProfileRepo {

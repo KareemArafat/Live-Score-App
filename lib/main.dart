@@ -4,6 +4,7 @@ import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/cubit_observer.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/utils/service_locator.dart';
+import 'package:live_score_app/core/utils/shard_pref.dart';
 import 'package:live_score_app/features/fav%20teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/search/domain/use_cases/search_use_case.dart';
@@ -13,11 +14,13 @@ void main() async {
   Bloc.observer = CubitObserver();
   setupGetIt();
   await setUpHive();
-  runApp(LiveScoreApp());
+  final isSeen = await ShardPref.getOnBoarding();
+  runApp(LiveScoreApp(isSeen: isSeen));
 }
 
 class LiveScoreApp extends StatelessWidget {
-  const LiveScoreApp({super.key});
+  const LiveScoreApp({super.key, required this.isSeen});
+  final bool isSeen;
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -31,7 +34,7 @@ class LiveScoreApp extends StatelessWidget {
       ],
 
       child: MaterialApp.router(
-        routerConfig: AppRouters.router,
+        routerConfig: AppRouters.router(isSeen),
         debugShowCheckedModeBanner: false,
         theme: ThemeData.dark().copyWith(
           textTheme: ThemeData.dark().textTheme.apply(
