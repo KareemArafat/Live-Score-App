@@ -5,7 +5,7 @@ import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 class UserImage extends StatelessWidget {
   const UserImage({super.key, required this.image});
   final String image;
-
+  
   @override
   Widget build(BuildContext context) {
     return Flexible(

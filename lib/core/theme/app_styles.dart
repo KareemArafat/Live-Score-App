@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 
-class AppStyles {
-  AppStyles._();
-
+abstract class AppStyles {
   static const heading18 = TextStyle(
     fontSize: 18,
     color: Colors.white,

@@ -46,7 +46,7 @@ class SliderMenu extends StatelessWidget {
           SliderMenuItem(
             iconData: Icons.share,
             tittle: 'Share App',
-            onTap: () => shareFn(
+            onTap: () => shareItem(
               url:
                   'The best live score app is here! ⚽\n\n'
                   'https://github.com/KareemArafat/Live-score',

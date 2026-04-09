@@ -23,6 +23,7 @@ class CustomScaffold extends StatelessWidget {
         ),
       ),
       child: Scaffold(
+        resizeToAvoidBottomInset: true,
         backgroundColor: Colors.transparent,
         bottomNavigationBar: bottomNavigationBar,
         appBar: appBar,

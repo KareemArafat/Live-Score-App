@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/shard/widgets/match_result_state.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
@@ -20,15 +19,8 @@ class MatchDetailsSection extends StatelessWidget {
     final dateFormat = DateTime.parse(match.date);
     final matchTime = DateFormat('h:m a').format(dateFormat);
 
-    return Container(
-      width: double.infinity,
+    return SizedBox(
       height: MediaQuery.of(context).size.height / 3.8,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AppImages.matchBackground),
-          fit: BoxFit.cover,
-        ),
-      ),
       child: Column(
         children: [
           Align(
