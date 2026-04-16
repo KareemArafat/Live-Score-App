@@ -16,7 +16,7 @@ class SliderMenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(iconData, color: Colors.white),
-      title: Text(tittle, style: AppStyles.body14),
+      title: Text(tittle, style: AppStyles.body14(context)),
       onTap: onTap,
     );
   }

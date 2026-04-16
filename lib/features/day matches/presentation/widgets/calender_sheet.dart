@@ -28,7 +28,7 @@ class _CalendarSheetState extends State<CalendarSheet> {
           daysOfWeekHeight: 20,
           shouldFillViewport: true,
           headerStyle: HeaderStyle(
-            titleTextStyle: AppStyles.body14,
+            titleTextStyle: AppStyles.body14(context),
             headerPadding: EdgeInsets.zero,
             headerMargin: const EdgeInsets.only(bottom: 8),
             titleCentered: true,
@@ -40,11 +40,11 @@ class _CalendarSheetState extends State<CalendarSheet> {
             ),
           ),
           calendarStyle: CalendarStyle(
-            defaultTextStyle: AppStyles.blockBody12,
-            weekendTextStyle: AppStyles.blockBody12,
-            todayTextStyle: AppStyles.blockBody12,
-            outsideTextStyle: AppStyles.grayBody12,
-            selectedTextStyle: AppStyles.body12,
+            defaultTextStyle: AppStyles.blockBody12(context),
+            weekendTextStyle: AppStyles.blockBody12(context),
+            todayTextStyle: AppStyles.blockBody12(context),
+            outsideTextStyle: AppStyles.grayBody12(context),
+            selectedTextStyle: AppStyles.body12(context),
             todayDecoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.baseColor2, width: 1.4),

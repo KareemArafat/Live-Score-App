@@ -24,7 +24,7 @@ class CustomErrorWidget extends StatelessWidget {
           child: Text(
             textAlign: TextAlign.center,
             errorMess,
-            style: AppStyles.body14.copyWith(color: textColor),
+            style: AppStyles.body14(context).copyWith(color: textColor),
           ),
         ),
         IconButton(

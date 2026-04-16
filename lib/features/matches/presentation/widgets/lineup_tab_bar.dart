@@ -85,8 +85,8 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
             width: 300,
             border: 8,
             linearGradient: AppColors.blueGradient,
-            child: Center(child: Text(text, style: AppStyles.body10)),
+            child: Center(child: Text(text, style: AppStyles.body10(context))),
           )
-        : Text(text, style: AppStyles.body10);
+        : Text(text, style: AppStyles.body10(context));
   }
 }

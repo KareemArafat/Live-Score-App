@@ -26,11 +26,11 @@ class CreateUserPage extends StatelessWidget {
                 SizedBox(width: 8),
                 Image.asset(AppImages.logo, height: 20),
                 SizedBox(width: 10),
-                Text('Live Score', style: AppStyles.heading18),
+                Text('Live Score', style: AppStyles.heading18(context)),
               ],
             ),
             Spacer(),
-            Text('Get Started !', style: AppStyles.heading18),
+            Text('Get Started !', style: AppStyles.heading18(context)),
             UserImagesList(),
             UserNameTextField(),
             BlocBuilder<ProfileCubit, ProfileState>(
@@ -40,7 +40,7 @@ class CreateUserPage extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       state.errMess,
-                      style: AppStyles.body12.copyWith(color: Colors.redAccent),
+                      style: AppStyles.body12(context).copyWith(color: Colors.redAccent),
                     ),
                   );
                 }

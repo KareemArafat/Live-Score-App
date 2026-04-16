@@ -26,7 +26,7 @@ class SearchTextField extends StatelessWidget {
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
             hintText: 'Search',
-            hintStyle: AppStyles.body14,
+            hintStyle: AppStyles.body14(context),
             prefixIcon: Icon(Icons.search, size: 18, color: Colors.white),
             border: InputBorder.none,
           ),

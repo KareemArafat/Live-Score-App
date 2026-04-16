@@ -31,7 +31,7 @@ class SliderMenu extends StatelessWidget {
                 SizedBox(height: 10),
                 Text(
                   user?.name ?? '',
-                  style: AppStyles.heading18.copyWith(
+                  style: AppStyles.heading18(context).copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),

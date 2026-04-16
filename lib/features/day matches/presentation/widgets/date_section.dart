@@ -59,11 +59,11 @@ class _DateSectionState extends State<DateSection> {
           },
           icon: Icon(Icons.calendar_month_outlined, color: AppColors.grayColor),
         ),
-        Text(dayDate, style: AppStyles.grayBody12),
+        Text(dayDate, style: AppStyles.grayBody12(context)),
         Spacer(),
         Text(
           dayName,
-          style: AppStyles.heading18,
+          style: AppStyles.heading18(context),
           overflow: TextOverflow.ellipsis,
         ),
         Spacer(),

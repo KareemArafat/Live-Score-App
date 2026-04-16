@@ -22,7 +22,7 @@ class FavPageBody extends StatelessWidget {
                   return Center(
                     child: Text(
                       'No favorite teams added yet',
-                      style: AppStyles.body14,
+                      style: AppStyles.body14(context),
                     ),
                   );
                 }

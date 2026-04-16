@@ -46,7 +46,7 @@ class StartButton extends StatelessWidget {
               },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                child: Text('Join Now', style: AppStyles.heading16),
+                child: Text('Join Now', style: AppStyles.heading16(context)),
               ),
             ),
           ),

@@ -39,5 +39,5 @@ class MatchEntity {
     this.round,
     this.season,
     required this.league,
-  });
+  }) ;
 }

@@ -34,7 +34,7 @@ class FavTeamCard extends StatelessWidget {
                   ],
                 ),
                 Spacer(),
-                Text(team.teamName, style: AppStyles.heading16),
+                Text(team.teamName, style: AppStyles.heading16(context)),
                 SizedBox(height: 5),
                 Row(
                   children: [
@@ -43,7 +43,7 @@ class FavTeamCard extends StatelessWidget {
                       size: 18,
                     ),
                     SizedBox(width: 5),
-                    Text(team.countryName!, style: AppStyles.body12),
+                    Text(team.countryName!, style: AppStyles.body12(context)),
                   ],
                 ),
               ],

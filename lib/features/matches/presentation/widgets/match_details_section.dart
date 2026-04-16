@@ -48,7 +48,7 @@ class MatchDetailsSection extends StatelessWidget {
                       Text(
                         textAlign: TextAlign.center,
                         match.homeTeamName,
-                        style: AppStyles.body14,
+                        style: AppStyles.body14(context),
                       ),
                     ],
                   ),
@@ -86,7 +86,7 @@ class MatchDetailsSection extends StatelessWidget {
                       Text(
                         textAlign: TextAlign.center,
                         match.awayTeamName,
-                        style: AppStyles.body14,
+                        style: AppStyles.body14(context),
                       ),
                     ],
                   ),

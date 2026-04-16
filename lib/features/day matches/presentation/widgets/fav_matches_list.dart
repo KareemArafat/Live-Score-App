@@ -36,7 +36,7 @@ class FavMatchesList extends StatelessWidget {
                     Flexible(
                       child: Text(
                         'Favorite Matches',
-                        style: AppStyles.heading16,
+                        style: AppStyles.heading16(context),
                       ),
                     ),
                   ],

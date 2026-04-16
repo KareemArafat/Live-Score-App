@@ -26,7 +26,7 @@ class LeagueTitle extends StatelessWidget {
               Flexible(
                 child: Text(
                   leagueNameSplit(league.leagueName),
-                  style: AppStyles.heading16,
+                  style: AppStyles.heading16(context),
                 ),
               ),
             ],
