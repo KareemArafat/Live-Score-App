@@ -23,7 +23,10 @@ class CustomGradientBorder extends StatelessWidget {
       painter: GradientBorderPainter(border, linearGradient),
       child: Padding(
         padding: const EdgeInsets.all(2),
-        child: SizedBox(height: height, width: width, child: child),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(border),
+          child: SizedBox(height: height, width: width, child: child),
+        ),
       ),
     );
   }

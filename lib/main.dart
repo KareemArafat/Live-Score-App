@@ -1,3 +1,4 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_provider.dart';
@@ -16,7 +17,12 @@ void main() async {
   setupGetIt();
   await setUpHive();
   final isSeen = await ShardPref.getOnBoarding();
-  runApp(LiveScoreApp(isSeen: isSeen));
+  runApp(
+    DevicePreview(
+      enabled: true,
+      builder: (context) => LiveScoreApp(isSeen: isSeen),
+    ),
+  );
 }
 
 class LiveScoreApp extends StatelessWidget {

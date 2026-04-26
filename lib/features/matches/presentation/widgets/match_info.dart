@@ -27,7 +27,7 @@ class MatchInfo extends StatelessWidget {
     );
   }
 
-  Widget _matchInfoItem(String image, String infoText,BuildContext context) {
+  Widget _matchInfoItem(String image, String infoText, BuildContext context) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -39,7 +39,7 @@ class MatchInfo extends StatelessWidget {
         children: [
           Image.asset(image),
           SizedBox(width: 15),
-          Text(infoText, style: AppStyles.body12(context)),
+          Flexible(child: Text(infoText, style: AppStyles.body12(context))),
         ],
       ),
     );

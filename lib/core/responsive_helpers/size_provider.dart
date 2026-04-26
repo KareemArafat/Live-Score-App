@@ -21,7 +21,6 @@ class SizeProvider extends InheritedWidget {
   bool updateShouldNotify(covariant SizeProvider oldWidget) {
     return baseSize != oldWidget.baseSize ||
         height != oldWidget.height ||
-        width != oldWidget.width ||
-        child != oldWidget.child;
+        width != oldWidget.width;
   }
 }

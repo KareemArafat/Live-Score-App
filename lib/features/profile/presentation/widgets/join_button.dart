@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
@@ -8,8 +9,8 @@ import 'package:live_score_app/core/utils/shard_pref.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
 
-class StartButton extends StatelessWidget {
-  const StartButton({super.key});
+class JoinButton extends StatelessWidget {
+  const JoinButton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,10 @@ class StartButton extends StatelessWidget {
                 await ShardPref.setOnBoarding();
               },
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.w(20),
+                  vertical: context.h(12),
+                ),
                 child: Text('Join Now', style: AppStyles.heading16(context)),
               ),
             ),

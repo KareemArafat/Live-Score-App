@@ -12,6 +12,7 @@ class ContactUs extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         backgroundColor: Colors.transparent,
         title: Text('Contact Us', style: AppStyles.heading18(context)),
         iconTheme: IconThemeData(color: Colors.white),
@@ -31,7 +32,9 @@ class ContactUs extends StatelessWidget {
               SizedBox(height: 40),
               Text(
                 'Get in touch with us:',
-                style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.bold),
+                style: AppStyles.body14(
+                  context,
+                ).copyWith(fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 16),
               SupportButton(
@@ -58,7 +61,6 @@ class ContactUs extends StatelessWidget {
               ),
 
               SizedBox(height: 24),
-
               Text(
                 'Thank you for using our app and supporting us ❤️',
                 style: AppStyles.body14(context),
