@@ -13,13 +13,14 @@ import 'package:live_score_app/features/search/domain/use_cases/search_use_case.
 import 'package:live_score_app/features/search/presentation/manager/search%20result%20cubit/search_result_cubit.dart';
 
 void main() async {
-  Bloc.observer = CubitObserver();
-  setupGetIt();
+  WidgetsFlutterBinding.ensureInitialized();
   await setUpHive();
+  setupGetIt();
+  Bloc.observer = CubitObserver();
   final isSeen = await ShardPref.getOnBoarding();
   runApp(
     DevicePreview(
-      enabled: true,
+      enabled: false,
       builder: (context) => LiveScoreApp(isSeen: isSeen),
     ),
   );
@@ -40,26 +41,20 @@ class LiveScoreApp extends StatelessWidget {
         ),
       ],
 
-      child: Builder(
-        builder: (context) {
-          return SizeProvider(
-            baseSize: Size(360, 800),
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: MaterialApp.router(
-              routerConfig: AppRouters.router(isSeen),
-              debugShowCheckedModeBanner: false,
-              theme: ThemeData.dark().copyWith(
-                textTheme: ThemeData.dark().textTheme.apply(
-                  fontFamily: 'Poppins',
-                  bodyColor: Colors.white,
-                  displayColor: Colors.white,
-                ),
-                iconTheme: IconThemeData(color: Colors.white),
-              ),
+      child: SizeProvider(
+        baseSize: const Size(360, 800),
+        child: MaterialApp.router(
+          routerConfig: AppRouters.router(isSeen),
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData.dark().copyWith(
+            textTheme: ThemeData.dark().textTheme.apply(
+              fontFamily: 'Poppins',
+              bodyColor: Colors.white,
+              displayColor: Colors.white,
             ),
-          );
-        },
+            iconTheme: IconThemeData(color: Colors.white),
+          ),
+        ),
       ),
     );
   }

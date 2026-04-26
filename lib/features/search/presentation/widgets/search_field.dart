@@ -21,10 +21,12 @@ class SearchField extends StatefulWidget {
 
 class _SearchFieldState extends State<SearchField> {
   final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
 
   @override
   void dispose() {
     searchController.dispose();
+    searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -58,9 +60,13 @@ class _SearchFieldState extends State<SearchField> {
                   (league) => ItemView(
                     itemName: league.leagueName,
                     itemImage: league.leagueImage,
-                    onTap: () => GoRouter.of(
-                      context,
-                    ).push(AppRouters.leagueDetailsPage, extra: league),
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouters.leagueDetailsPage, extra: league);
+                      searchController.clear();
+                      searchFocusNode.unfocus();
+                    },
                   ),
                 ),
               ],
@@ -70,9 +76,13 @@ class _SearchFieldState extends State<SearchField> {
                   (team) => ItemView(
                     itemName: team.teamName,
                     itemImage: team.teamImage,
-                    onTap: () => GoRouter.of(
-                      context,
-                    ).push(AppRouters.teamPage, extra: team),
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouters.teamPage, extra: team);
+                      searchController.clear();
+                      searchFocusNode.unfocus();
+                    },
                   ),
                 ),
               ],
