@@ -28,7 +28,7 @@ class CreateUserPage extends StatelessWidget {
                 Image.asset(
                   AppImages.logo,
                   fit: BoxFit.contain,
-                  height: context.sp(13),
+                  height: context.sp(15),
                 ),
                 SizedBox(width: 10),
                 Text('Live Score', style: AppStyles.heading16(context)),

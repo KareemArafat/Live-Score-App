@@ -20,10 +20,8 @@ class _CalendarSheetState extends State<CalendarSheet> {
     return Dialog(
       child: Container(
         padding: const EdgeInsets.all(12),
-        height: context.isLandscape
-            ? context.screenHeight / 1.2
-            : context.screenHeight / 2.5,
-        width: context.screenWidth / 1.2,
+        height: context.rMax(350),
+        width: context.screenWidth / 2,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(25),
@@ -51,7 +49,7 @@ class _CalendarSheetState extends State<CalendarSheet> {
             selectedTextStyle: AppStyles.body10(context),
             todayDecoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.baseColor2, width: 1.4),
+              border: Border.all(color: AppColors.baseColor1, width: 1.4),
             ),
             selectedDecoration: BoxDecoration(
               shape: BoxShape.circle,

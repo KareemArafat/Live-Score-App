@@ -20,7 +20,9 @@ extension SizeHelperExtensions on BuildContext {
   double sp(num fontSize) =>
       isLandscape ? (fontSize * scaleWidth * 0.6) : (fontSize * scaleWidth);
 
-  double r(num size) => isLandscape
+  double rMin(num size) => isLandscape
       ? size * min(scaleHeight, scaleWidth) * 2
       : size * min(scaleHeight, scaleWidth);
+
+  double rMax(num size) => size * max(scaleHeight, scaleWidth);
 }

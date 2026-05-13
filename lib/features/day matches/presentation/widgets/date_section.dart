@@ -41,7 +41,6 @@ class _DateSectionState extends State<DateSection> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         IconButton(
           onPressed: () {
@@ -65,13 +64,13 @@ class _DateSectionState extends State<DateSection> {
           ),
         ),
         Text(dayDate, style: AppStyles.grayBody12(context)),
-        Spacer(),
+        Spacer(flex: 2),
         Text(
           dayName,
-          style: AppStyles.heading18(context),
+          style: AppStyles.heading16(context),
           overflow: TextOverflow.ellipsis,
         ),
-        Spacer(),
+        Spacer(flex: 3),
         IconButton(
           onPressed: () {
             setState(() {

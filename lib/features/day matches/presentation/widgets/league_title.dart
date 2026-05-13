@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
@@ -21,7 +22,10 @@ class LeagueTitle extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
           child: Row(
             children: [
-              CustomNetworkImage(imageUrl: league.leagueImage, size: 35),
+              CustomNetworkImage(
+                imageUrl: league.leagueImage,
+                size: context.rMin(35),
+              ),
               SizedBox(width: 10),
               Flexible(
                 child: Text(
