@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:live_score_app/features/on_boarding/presentation/views/on_boarding_page.dart';
+import 'package:live_score_app/features/onboarding/presentation/views/onboarding_page.dart';
 import 'package:live_score_app/features/profile/presentation/views/create_user_page.dart';
 import 'package:live_score_app/features/slider%20menu/presentation/views/contact_us_page.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
@@ -28,7 +28,7 @@ abstract class AppRouters {
     routes: <RouteBase>[
       GoRoute(
         path: onBoardingPage,
-        builder: (context, state) => OnBoardingPage(),
+        builder: (context, state) => OnboardingPage(),
       ),
       GoRoute(
         path: createUserPage,

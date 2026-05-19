@@ -20,7 +20,7 @@ void main() async {
   final isSeen = await ShardPref.getOnBoarding();
   runApp(
     DevicePreview(
-      enabled: false,
+      enabled: true,
       builder: (context) => LiveScoreApp(isSeen: isSeen),
     ),
   );

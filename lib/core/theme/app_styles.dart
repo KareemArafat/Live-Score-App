@@ -18,6 +18,12 @@ abstract class AppStyles {
   }
 
   // 🔹 Headings
+  static TextStyle heading22(BuildContext context) =>
+      _style(context, size: 22, color: Colors.white, weight: FontWeight.w900);
+
+  static TextStyle heading20(BuildContext context) =>
+      _style(context, size: 20, color: Colors.white, weight: FontWeight.w900);
+
   static TextStyle heading18(BuildContext context) =>
       _style(context, size: 18, color: Colors.white, weight: FontWeight.w500);
 
