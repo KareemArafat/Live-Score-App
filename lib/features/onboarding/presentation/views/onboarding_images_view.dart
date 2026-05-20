@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class OnboardingView extends StatelessWidget {
-  const OnboardingView({super.key, required this.image});
+class OnboardingImagesView extends StatelessWidget {
+  const OnboardingImagesView({super.key, required this.image});
   final String image;
 
   @override
@@ -15,7 +15,7 @@ class OnboardingView extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          stops: const [0.5, 0.6, 1.0],
+          stops: [0.5, 0.6, 1.0],
           colors: [
             Colors.transparent,
             Colors.black.withValues(alpha: 0.4),

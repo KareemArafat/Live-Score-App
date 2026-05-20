@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/shard_pref.dart';
@@ -13,22 +14,27 @@ class JoinButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ProfileCubit, ProfileState>(
-      listener: (context, state) {
-        if (state is ProfileSuccess) {
-          GoRouter.of(context).go(AppRouters.homePage);
-        }
-      },
-      builder: (context, state) {
-        if (state is ProfileLoading) return CustomLoadingWidget();
-        return CustomAnimatedButton(
-          widget: Text('Join Now', style: AppStyles.heading16(context)),
-          onTap: () async {
-            context.read<ProfileCubit>().createUser();
-            await ShardPref.setOnBoarding();
-          },
-        );
-      },
+    return SizedBox(
+      height: context.h(100),
+      child: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is ProfileSuccess) {
+            GoRouter.of(context).go(AppRouters.homePage);
+          }
+        },
+        builder: (context, state) {
+          if (state is ProfileLoading) return CustomLoadingWidget();
+          return Center(
+            child: CustomAnimatedButton(
+              widget: Text('Join Now', style: AppStyles.heading16(context)),
+              onTap: () async {
+                context.read<ProfileCubit>().createUser();
+                await ShardPref.setOnBoarding();
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }
