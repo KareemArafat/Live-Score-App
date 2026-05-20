@@ -57,12 +57,6 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      // appBar: AppBar(
-      //   iconTheme: const IconThemeData(color: Colors.white),
-      //   scrolledUnderElevation: 0,
-      //   backgroundColor: Colors.transparent,
-      //   title: SearchField(),
-      // ),
       drawer: SliderMenu(),
       body: IndexedStack(
         index: currentIndex,

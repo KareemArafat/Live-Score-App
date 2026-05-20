@@ -55,7 +55,7 @@ flutter:
     - assets/icons/
     - assets/fonts/
     - assets/users/
-    - assets/on_boarding/
+    - assets/onboarding/
 
   fonts:
     - family: Poppins

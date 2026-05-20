@@ -10,43 +10,46 @@ class OnboardingText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AnimatedSlide(
-          offset: isOut ? Offset(-1.5, 0) : Offset.zero,
-          duration: Duration(milliseconds: 300),
-          child: Row(
-            children: [
-              Text(titles[index], style: AppStyles.heading20(context)),
-              if (index == 0)
-                CustomGradientWidget(
-                  widget: Text(
-                    'LiveScore',
-                    style: AppStyles.heading22(context),
+    return IgnorePointer(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AnimatedSlide(
+            offset: isOut ? Offset(-1.5, 0) : Offset.zero,
+            duration: Duration(milliseconds: 300),
+            child: Row(
+              children: [
+                Text(titles[index], style: AppStyles.heading20(context)),
+                if (index == 0)
+                  CustomGradientWidget(
+                    widget: Text(
+                      'LiveScore',
+                      style: AppStyles.heading22(context),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-        SizedBox(height: context.h(12)),
-        AnimatedSlide(
-          offset: isOut ? Offset(1.5, 0) : Offset.zero,
-          duration: Duration(milliseconds: 300),
-          child: Text(descriptions[index], style: AppStyles.heading16(context)),
-        ),
-      ],
+          SizedBox(height: context.h(12)),
+          AnimatedSlide(
+            offset: isOut ? Offset(1.5, 0) : Offset.zero,
+            duration: Duration(milliseconds: 300),
+            child: Text(descriptions[index], style: AppStyles.body14(context)),
+          ),
+        ],
+      ),
     );
   }
 
   final List<String> titles = [
     'Welcome to ',
     'Get Real-Time Updates',
-    'Personalize Your Experience',
+    'Follow Your Favorites',
   ];
 
   final List<String> descriptions = [
-    'Stay connected with football matches, live scores, and real-time updates.',
-    'Follow your favorite teams and get instant match updates.',
-    'Explore standings, statistics, lineups, and more in one place.',
+    'Enjoy the world of football with live scores, match updates, and the latest football news.',
+    'Get real-time match statistics, player performance, and detailed game insights instantly.',
+    'Stay connected with your favorite teams, leagues, and players all in one place.',
   ];
 }

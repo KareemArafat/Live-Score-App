@@ -43,12 +43,12 @@ class _CustomAnimatedButtonState extends State<CustomAnimatedButton>
           boxShadow: [
             BoxShadow(
               color: AppColors.baseColor1.withAlpha(120),
-              blurRadius: 0 + (controller.value * 10),
+              blurRadius: 0 + (controller.value * 15),
               spreadRadius: 1 + (controller.value * 2),
             ),
             BoxShadow(
               color: AppColors.baseColor2.withAlpha(120),
-              blurRadius: 0 + (controller.value * 10),
+              blurRadius: 0 + (controller.value * 15),
               spreadRadius: 1 + (controller.value * 2),
             ),
           ],

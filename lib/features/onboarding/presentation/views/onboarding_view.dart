@@ -10,6 +10,19 @@ class OnboardingView extends StatelessWidget {
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
       ),
+
+      foregroundDecoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0.5, 0.6, 1.0],
+          colors: [
+            Colors.transparent,
+            Colors.black.withValues(alpha: 0.4),
+            Colors.black.withValues(alpha: 0.9),
+          ],
+        ),
+      ),
     );
   }
 }

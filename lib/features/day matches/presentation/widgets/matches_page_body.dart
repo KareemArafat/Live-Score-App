@@ -8,25 +8,25 @@ class MatchesPageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverAppBar(
-          floating: true,
-          scrolledUnderElevation: 0,
+    return Column(
+      children: [
+        AppBar(
           backgroundColor: Colors.transparent,
+          elevation: 0,
+
           leading: Builder(
             builder: (context) => IconButton(
-              icon: Icon(Icons.menu, color: Colors.white),
+              icon: const Icon(Icons.menu, color: Colors.white),
               onPressed: () => Scaffold.of(context).openDrawer(),
             ),
           ),
-          title: SearchField(),
-          bottom: PreferredSize(
-            preferredSize: Size.fromHeight(50),
-            child: DateSection(),
-          ),
+
+          title: const SearchField(),
         ),
-        DayMatchesList(),
+
+        const DateSection(),
+
+        Expanded(child: CustomScrollView(slivers: [const DayMatchesList()])),
       ],
     );
   }

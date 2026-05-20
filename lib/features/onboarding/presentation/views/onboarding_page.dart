@@ -55,56 +55,62 @@ class _OnboardingPageState extends State<OnboardingPage> {
               OnboardingView(image: AppImages.onBoarding3),
             ],
           ),
-          Positioned(
-            bottom: context.h(40),
-            left: context.w(12),
-            right: context.w(12),
-            child: Column(
-              children: [
-                OnboardingText(index: currentPage, isOut: isOut),
-                SizedBox(height: context.h(30)),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    OnboardingIndicator(isActive: currentPage == 0),
-                    OnboardingIndicator(isActive: currentPage == 1),
-                    OnboardingIndicator(isActive: currentPage == 2),
-                  ],
-                ),
-                SizedBox(height: context.h(30)),
-                currentPage == 2
-                    ? CustomAnimatedButton(
-                        widget: Text(
-                          'Get Started',
-                          style: AppStyles.body14(context).copyWith(height: 1),
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: context.h(20),
+                horizontal: context.w(12),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OnboardingText(index: currentPage, isOut: isOut),
+                  SizedBox(height: context.h(20)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      OnboardingIndicator(isActive: currentPage == 0),
+                      OnboardingIndicator(isActive: currentPage == 1),
+                      OnboardingIndicator(isActive: currentPage == 2),
+                    ],
+                  ),
+                  SizedBox(height: context.h(30)),
+                  currentPage == 2
+                      ? CustomAnimatedButton(
+                          widget: Text(
+                            'Get Started',
+                            style: AppStyles.body14(
+                              context,
+                            ).copyWith(height: 1),
+                          ),
+                          onTap: () => goToCreateUser(),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            CustomAnimatedButton(
+                              widget: Text(
+                                'Skip',
+                                style: AppStyles.body14(
+                                  context,
+                                ).copyWith(height: 1),
+                              ),
+                              onTap: () => goToCreateUser(),
+                            ),
+                            CustomAnimatedButton(
+                              widget: Icon(
+                                Icons.navigate_next_outlined,
+                                size: context.sp(14),
+                              ),
+                              onTap: () => controller.nextPage(
+                                duration: Duration(milliseconds: 300),
+                                curve: Curves.linear,
+                              ),
+                            ),
+                          ],
                         ),
-                        onTap: () => goToCreateUser(),
-                      )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          CustomAnimatedButton(
-                            widget: Text(
-                              'Skip',
-                              style: AppStyles.body14(
-                                context,
-                              ).copyWith(height: 1),
-                            ),
-                            onTap: () => goToCreateUser(),
-                          ),
-                          CustomAnimatedButton(
-                            widget: Icon(
-                              Icons.navigate_next_outlined,
-                              size: context.sp(14),
-                            ),
-                            onTap: () => controller.nextPage(
-                              duration: Duration(milliseconds: 300),
-                              curve: Curves.linear,
-                            ),
-                          ),
-                        ],
-                      ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
