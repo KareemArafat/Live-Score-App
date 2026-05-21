@@ -42,31 +42,38 @@ class _DayMatchesListState extends State<DayMatchesList> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DayMatchesCubit, DayMatchesState>(
+    return BlocConsumer<DayMatchesCubit, DayMatchesState>(
+      listener: (context, state) {
+        if (state is DayMatchesSuccess) {
+          allMatches = state.allMatches;
+          favMatches = state.favMatches;
+        }
+      },
       builder: (context, state) {
         if (state is DayMatchesSuccess || state is RefreshLoading) {
           refresh = true;
-          if (state is DayMatchesSuccess) {
-            allMatches = state.allMatches;
-            favMatches = state.favMatches;
-          }
           final leaguesMatches = groupMatchesByLeague(allMatches);
-          return SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) {
-                if (favMatches.isNotEmpty && index == 0) {
-                  return FavMatchesList(favMatches: favMatches);
-                }
+          return SliverPadding(
+            padding: EdgeInsets.only(top: 20),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  if (favMatches.isNotEmpty && index == 0) {
+                    return FavMatchesList(favMatches: favMatches);
+                  }
 
-                final leaguesMatchesList = favMatches.isNotEmpty
-                    ? leaguesMatches[index - 1]
-                    : leaguesMatches[index];
+                  final leaguesMatchesList = favMatches.isNotEmpty
+                      ? leaguesMatches[index - 1]
+                      : leaguesMatches[index];
 
-                return LeagueDayMatchesList(leagueMatches: leaguesMatchesList);
-              },
-              childCount: favMatches.isNotEmpty
-                  ? leaguesMatches.length + 1
-                  : leaguesMatches.length,
+                  return LeagueDayMatchesList(
+                    leagueMatches: leaguesMatchesList,
+                  );
+                },
+                childCount: favMatches.isNotEmpty
+                    ? leaguesMatches.length + 1
+                    : leaguesMatches.length,
+              ),
             ),
           );
         } else if (state is DayMatchesFailure) {
@@ -79,7 +86,10 @@ class _DayMatchesListState extends State<DayMatchesList> {
           );
         } else {
           refresh = false;
-          return SliverToBoxAdapter(child: CustomLoadingWidget());
+          return SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(child: CustomLoadingWidget()),
+          );
         }
       },
     );

@@ -3,30 +3,72 @@ import 'package:live_score_app/features/day%20matches/presentation/widgets/date_
 import 'package:live_score_app/features/day%20matches/presentation/widgets/day_matches_list.dart';
 import 'package:live_score_app/features/search/presentation/widgets/search_field.dart';
 
-class MatchesPageBody extends StatelessWidget {
+class MatchesPageBody extends StatefulWidget {
   const MatchesPageBody({super.key});
+
+  @override
+  State<MatchesPageBody> createState() => _MatchesPageBodyState();
+}
+
+class _MatchesPageBodyState extends State<MatchesPageBody> {
+  final ScrollController controller = ScrollController();
+  bool hideTopBar = false;
+
+  @override
+  void initState() {
+    controller.addListener(() {
+      if (controller.offset > 20 && !hideTopBar) {
+        setState(() {
+          hideTopBar = true;
+        });
+      } else if (controller.offset <= 20 && hideTopBar) {
+        setState(() {
+          hideTopBar = false;
+        });
+      }
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-
-          leading: Builder(
-            builder: (context) => IconButton(
-              icon: const Icon(Icons.menu, color: Colors.white),
-              onPressed: () => Scaffold.of(context).openDrawer(),
+        AnimatedContainer(
+          duration: Duration(milliseconds: 150),
+          height: hideTopBar ? 0 : kToolbarHeight,
+          child: AppBar(
+            backgroundColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            titleSpacing: 0,
+            automaticallyImplyLeading: false,
+            title: Row(
+              children: [
+                Builder(
+                  builder: (context) => IconButton(
+                    icon: const Icon(Icons.menu, color: Colors.white),
+                    onPressed: () => Scaffold.of(context).openDrawer(),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Expanded(child: SearchField()),
+              ],
             ),
           ),
-
-          title: const SearchField(),
         ),
-
-        const DateSection(),
-
-        Expanded(child: CustomScrollView(slivers: [const DayMatchesList()])),
+        DateSection(),
+        Expanded(
+          child: CustomScrollView(
+            controller: controller,
+            slivers: [DayMatchesList()],
+          ),
+        ),
       ],
     );
   }

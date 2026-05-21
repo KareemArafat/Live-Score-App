@@ -15,15 +15,15 @@ class SearchTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: EdgeInsets.symmetric(horizontal: 8),
+      padding: EdgeInsets.symmetric(horizontal: context.w(8)),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(100),
       ),
       child: TextField(
         focusNode: focusNode,
         controller: controller,
+        style: AppStyles.body14(context),
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           isDense: true,
@@ -32,11 +32,12 @@ class SearchTextField extends StatelessWidget {
           hintStyle: AppStyles.body14(context),
           prefixIcon: Icon(
             Icons.search,
-            size: context.sp(18),
+            size: context.sp(14),
             color: Colors.white,
           ),
           border: InputBorder.none,
         ),
+
         onTapOutside: (event) {
           controller.clear();
           focusNode.unfocus();

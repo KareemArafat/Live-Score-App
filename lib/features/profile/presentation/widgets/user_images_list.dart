@@ -52,9 +52,8 @@ class _UserImagesListState extends State<UserImagesList> {
         itemBuilder: (context, index) {
           double diff = (currentPage - index).abs();
           double scale = (1 - (diff * 0.3)).clamp(0.7, 1.0);
-          return AnimatedScale(
+          return Transform.scale(
             scale: scale,
-            duration: Duration(milliseconds: 200),
             child: UserImagesListItem(image: images[index]),
           );
         },
