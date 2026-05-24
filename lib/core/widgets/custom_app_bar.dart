@@ -20,7 +20,7 @@ class CustomAppBar extends StatelessWidget {
               icon: Icon(
                 isHome ? Icons.menu : Icons.arrow_back,
                 color: Colors.white,
-                size: context.rMin(25),
+                size: context.sp(20),
               ),
               onPressed: () => isHome
                   ? Scaffold.of(context).openDrawer()

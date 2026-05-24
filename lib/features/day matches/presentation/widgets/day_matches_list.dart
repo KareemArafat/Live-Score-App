@@ -78,7 +78,7 @@ class _DayMatchesListState extends State<DayMatchesList> {
           );
         } else if (state is DayMatchesFailure) {
           refresh = false;
-          return SliverToBoxAdapter(
+          return SliverFillRemaining(
             child: CustomErrorWidget(
               errorMess: state.errMess,
               onPressed: () => cubit.getDayMatches(),
@@ -88,7 +88,7 @@ class _DayMatchesListState extends State<DayMatchesList> {
           refresh = false;
           return SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(child: CustomLoadingWidget()),
+            child: CustomLoadingWidget(),
           );
         }
       },
