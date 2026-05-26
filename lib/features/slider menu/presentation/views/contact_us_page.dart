@@ -19,7 +19,7 @@ class ContactUs extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          padding: const EdgeInsets.only(left: 16, right: 16, top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -36,7 +36,7 @@ class ContactUs extends StatelessWidget {
                   context,
                 ).copyWith(fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 20),
               SupportButton(
                 icon: AppImages.gmail,
                 text: 'Email',
@@ -49,7 +49,7 @@ class ContactUs extends StatelessWidget {
                 'For general inquiries or detailed issues, send us an email and we’ll get back to you soon.',
                 style: AppStyles.grayBody12(context),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 16),
               SupportButton(
                 icon: AppImages.whatsapp,
                 text: 'WhatsApp',
@@ -60,7 +60,7 @@ class ContactUs extends StatelessWidget {
                 style: AppStyles.grayBody12(context),
               ),
 
-              SizedBox(height: 24),
+              SizedBox(height: 40),
               Text(
                 'Thank you for using our app and supporting us ❤️',
                 style: AppStyles.body14(context),

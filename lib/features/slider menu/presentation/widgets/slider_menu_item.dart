@@ -15,10 +15,12 @@ class SliderMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(iconData, color: Colors.white, size: context.rMin(20)),
-      title: Text(tittle, style: AppStyles.body14(context)),
-      onTap: onTap,
+    return Flexible(
+      child: ListTile(
+        leading: Icon(iconData, color: Colors.white, size: context.rMin(20)),
+        title: Text(tittle, style: AppStyles.body14(context)),
+        onTap: onTap,
+      ),
     );
   }
 }

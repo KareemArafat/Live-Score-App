@@ -110,8 +110,8 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
     return Column(
       children: [
         SizedBox(height: 2),
-        Image.asset(image, height: context.rMin(30)),
-        Text(label, style: AppStyles.body14(context)),
+        Image.asset(image, height: context.rMin(25)),
+        Text(label, style: AppStyles.body10(context)),
       ],
     );
   }

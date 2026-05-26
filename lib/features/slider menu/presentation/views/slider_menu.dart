@@ -7,9 +7,11 @@ import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
+import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
+import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
 import 'package:live_score_app/features/slider%20menu/presentation/widgets/slider_menu_item.dart';
-import 'package:live_score_app/features/slider%20menu/presentation/widgets/user_image.dart';
+import 'package:live_score_app/shard/widgets/user_image.dart';
 
 class SliderMenu extends StatelessWidget {
   const SliderMenu({super.key});
@@ -21,44 +23,53 @@ class SliderMenu extends StatelessWidget {
     return Drawer(
       backgroundColor: AppColors.groundColor,
       shadowColor: AppColors.baseColor1,
-
-      child: ListView(
-        children: [
-          DrawerHeader(
-            margin: EdgeInsets.symmetric(vertical: context.h(20)),
-            child: Column(
-              children: [
-                UserImage(image: user?.image ?? ''),
-                SizedBox(height: 10),
-                Text(
-                  user?.name ?? '',
-                  style: AppStyles.heading18(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.bold),
-                ),
-              ],
+      width: context.w(250),
+      child: SafeArea(
+        child: ListView(
+          children: [
+            SizedBox(height: context.h(24)),
+            Center(
+              child: CustomGradientBorder(
+                height: context.rMin(100),
+                border: 500,
+                linearGradient: AppColors.blueGradient,
+                child: UserImage(image: user?.image ?? ''),
+              ),
             ),
-          ),
-          SliderMenuItem(
-            iconData: Icons.notifications,
-            tittle: 'Notifications',
-            onTap: () {},
-          ),
-          SliderMenuItem(
-            iconData: Icons.share,
-            tittle: 'Share App',
-            onTap: () => shareItem(
-              url:
-                  'The best live score app is here! ⚽\n\n'
-                  'https://github.com/KareemArafat/Live-score',
+            SizedBox(height: context.h(12)),
+            Text(
+              user?.name ?? '',
+              style: AppStyles.heading16(
+                context,
+              ).copyWith(fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
             ),
-          ),
-          SliderMenuItem(
-            iconData: Icons.support_agent,
-            tittle: 'Contact US',
-            onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
-          ),
-        ],
+            SizedBox(height: context.h(12)),
+            CustomGradientWidget(
+              widget: Divider(thickness: 2, endIndent: 50, indent: 50),
+            ),
+            SizedBox(height: context.h(12)),
+            SliderMenuItem(
+              iconData: Icons.notifications,
+              tittle: 'Notifications',
+              onTap: () {},
+            ),
+            SliderMenuItem(
+              iconData: Icons.share,
+              tittle: 'Share App',
+              onTap: () => shareItem(
+                url:
+                    'The best live score app is here! ⚽\n\n'
+                    'https://github.com/KareemArafat/Live-score',
+              ),
+            ),
+            SliderMenuItem(
+              iconData: Icons.support_agent,
+              tittle: 'Contact US',
+              onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
+            ),
+          ],
+        ),
       ),
     );
   }
