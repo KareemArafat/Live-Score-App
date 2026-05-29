@@ -36,10 +36,9 @@ class _DayMatchesPageBodyState extends State<DayMatchesPageBody> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AnimatedContainer(
-          duration: Duration(milliseconds: 150),
-          height: hideTopBar ? 0 : kToolbarHeight,
-          child: CustomAppBar(isHome: true),
+        AnimatedSize(
+          duration: Duration(milliseconds: 100),
+          child: hideTopBar ? SizedBox.shrink() : CustomAppBar(isHome: true),
         ),
         SizedBox(height: 10),
         DateSection(),

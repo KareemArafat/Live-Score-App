@@ -40,65 +40,75 @@ class _DateSectionState extends State<DateSection> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Stack(
+      alignment: AlignmentGeometry.center,
       children: [
-        IconButton(
-          onPressed: () {
-            showDialog(
-              context: context,
-              builder: (context) => CalendarSheet(
-                onSelect: (selectedDate) {
-                  setState(() {
-                    getDateInfo(calenderDate: selectedDate);
-                  });
-                  cubit.day = dayDate;
-                  cubit.getDayMatches();
-                },
-              ),
-            );
-          },
-          icon: Icon(
-            Icons.calendar_month_outlined,
-            color: AppColors.grayColor,
-            size: context.sp(20),
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => CalendarSheet(
+                        onSelect: (selectedDate) {
+                          setState(() {
+                            getDateInfo(calenderDate: selectedDate);
+                          });
+                          cubit.day = dayDate;
+                          cubit.getDayMatches();
+                        },
+                      ),
+                    );
+                  },
+                  icon: Icon(
+                    Icons.calendar_month_outlined,
+                    color: AppColors.grayColor,
+                    size: context.sp(20),
+                  ),
+                ),
+                Text(dayDate, style: AppStyles.grayBody12(context)),
+              ],
+            ),
+
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    setState(() {
+                      getDateInfo(calenderDate: selectedDate, count: -1);
+                    });
+                    cubit.day = dayDate;
+                    cubit.getDayMatches();
+                  },
+                  icon: Icon(
+                    Icons.arrow_circle_left_outlined,
+                    size: context.sp(28),
+                    color: AppColors.grayColor,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () {
+                    setState(() {
+                      getDateInfo(calenderDate: selectedDate, count: 1);
+                    });
+                    cubit.day = dayDate;
+                    cubit.getDayMatches();
+                  },
+                  icon: Icon(
+                    Icons.arrow_circle_right_outlined,
+                    size: context.sp(28),
+                    color: AppColors.grayColor,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        Text(dayDate, style: AppStyles.grayBody12(context)),
-        Spacer(flex: 2),
-        Text(
-          dayName,
-          style: AppStyles.heading16(context),
-          overflow: TextOverflow.ellipsis,
-        ),
-        Spacer(flex: 3),
-        IconButton(
-          onPressed: () {
-            setState(() {
-              getDateInfo(calenderDate: selectedDate, count: -1);
-            });
-            cubit.day = dayDate;
-            cubit.getDayMatches();
-          },
-          icon: Icon(
-            Icons.arrow_circle_left_outlined,
-            size: context.sp(28),
-            color: AppColors.grayColor,
-          ),
-        ),
-        IconButton(
-          onPressed: () {
-            setState(() {
-              getDateInfo(calenderDate: selectedDate, count: 1);
-            });
-            cubit.day = dayDate;
-            cubit.getDayMatches();
-          },
-          icon: Icon(
-            Icons.arrow_circle_right_outlined,
-            size: context.sp(28),
-            color: AppColors.grayColor,
-          ),
-        ),
+
+        Text(dayName, style: AppStyles.heading16(context)),
       ],
     );
   }

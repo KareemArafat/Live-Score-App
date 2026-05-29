@@ -9,27 +9,23 @@ class CustomAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.transparent,
-      scrolledUnderElevation: 0,
-      automaticallyImplyLeading: false,
-      title: Row(
-        children: [
-          Builder(
-            builder: (context) => IconButton(
-              icon: Icon(
-                isHome ? Icons.menu : Icons.arrow_back,
-                color: Colors.white,
-                size: context.sp(20),
-              ),
-              onPressed: () => isHome
-                  ? Scaffold.of(context).openDrawer()
-                  : GoRouter.of(context).pop(),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Builder(
+          builder: (context) => IconButton(
+            icon: Icon(
+              isHome ? Icons.menu : Icons.arrow_back,
+              color: Colors.white,
+              size: context.sp(20),
             ),
+            onPressed: () => isHome
+                ? Scaffold.of(context).openDrawer()
+                : GoRouter.of(context).pop(),
           ),
-          Expanded(child: SearchField()),
-        ],
-      ),
+        ),
+        Expanded(child: SearchField()),
+      ],
     );
   }
 }
