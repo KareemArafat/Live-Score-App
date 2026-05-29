@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:live_score_app/features/day%20matches/presentation/widgets/league_title.dart';
+import 'package:live_score_app/features/day_matches/presentation/widgets/league_title.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/widgets/match_result_row.dart';
 

@@ -10,7 +10,7 @@ import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
-import 'package:live_score_app/features/slider%20menu/presentation/widgets/slider_menu_item.dart';
+import 'package:live_score_app/features/slider_menu/presentation/widgets/slider_menu_item.dart';
 import 'package:live_score_app/shard/widgets/user_image.dart';
 
 class SliderMenu extends StatelessWidget {

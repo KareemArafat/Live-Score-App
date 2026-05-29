@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
@@ -24,10 +25,13 @@ class MatchResultRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         child: Row(
           children: [
-            CustomNetworkImage(imageUrl: match.homeTeamImage, size: 18),
+            CustomNetworkImage(
+              imageUrl: match.homeTeamImage,
+              size: context.rMin(16),
+            ),
             SizedBox(width: 3),
             SizedBox(
-              width: 90,
+              width: context.screenWidth / 3.5,
               child: Text(match.homeTeamName, style: AppStyles.body10(context)),
             ),
             Spacer(),
@@ -36,12 +40,12 @@ class MatchResultRow extends StatelessWidget {
               awayGoals: match.awayTeamGoals,
               status: match.status,
               time: matchTime,
-              radius: 26,
+              radius: context.rMin(30),
               minutes: match.minutes,
             ),
             Spacer(),
             SizedBox(
-              width: 90,
+              width: context.screenWidth / 3.5,
               child: Text(
                 textAlign: TextAlign.right,
                 match.awayTeamName,
@@ -49,7 +53,10 @@ class MatchResultRow extends StatelessWidget {
               ),
             ),
             SizedBox(width: 3),
-            CustomNetworkImage(imageUrl: match.awayTeamImage, size: 18),
+            CustomNetworkImage(
+              imageUrl: match.awayTeamImage,
+              size: context.rMin(16),
+            ),
           ],
         ),
       ),

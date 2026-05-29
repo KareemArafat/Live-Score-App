@@ -3,7 +3,7 @@ import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
-import 'package:live_score_app/features/slider%20menu/presentation/widgets/support_button.dart';
+import 'package:live_score_app/features/slider_menu/presentation/widgets/support_button.dart';
 
 class ContactUs extends StatelessWidget {
   const ContactUs({super.key});

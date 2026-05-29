@@ -3,8 +3,8 @@ import 'package:dio/dio.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
-import 'package:live_score_app/features/day%20matches/data/data_source/day_matches_remote_data_source.dart';
-import 'package:live_score_app/features/day%20matches/domain/repos/day_matches_repo.dart';
+import 'package:live_score_app/features/day_matches/data/data_source/day_matches_remote_data_source.dart';
+import 'package:live_score_app/features/day_matches/domain/repos/day_matches_repo.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
 

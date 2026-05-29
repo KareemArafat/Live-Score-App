@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/widgets/custom_app_bar.dart';
-import 'package:live_score_app/features/day%20matches/presentation/widgets/date_section.dart';
-import 'package:live_score_app/features/day%20matches/presentation/widgets/day_matches_list.dart';
+import 'package:live_score_app/features/day_matches/presentation/widgets/date_section.dart';
+import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_list.dart';
 
 class DayMatchesPageBody extends StatefulWidget {
   const DayMatchesPageBody({super.key});
@@ -42,12 +42,7 @@ class _DayMatchesPageBodyState extends State<DayMatchesPageBody> {
         ),
         SizedBox(height: 10),
         DateSection(),
-        Expanded(
-          child: CustomScrollView(
-            controller: controller,
-            slivers: [DayMatchesList()],
-          ),
-        ),
+        Expanded(child: DayMatchesList(controller: controller)),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/enums.dart';
@@ -53,31 +54,37 @@ class MatchResultState extends StatelessWidget {
 
     return matchPlayedStats.contains(status)
         ? Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               SizedBox(
-                width: 18,
+                width: context.w(16),
                 child: Text(
                   textAlign: TextAlign.center,
                   homeGoals.toString(),
-                  style: AppStyles.body12(context).copyWith(fontWeight: FontWeight.w500),
+                  style: AppStyles.body10(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
               CustomGradientBorder(
                 linearGradient: AppColors.greenGradient,
-                border: 18,
+                border: 100,
                 height: radius,
                 width: radius,
                 child: Center(
-                  child: Text(_getMatchState(), style: AppStyles.body10(context)),
+                  child: Text(
+                    _getMatchState(),
+                    style: AppStyles.body8(context),
+                  ),
                 ),
               ),
               SizedBox(
-                width: 18,
+                width: context.w(16),
                 child: Text(
                   textAlign: TextAlign.center,
                   awayGoals.toString(),
-                  style: AppStyles.body12(context).copyWith(fontWeight: FontWeight.w500),
+                  style: AppStyles.body10(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
