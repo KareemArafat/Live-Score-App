@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
@@ -13,7 +14,7 @@ class FavMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.only(bottom: 25),
+      padding: EdgeInsets.only(bottom: context.h(30)),
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: favMatches.length + 1,
@@ -25,7 +26,10 @@ class FavMatchesList extends StatelessWidget {
               linearGradient: AppColors.blueGradient,
               border: 8,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.w(8),
+                  vertical: context.h(12),
+                ),
                 child: Row(
                   children: [
                     CustomGradientWidget(
@@ -45,7 +49,7 @@ class FavMatchesList extends StatelessWidget {
             ),
           );
         }
-        return MatchResultRow(match: favMatches[index - 1]);
+        return MatchResultRow(matchEntity: favMatches[index - 1]);
       },
     );
   }

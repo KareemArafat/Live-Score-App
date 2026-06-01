@@ -19,7 +19,10 @@ class LeagueTitle extends StatelessWidget {
         linearGradient: AppColors.blueGradient,
         border: 8,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.w(8),
+            vertical: context.h(12),
+          ),
           child: Row(
             children: [
               CustomNetworkImage(

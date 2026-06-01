@@ -42,7 +42,7 @@ class LiveScoreApp extends StatelessWidget {
       ],
 
       child: SizeProvider(
-        baseSize: const Size(360, 800),
+        baseSize: const Size(393, 852),
         child: MaterialApp.router(
           routerConfig: AppRouters.router(isSeen),
           debugShowCheckedModeBanner: false,

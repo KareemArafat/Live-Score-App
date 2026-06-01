@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/league_title.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/widgets/match_result_row.dart';
@@ -10,7 +11,7 @@ class LeagueDayMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.only(bottom: 25),
+      padding: EdgeInsets.only(bottom: context.h(30)),
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: leagueMatches.length + 1,
@@ -18,7 +19,7 @@ class LeagueDayMatchesList extends StatelessWidget {
         if (index == 0) {
           return LeagueTitle(league: leagueMatches.first.league);
         }
-        return MatchResultRow(match: leagueMatches[index - 1]);
+        return MatchResultRow(matchEntity: leagueMatches[index - 1]);
       },
     );
   }

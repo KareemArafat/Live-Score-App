@@ -124,7 +124,7 @@ class _LeagueMatchesViewState extends State<LeagueMatchesView>
                     )
                   : const SizedBox(height: 10);
             }
-            return MatchResultRow(match: matchesList[index - 1]);
+            return MatchResultRow(matchEntity: matchesList[index - 1]);
           },
         );
       },
