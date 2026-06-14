@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
@@ -14,25 +15,24 @@ class EventsList extends StatelessWidget {
       itemCount: events.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return _eventsTitle('Match Events', context);
+          return Center(
+            child: Container(
+              margin: EdgeInsets.symmetric(vertical: 12),
+              padding: EdgeInsets.symmetric(
+                horizontal: context.w(8),
+                vertical: 4,
+              ),
+              decoration: BoxDecoration(
+                gradient: AppColors.blueGradient,
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: Text('Match Events', style: AppStyles.body10(context)),
+            ),
+          );
         }
         final item = events[index - 1];
         return EventsItem(eventEntity: item);
       },
-    );
-  }
-
-  Widget _eventsTitle(String text, BuildContext context) {
-    return Center(
-      child: Container(
-        margin: EdgeInsets.symmetric(vertical: 12),
-        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          gradient: AppColors.blueGradient,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(text, style: AppStyles.body10(context)),
-      ),
     );
   }
 }

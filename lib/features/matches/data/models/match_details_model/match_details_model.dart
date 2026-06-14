@@ -151,10 +151,12 @@ class MatchDetailsModel {
       hasStats: hasStats ?? false,
       hasStandings: hasStandings ?? false,
       info: MatchInfoEntity(
-        startTime: startTime ?? '',
-        venueName: venue?.shortName ?? '',
-        venueCapacity: venue?.capacity ?? 50000,
-        officialName: officials.isNotEmpty ? officials[0].name! : 'Un Known',
+        startTime: startTime!,
+        leagueName: competitionDisplayName!,
+        leagueImage: ApiConst.leagueImage(competitionId!),
+        venueName: venue?.shortName,
+        venueCapacity: venue?.capacity,
+        officialName: officials[0].name,
       ),
     );
   }
