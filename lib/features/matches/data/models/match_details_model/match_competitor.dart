@@ -22,7 +22,7 @@ class MatchCompetitor {
     required this.awayColor,
     required this.mainCompetitionId,
   });
-
+ 
   final int? id;
   final int? countryId;
   final int? sportId;

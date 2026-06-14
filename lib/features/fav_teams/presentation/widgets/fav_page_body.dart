@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
-import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
-import 'package:live_score_app/features/fav%20teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
-import 'package:live_score_app/features/fav%20teams/presentation/widgets/fav_team_card.dart';
+import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
+import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
+import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_team_card.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 
 class FavPageBody extends StatelessWidget {

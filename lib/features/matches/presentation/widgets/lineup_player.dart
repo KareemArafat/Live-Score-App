@@ -10,7 +10,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/lineup_play
 class LineupPlayer extends StatelessWidget {
   const LineupPlayer({super.key, required this.player, required this.events});
   final LineupMemberEntity player;
-  final List<EventsEntity> events;
+  final List<EventEntity> events;
 
   bool getPlayerStat(String statName) {
     for (var event in events) {

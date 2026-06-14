@@ -6,7 +6,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/events_item
 
 class EventsList extends StatelessWidget {
   const EventsList({super.key, required this.events});
-  final List<EventsEntity> events;
+  final List<EventEntity> events;
 
   @override
   Widget build(BuildContext context) {
@@ -17,12 +17,12 @@ class EventsList extends StatelessWidget {
           return _eventsTitle('Match Events', context);
         }
         final item = events[index - 1];
-        return EventsItem(event: item);
+        return EventsItem(eventEntity: item);
       },
     );
   }
 
-  Widget _eventsTitle(String text,BuildContext context) {
+  Widget _eventsTitle(String text, BuildContext context) {
     return Center(
       child: Container(
         margin: EdgeInsets.symmetric(vertical: 12),

@@ -41,8 +41,8 @@ class DayMatchesRepoImpl extends DayMatchesRepo {
 
     for (var match in allMatches) {
       for (var team in favTeams) {
-        if (match.homeTeamId == team.teamId ||
-            match.awayTeamId == team.teamId) {
+        if (match.homeTeam.teamId == team.teamId ||
+            match.awayTeam.teamId == team.teamId) {
           favMatches.add(match);
           break;
         }

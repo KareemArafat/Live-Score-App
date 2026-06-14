@@ -6,9 +6,9 @@ import 'package:live_score_app/features/day_matches/data/repos/day_matches_repo_
 import 'package:live_score_app/features/day_matches/domain/repos/day_matches_repo.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_all_matches_use_case.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_fav_matches_use_case.dart';
-import 'package:live_score_app/features/fav teams/data/data_source/fav_teams_local_data_source.dart';
-import 'package:live_score_app/features/fav teams/data/repos/fav_teams_repo_impl.dart';
-import 'package:live_score_app/features/fav teams/domain/repos/fav_teams_repo.dart';
+import 'package:live_score_app/features/fav_teams/data/data_source/fav_teams_local_data_source.dart';
+import 'package:live_score_app/features/fav_teams/data/repos/fav_teams_repo_impl.dart';
+import 'package:live_score_app/features/fav_teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/features/leagues/data/data_sources/leagues_remote_data_source.dart';
 import 'package:live_score_app/features/leagues/data/repos/leagues_repo_impl.dart';
 import 'package:live_score_app/features/leagues/domain/repos/leagues_repo.dart';

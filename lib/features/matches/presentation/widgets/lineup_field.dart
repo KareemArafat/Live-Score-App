@@ -7,7 +7,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/lineup_play
 class LineupField extends StatelessWidget {
   const LineupField({super.key, required this.lineup, required this.events});
   final LineupEntity lineup;
-  final List<EventsEntity> events;
+  final List<EventEntity> events;
 
   @override
   Widget build(BuildContext context) {

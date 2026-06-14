@@ -126,7 +126,7 @@ class MatchDetailsModel {
       for (var i in members) i.id ?? 0: i,
     };
 
-    final List<EventsEntity> eventsList = [];
+    final List<EventEntity> eventsList = [];
     for (var i in events) {
       eventsList.add(i.toEntity(membersMap));
     }

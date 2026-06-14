@@ -1,15 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-class LeagueStatsEntity extends Equatable {
-  final List<LeaguePlayersStatsEntity> goals;
-  final List<LeaguePlayersStatsEntity> assists;
-
-  const LeagueStatsEntity({required this.goals, required this.assists});
-
-  @override
-  List<Object?> get props => [goals, assists];
-}
-
 class LeaguePlayersStatsEntity extends Equatable {
   final int playerId;
   final String playerName;

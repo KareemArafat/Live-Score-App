@@ -36,13 +36,13 @@ class MatchDetailsSection extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomNetworkImage(
-                      imageUrl: match.homeTeamImage,
+                      imageUrl: match.homeTeam.teamImage,
                       size: context.rMin(35),
                     ),
                     SizedBox(height: 5),
                     Text(
                       textAlign: TextAlign.center,
-                      match.homeTeamName,
+                      match.homeTeam.teamName,
                       style: AppStyles.body14(context),
                     ),
                   ],
@@ -68,13 +68,13 @@ class MatchDetailsSection extends StatelessWidget {
                 child: Column(
                   children: [
                     CustomNetworkImage(
-                      imageUrl: match.awayTeamImage,
+                      imageUrl: match.awayTeam.teamImage,
                       size: context.rMin(35),
                     ),
                     SizedBox(height: 5),
                     Text(
                       textAlign: TextAlign.center,
-                      match.awayTeamName,
+                      match.awayTeam.teamName,
                       style: AppStyles.body14(context),
                     ),
                   ],

@@ -22,14 +22,14 @@ class MatchResultRow extends StatelessWidget {
         child: Row(
           children: [
             CustomNetworkImage(
-              imageUrl: matchEntity.homeTeamImage,
+              imageUrl: matchEntity.homeTeam.teamImage,
               size: context.rMin(16),
             ),
             SizedBox(width: 3),
             SizedBox(
               width: context.screenWidth / 3.5,
               child: Text(
-                matchEntity.homeTeamName,
+                matchEntity.homeTeam.teamName,
                 style: AppStyles.body10(context),
               ),
             ),
@@ -40,13 +40,13 @@ class MatchResultRow extends StatelessWidget {
               width: context.screenWidth / 3.5,
               child: Text(
                 textAlign: TextAlign.right,
-                matchEntity.awayTeamName,
+                matchEntity.awayTeam.teamName,
                 style: AppStyles.body10(context),
               ),
             ),
             SizedBox(width: 3),
             CustomNetworkImage(
-              imageUrl: matchEntity.awayTeamImage,
+              imageUrl: matchEntity.awayTeam.teamImage,
               size: context.rMin(16),
             ),
           ],

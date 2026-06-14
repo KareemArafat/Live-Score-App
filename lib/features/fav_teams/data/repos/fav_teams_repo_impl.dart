@@ -1,5 +1,5 @@
-import 'package:live_score_app/features/fav%20teams/data/data_source/fav_teams_local_data_source.dart';
-import 'package:live_score_app/features/fav%20teams/domain/repos/fav_teams_repo.dart';
+import 'package:live_score_app/features/fav_teams/data/data_source/fav_teams_local_data_source.dart';
+import 'package:live_score_app/features/fav_teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
 
 class FavTeamsRepoImpl extends FavTeamsRepo {

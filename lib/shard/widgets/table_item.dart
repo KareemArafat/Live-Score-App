@@ -13,7 +13,7 @@ class TableItem extends StatelessWidget {
     this.textColor = Colors.white,
     this.isSelected = false,
   });
-  final RowEntity teamRow;
+  final TableRowEntity teamRow;
   final Color textColor;
   final bool isSelected;
 
@@ -39,14 +39,14 @@ class TableItem extends StatelessWidget {
               ),
             ),
             SizedBox(width: 10),
-            CustomNetworkImage(imageUrl: teamRow.team!.teamImage, size: 15),
+            CustomNetworkImage(imageUrl: teamRow.team.teamImage, size: 15),
             SizedBox(width: 5),
             SizedBox(
               width: 100,
               child: Text(
-                teamRow.team!.teamName.length > 20
-                    ? "${teamRow.team!.teamName.substring(0, 15)}..."
-                    : teamRow.team!.teamName,
+                teamRow.team.teamName.length > 20
+                    ? "${teamRow.team.teamName.substring(0, 15)}..."
+                    : teamRow.team.teamName,
                 overflow: TextOverflow.ellipsis,
                 style: AppStyles.body10(context).copyWith(color: textColor),
               ),
@@ -67,7 +67,9 @@ class TableItem extends StatelessWidget {
               child: Center(
                 child: Text(
                   teamRow.wins.toString(),
-                  style: AppStyles.body10(context).copyWith(color: Colors.green),
+                  style: AppStyles.body10(
+                    context,
+                  ).copyWith(color: Colors.green),
                 ),
               ),
             ),
@@ -77,7 +79,9 @@ class TableItem extends StatelessWidget {
               child: Center(
                 child: Text(
                   teamRow.draws.toString(),
-                  style: AppStyles.body10(context).copyWith(color: Colors.yellow),
+                  style: AppStyles.body10(
+                    context,
+                  ).copyWith(color: Colors.yellow),
                 ),
               ),
             ),
@@ -117,10 +121,9 @@ class TableItem extends StatelessWidget {
               child: Center(
                 child: Text(
                   teamRow.totalPoints.toString(),
-                  style: AppStyles.body10(context).copyWith(
-                    color: textColor,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppStyles.body10(
+                    context,
+                  ).copyWith(color: textColor, fontWeight: FontWeight.w700),
                 ),
               ),
             ),

@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/api/api_service.dart';
-import 'package:live_score_app/shard/models/matches_model/game.dart';
+import 'package:live_score_app/shard/models/match_model.dart';
 
 abstract class DayMatchesRemoteDataSource {
-  Future<List<Game>> getDayMatches({String? day});
+  Future<List<MatchModel>> getDayMatches({String? day});
 }
 
 class DayMatchesRemoteDataSourceImpl extends DayMatchesRemoteDataSource {
@@ -14,7 +14,7 @@ class DayMatchesRemoteDataSourceImpl extends DayMatchesRemoteDataSource {
   DayMatchesRemoteDataSourceImpl(this._apiServices);
 
   @override
-  Future<List<Game>> getDayMatches({String? day}) async {
+  Future<List<MatchModel>> getDayMatches({String? day}) async {
     final key = day ?? 'today';
     if (cache.containsKey(key)) {
       return cache[key];
@@ -28,9 +28,9 @@ class DayMatchesRemoteDataSourceImpl extends DayMatchesRemoteDataSource {
       cancelToken: cancelToken,
     );
 
-    List<Game> matches = [];
+    List<MatchModel> matches = [];
     for (var item in response['games']) {
-      matches.add(Game.fromJson(item));
+      matches.add(MatchModel.fromJson(item));
     }
 
     cache[key] = matches;

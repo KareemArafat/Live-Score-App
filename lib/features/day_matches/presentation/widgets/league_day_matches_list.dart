@@ -17,7 +17,10 @@ class LeagueDayMatchesList extends StatelessWidget {
       itemCount: leagueMatches.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return LeagueTitle(league: leagueMatches.first.league);
+          return LeagueTitle(
+            name: leagueMatches.first.leagueName,
+            image: leagueMatches.first.leagueImage,
+          );
         }
         return MatchResultRow(matchEntity: leagueMatches[index - 1]);
       },

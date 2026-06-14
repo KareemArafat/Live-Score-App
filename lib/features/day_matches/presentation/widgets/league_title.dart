@@ -5,11 +5,11 @@ import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_network_image.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
 
 class LeagueTitle extends StatelessWidget {
-  const LeagueTitle({super.key, required this.league});
-  final LeagueEntity league;
+  const LeagueTitle({super.key, required this.name, required this.image});
+  final String name;
+  final String image;
 
   @override
   Widget build(BuildContext context) {
@@ -25,14 +25,11 @@ class LeagueTitle extends StatelessWidget {
           ),
           child: Row(
             children: [
-              CustomNetworkImage(
-                imageUrl: league.leagueImage,
-                size: context.rMin(24),
-              ),
+              CustomNetworkImage(imageUrl: image, size: context.rMin(24)),
               SizedBox(width: 10),
               Flexible(
                 child: Text(
-                  leagueNameSplit(league.leagueName),
+                  leagueNameSplit(name),
                   style: AppStyles.heading16(context),
                 ),
               ),

@@ -49,6 +49,7 @@ class MatchStatus {
       case MatchStatusEnum.fro:
       case MatchStatusEnum.abandoned:
       case MatchStatusEnum.suspend:
+      case MatchStatusEnum.awarded:
         text = matchStatus.value;
         circleActive = false;
         break;
