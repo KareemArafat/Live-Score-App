@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/leagues/domain/entities/league_stats_entity/league_player_states_entity.dart';
 import 'package:live_score_app/core/widgets/custom_network_image.dart';
@@ -20,14 +21,16 @@ class StatsAssistsItem extends StatelessWidget {
             child: Text(rank.toString(), style: AppStyles.body12(context)),
           ),
           SizedBox(width: 5),
-        PlayerImage(image: player.playerImage),
+          PlayerImage(image: player.playerImage, radius: context.rMin(15)),
           SizedBox(width: 5),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 player.playerName,
-                style: AppStyles.body12(context).copyWith(fontWeight: FontWeight.w500),
+                style: AppStyles.body12(
+                  context,
+                ).copyWith(fontWeight: FontWeight.w500),
               ),
               Row(
                 children: [
@@ -42,7 +45,10 @@ class StatsAssistsItem extends StatelessWidget {
           SizedBox(
             width: 50,
             child: Center(
-              child: Text(player.assists.toString(), style: AppStyles.body12(context)),
+              child: Text(
+                player.assists.toString(),
+                style: AppStyles.body12(context),
+              ),
             ),
           ),
         ],

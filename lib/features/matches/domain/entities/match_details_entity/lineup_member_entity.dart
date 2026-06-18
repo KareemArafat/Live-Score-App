@@ -33,7 +33,9 @@ class LineupMemberEntity {
 
   int getStat(String name) {
     for (final stat in memberStats) {
-      if (stat.statName == name) return int.parse(stat.statValue);
+      if (stat.statName == name) {
+        return int.parse(stat.statValue.split('(').first);
+      }
     }
     return 0;
   }

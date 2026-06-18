@@ -4,8 +4,8 @@ import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_entity.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_bench.dart';
+import 'package:live_score_app/features/matches/presentation/widgets/lineup_coach.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_field.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
 
 class LineupTabBarView extends StatelessWidget {
   const LineupTabBarView({
@@ -56,27 +56,9 @@ class LineupTabBarView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 50),
-              Container(
-                padding: EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: AppColors.blueGradient,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Coach', style: AppStyles.heading16(context)),
-                    ListTile(
-                      contentPadding: EdgeInsets.only(top: 10),
-                      visualDensity: VisualDensity(vertical: -4),
-                      leading: PlayerImage(image: lineup.coach.playerImage),
-                      title: Text(
-                        lineup.coach.playerName,
-                        style: AppStyles.body12(context),
-                      ),
-                    ),
-                  ],
-                ),
+              LineupCoach(
+                coachName: lineup.coach.playerImage,
+                coachImage: lineup.coach.playerName,
               ),
               SizedBox(height: 8),
               LineupBench(lineup: lineup, events: events),

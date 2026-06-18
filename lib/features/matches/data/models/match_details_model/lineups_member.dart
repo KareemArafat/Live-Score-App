@@ -1,8 +1,8 @@
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_member_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/member_entity.dart';
 
-class CompetitorMember {
-  CompetitorMember({
+class LineupsMember {
+  LineupsMember({
     required this.status,
     required this.statusText,
     required this.position,
@@ -40,8 +40,8 @@ class CompetitorMember {
   final Substitution? substitution;
   final Injury? injury;
 
-  factory CompetitorMember.fromJson(Map<String, dynamic> json) {
-    return CompetitorMember(
+  factory LineupsMember.fromJson(Map<String, dynamic> json) {
+    return LineupsMember(
       status: json["status"],
       statusText: json["statusText"],
       position: json["position"] == null
@@ -133,7 +133,7 @@ class MemberStat extends LineupMemberStatsEntity {
     required this.shortName,
     required this.order,
     required this.imageId,
-  }) : super(statName: name ?? '', statValue: value ?? ' ');
+  }) : super(statName: name ?? '', statValue: value ?? '');
 
   final int? type;
   final String? value;
