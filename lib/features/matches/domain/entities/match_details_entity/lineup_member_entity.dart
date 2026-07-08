@@ -4,6 +4,7 @@ class LineupMemberEntity {
   final int teamId;
   final int playerId;
   final String playerName;
+  final String playerShortName;
   final String playerImage;
   final int playerNum;
   final double rate;
@@ -20,6 +21,7 @@ class LineupMemberEntity {
     required this.teamId,
     required this.playerId,
     required this.playerName,
+    required this.playerShortName,
     required this.playerImage,
     required this.playerNum,
     required this.rate,

@@ -36,7 +36,7 @@ class _LeagueSeasonState extends State<LeagueSeason> {
             setState(() {
               selectedSeason = value;
               BlocProvider.of<LeagueTableCubit>(context).getLeagueTable(
-                leagueId: leagueProvider.league.leagueId,
+                leagueId: leagueProvider.leagueEntity.leagueId,
                 season: value.num,
               );
             });

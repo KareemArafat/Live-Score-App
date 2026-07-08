@@ -10,7 +10,7 @@ class MatchesListModel extends LeagueMatchesEntity {
     : super(
         previousPage: paging?.previousPage,
         nextPage: paging?.nextPage,
-        gamesList: games,
+        gamesList: games ?? [],
       );
 
   factory MatchesListModel.fromJson(Map<String, dynamic> json) {

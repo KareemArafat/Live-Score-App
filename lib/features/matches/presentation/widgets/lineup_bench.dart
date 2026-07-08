@@ -35,7 +35,10 @@ class LineupBench extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Row(
                       children: [
-                        LineupPlayer(player: player, events: events),
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: context.h(6)),
+                          child: LineupPlayer(player: player, events: events),
+                        ),
                         SizedBox(width: context.w(12)),
                         Expanded(
                           child: Column(

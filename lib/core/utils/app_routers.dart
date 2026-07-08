@@ -43,7 +43,7 @@ abstract class AppRouters {
       GoRoute(
         path: leagueDetailsPage,
         builder: (context, state) =>
-            LeagueDetailsPage(league: state.extra as LeagueEntity),
+            LeagueDetailsPage(leagueEntity: state.extra as LeagueEntity),
       ),
       GoRoute(
         path: matchPage,

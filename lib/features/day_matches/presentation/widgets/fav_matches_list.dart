@@ -33,7 +33,7 @@ class FavMatchesList extends StatelessWidget {
                 child: Row(
                   children: [
                     CustomGradientWidget(
-                      widget: Icon(Icons.star_rate_rounded, size: 35),
+                      child: Icon(Icons.star_rate_rounded, size: 35),
                       linearGradient: AppColors.blueGradient,
                     ),
                     SizedBox(width: 15),

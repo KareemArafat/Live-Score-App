@@ -27,7 +27,7 @@ class _FavIconState extends State<FavIcon> {
   @override
   Widget build(BuildContext context) {
     return CustomGradientWidget(
-      widget: IconButton(
+      child: IconButton(
         onPressed: () async {
           if (isFav) {
             await favCubit.removeFavTeam(team: widget.team);

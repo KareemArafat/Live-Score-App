@@ -18,26 +18,24 @@ class LeagueStatsView extends StatefulWidget {
 
 class _LeagueStatsViewState extends State<LeagueStatsView>
     with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
-  late TabController _tabController;
+  late TabController tabController;
 
   @override
   void initState() {
-    final league = context.read<LeagueEntityProvider>().league;
-
-    BlocProvider.of<LeaguePlayersStatsCubit>(
-      context,
-    ).getLeaguePlayersStats(leagueId: league.leagueId);
-    _tabController = TabController(length: 2, vsync: this);
     super.initState();
 
-    tabChange();
-  }
+    final league = context.read<LeagueEntityProvider>().leagueEntity;
 
-  void tabChange() {
-    _tabController.addListener(() {
-      if (!_tabController.indexIsChanging) {
+    context.read<LeaguePlayersStatsCubit>().getLeaguePlayersStats(
+      leagueId: league.leagueId,
+    );
+
+    tabController = TabController(length: 2, vsync: this);
+
+    tabController.addListener(() {
+      if (!tabController.indexIsChanging) {
         context.read<StatsNavigationCubit>().navigateTo(
-          StatsTab.values[_tabController.index],
+          StatsTab.values[tabController.index],
         );
       }
     });
@@ -45,43 +43,51 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
 
   @override
   void dispose() {
-    _tabController.dispose();
+    tabController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
+
     return BlocBuilder<StatsNavigationCubit, StatsTab>(
       builder: (context, state) {
         final currentIndex = state == StatsTab.goals ? 0 : 1;
 
-        if (_tabController.index != currentIndex) {
-          _tabController.animateTo(currentIndex);
+        if (tabController.index != currentIndex) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              tabController.animateTo(currentIndex);
+            }
+          });
         }
 
-        return NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) => [
-            SliverToBoxAdapter(
-              child: TabBar(
-                controller: _tabController,
-                onTap: (value) => context
-                    .read<StatsNavigationCubit>()
-                    .navigateTo(StatsTab.values[value]),
-                dividerColor: Colors.transparent,
-                overlayColor: WidgetStateProperty.all(Colors.transparent),
-                indicator: const BoxDecoration(),
-                tabs: [
-                  tabButton("Goals", state == StatsTab.goals),
-                  tabButton("Assists", state == StatsTab.assists),
-                ],
+        return Column(
+          children: [
+            TabBar(
+              controller: tabController,
+              onTap: (value) {
+                context.read<StatsNavigationCubit>().navigateTo(
+                  StatsTab.values[value],
+                );
+              },
+              dividerColor: Colors.transparent,
+              overlayColor: WidgetStateProperty.all(Colors.transparent),
+              indicator: const BoxDecoration(),
+              tabs: [
+                tabButton("Goals", state == StatsTab.goals),
+                tabButton("Assists", state == StatsTab.assists),
+              ],
+            ),
+
+            Expanded(
+              child: TabBarView(
+                controller: tabController,
+                children: const [StatsGoalsView(), StatsAssistsView()],
               ),
             ),
           ],
-          body: TabBarView(
-            controller: _tabController,
-            children: const [StatsGoalsView(), StatsAssistsView()],
-          ),
         );
       },
     );
@@ -96,7 +102,9 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
               width: 300,
               border: 8,
               linearGradient: AppColors.blueGradient,
-              child: Center(child: Text(text, style: AppStyles.body14(context))),
+              child: Center(
+                child: Text(text, style: AppStyles.body14(context)),
+              ),
             )
           : Text(text, style: AppStyles.body14(context)),
     );

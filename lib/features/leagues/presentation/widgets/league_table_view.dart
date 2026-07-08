@@ -17,7 +17,7 @@ class _LeagueTableViewState extends State<LeagueTableView>
     with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
-    final league = context.read<LeagueEntityProvider>().league;
+    final league = context.read<LeagueEntityProvider>().leagueEntity;
     BlocProvider.of<LeagueTableCubit>(
       context,
     ).getLeagueTable(leagueId: league.leagueId, season: null);

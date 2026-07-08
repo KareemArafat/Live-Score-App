@@ -26,7 +26,7 @@ class LineupPlayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = context.rMin(18);
+    final radius = context.rMin(20);
     final size = radius * 2;
 
     return Column(
@@ -40,13 +40,14 @@ class LineupPlayer extends StatelessWidget {
                 left: size * 0.6,
                 top: -size * 0.2,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: context.w(4)),
+                  height: context.rMin(16),
+                  width: context.w(24),
                   decoration: BoxDecoration(
                     color: player.rate >= 5
                         ? Colors.orangeAccent
                         : Colors.redAccent,
                     gradient: player.rate >= 7 ? AppColors.greenGradient : null,
-                    borderRadius: BorderRadius.circular(size),
+                    borderRadius: BorderRadius.circular(25),
                   ),
                   child: Center(
                     child: Text(
@@ -109,7 +110,8 @@ class LineupPlayer extends StatelessWidget {
             width: size * 1.8,
             child: Center(
               child: Text(
-                player.playerName,
+                maxLines: 1,
+                player.playerShortName,
                 overflow: TextOverflow.ellipsis,
                 style: AppStyles.blockBody10(context),
               ),

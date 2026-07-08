@@ -21,7 +21,7 @@ abstract class ApiConst {
   static String leagueTableEndPoint(int leagueId, int? season) =>
       "$baseUrl/standings/?competitions=$leagueId&seasonNum=$season&withSeasonsFilter=true";
   static String leagueMatchesEndPoint(int leagueId) =>
-      "$baseUrl/games/results/?competitions=$leagueId";
+      "$baseUrl/games/fixtures/?timezoneName=Africa%2FCairo&competitions=$leagueId";
   static String leagueMoreMatchesEndPoint(String pageUrl) =>
       "https://webws.365scores.com$pageUrl";
   static String leagueStatsEndPoint(int leagueId) =>

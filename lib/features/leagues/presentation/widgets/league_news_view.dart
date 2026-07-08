@@ -16,11 +16,11 @@ class _LeagueNewsViewState extends State<LeagueNewsView>
     with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
-    final league = context.read<LeagueEntityProvider>().league;
+    final leagueEntity = context.read<LeagueEntityProvider>().leagueEntity;
 
     BlocProvider.of<LeagueNewsCubit>(
       context,
-    ).getLeagueNews(leagueId: league.leagueId);
+    ).getLeagueNews(leagueId: leagueEntity.leagueId);
     super.initState();
   }
 
@@ -35,7 +35,7 @@ class _LeagueNewsViewState extends State<LeagueNewsView>
             padding: EdgeInsets.symmetric(horizontal: 25),
             itemCount: newsList.length,
             itemBuilder: (context, index) =>
-                NewsListItem(news: newsList[index]),
+                NewsListItem(newsEntity: newsList[index]),
           );
         } else if (state is NewsFailure) {
           return Center(child: Text(state.errMess));

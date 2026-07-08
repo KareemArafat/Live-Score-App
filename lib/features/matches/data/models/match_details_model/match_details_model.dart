@@ -132,14 +132,14 @@ class MatchDetailsModel {
     }
 
     return MatchDetailsEntity(
-      matchId: id ?? 0,
-      leagueId: competitionId ?? 0,
+      matchId: id!,
+      leagueId: competitionId!,
       leagueName: competitionDisplayName ?? '',
-      leagueImage: ApiConst.leagueImage(competitionId ?? 0),
+      leagueImage: ApiConst.leagueImage(competitionId!),
       homeTeamGoals: homeCompetitor?.score?.toInt() ?? 0,
       awayTeamGoals: awayCompetitor?.score?.toInt() ?? 0,
       minutes: gameTime?.toInt() ?? 0,
-      matchStatus: shortStatusText ?? '',
+      matchStatus: statusText!,
       events: eventsList,
       homeLineUp: hasLineups ?? false
           ? homeCompetitor?.toEntity(membersMap)

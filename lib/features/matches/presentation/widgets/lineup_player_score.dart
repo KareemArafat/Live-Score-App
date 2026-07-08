@@ -15,7 +15,7 @@ class LineupPlayerScore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageSize = context.rMin(15);
-    final overlap = context.w(6);
+    final overlap = context.rMin(6);
     return SizedBox(
       width: imageSize + ((num - 1) * overlap),
       height: imageSize,

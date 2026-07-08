@@ -46,7 +46,7 @@ class SliderMenu extends StatelessWidget {
             ),
             SizedBox(height: context.h(12)),
             CustomGradientWidget(
-              widget: Divider(thickness: 2, endIndent: 50, indent: 50),
+              child: Divider(thickness: 2, endIndent: 50, indent: 50),
             ),
             SizedBox(height: context.h(12)),
             SliderMenuItem(

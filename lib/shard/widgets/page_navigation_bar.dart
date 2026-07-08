@@ -80,7 +80,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
               icon: _barItem(AppImages.matches, 'Matches', context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                widget: _barItem(AppImages.matches, 'Matches', context),
+                child: _barItem(AppImages.matches, 'Matches', context),
               ),
               label: "",
             ),
@@ -88,7 +88,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
               icon: _barItem(AppImages.leagues, 'Leagues', context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                widget: _barItem(AppImages.leagues, 'Leagues', context),
+                child: _barItem(AppImages.leagues, 'Leagues', context),
               ),
               label: "",
             ),
@@ -96,7 +96,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
               icon: _barItem(AppImages.fav, 'Favorites', context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                widget: _barItem(AppImages.fav, 'Favorites', context),
+                child: _barItem(AppImages.fav, 'Favorites', context),
               ),
               label: "",
             ),

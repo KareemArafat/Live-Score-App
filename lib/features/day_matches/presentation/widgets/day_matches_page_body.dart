@@ -40,7 +40,6 @@ class _DayMatchesPageBodyState extends State<DayMatchesPageBody> {
           duration: Duration(milliseconds: 100),
           child: hideTopBar ? SizedBox.shrink() : CustomAppBar(isHome: true),
         ),
-        SizedBox(height: 10),
         DateSection(),
         Expanded(child: DayMatchesList(controller: controller)),
       ],

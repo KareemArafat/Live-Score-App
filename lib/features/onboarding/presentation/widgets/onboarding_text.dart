@@ -22,7 +22,7 @@ class OnboardingText extends StatelessWidget {
                 Text(titles[index], style: AppStyles.heading20(context)),
                 if (index == 0)
                   CustomGradientWidget(
-                    widget: Text(
+                    child: Text(
                       'LiveScore',
                       style: AppStyles.heading22(context),
                     ),
