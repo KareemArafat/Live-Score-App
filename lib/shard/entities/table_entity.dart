@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
 
 class TableEntity {
@@ -36,8 +37,11 @@ class TableRowEntity {
   });
 }
 
-class SeasonEntity {
+class SeasonEntity extends Equatable {
   final int num;
   final String name;
   const SeasonEntity({required this.num, required this.name});
+
+  @override
+  List<Object> get props => [num];
 }

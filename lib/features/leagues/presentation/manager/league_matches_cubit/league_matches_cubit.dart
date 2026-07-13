@@ -16,12 +16,15 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
   final GetMoreLeagueMatchesUseCase _getMoreLeagueMatchesUseCase;
   final List<LeagueMatchesEntity> pages = [];
   int index = 0;
+  bool endNext = false;
+  bool endPrevious = false;
 
   Future<void> getLeagueMatches({required int leagueId}) async {
     emit(MatchesLoading());
     final result = await _getLeagueMatchesUseCase.execute(leagueId: leagueId);
     result.fold((l) => emit(MatchesFailure(errorMess: l.errMessage)), (r) {
       pages.clear();
+      endNext = endPrevious = false;
       index = 0;
       pages.add(r);
       if (r.gamesList.isEmpty) return emit(MatchesNotAvailable());
@@ -30,11 +33,18 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
   }
 
   Future<void> getPreviousLeagueMatches() async {
-    if (state is NextMatchesFailure || state is MatchesLoading && index != 0) {
+    endNext = false;
+    if (state is NextMatchesFailure || state is NextMatchesLoading) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
     }
-    if (pages.isEmpty || pages[index].gamesList.isEmpty) return;
-    emit(MatchesLoading());
+    if (pages.isEmpty ||
+        pages[index].gamesList.isEmpty ||
+        endPrevious ||
+        state is PreviousMatchesLoading ||
+        state is PreviousMatchesFailure) {
+      return;
+    }
+    emit(PreviousMatchesLoading());
     if (index > 0) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[--index]));
     }
@@ -45,6 +55,7 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
       r,
     ) {
       if (r.previousPage == null) {
+        endPrevious = true;
         return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
       }
       pages.insert(0, r);
@@ -54,12 +65,18 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
   }
 
   Future<void> getNextLeagueMatches() async {
-    if (state is PreviousMatchesFailure ||
-        state is MatchesLoading && index != 0) {
+    endPrevious = false;
+    if (state is PreviousMatchesFailure || state is PreviousMatchesLoading) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
     }
-    if (pages.isEmpty || pages[index].gamesList.isEmpty) return;
-    emit(MatchesLoading());
+    if (pages.isEmpty ||
+        pages[index].gamesList.isEmpty ||
+        endNext ||
+        state is NextMatchesLoading ||
+        state is NextMatchesFailure) {
+      return;
+    }
+    emit(NextMatchesLoading());
     if (index + 1 < pages.length) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[++index]));
     }
@@ -68,6 +85,7 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
     );
     result.fold((l) => emit(NextMatchesFailure(errorMess: l.errMessage)), (r) {
       if (r.nextPage == null) {
+        endNext = true;
         return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
       }
       pages.add(r);

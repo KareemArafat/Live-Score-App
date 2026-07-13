@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
@@ -12,11 +13,11 @@ class NewsListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    DateTime? parsedDate = DateTime.parse(newsEntity.date);
+    DateTime parsedDate = DateTime.parse(newsEntity.date);
     String formattedDate = DateFormat('dd/MM/yyyy  hh:mm a').format(parsedDate);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 30),
+      padding: EdgeInsets.symmetric(vertical: context.h(30)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -68,8 +68,8 @@ class LeagueEntityProvider extends ChangeNotifier {
 
   LeagueEntityProvider(this.leagueEntity);
 
-  void setSeasons(List seasons) {
-    seasons = seasons;
+  void setSeasons(List seasonsList) {
+    seasons = seasonsList;
     notifyListeners();
   }
 }

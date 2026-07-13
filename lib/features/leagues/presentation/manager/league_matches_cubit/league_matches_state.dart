@@ -11,6 +11,10 @@ final class MatchesInitial extends LeagueMatchesState {}
 
 final class MatchesLoading extends LeagueMatchesState {}
 
+final class PreviousMatchesLoading extends LeagueMatchesState {}
+
+final class NextMatchesLoading extends LeagueMatchesState {}
+
 final class MatchesNotAvailable extends LeagueMatchesState {}
 
 final class MatchesFailure extends LeagueMatchesState {

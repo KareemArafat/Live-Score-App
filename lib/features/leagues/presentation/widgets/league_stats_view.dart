@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/core/theme/app_colors.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/League_players_stats_cubit/league_players_stats_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
@@ -8,6 +8,7 @@ import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/stats_avigation_cubit/stats_navigation_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/stats_assists_view.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/stats_goals_view.dart';
+import 'package:live_score_app/shard/entities/league_entity.dart';
 
 class LeagueStatsView extends StatefulWidget {
   const LeagueStatsView({super.key});
@@ -19,26 +20,23 @@ class LeagueStatsView extends StatefulWidget {
 class _LeagueStatsViewState extends State<LeagueStatsView>
     with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
   late TabController tabController;
+  late LeagueEntity leagueEntity;
 
   @override
   void initState() {
-    super.initState();
-
-    final league = context.read<LeagueEntityProvider>().leagueEntity;
-
+    tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (!tabController.indexIsChanging) {
+          context.read<StatsNavigationCubit>().navigateTo(
+            StatsTab.values[tabController.index],
+          );
+        }
+      });
+    leagueEntity = context.read<LeagueEntityProvider>().leagueEntity;
     context.read<LeaguePlayersStatsCubit>().getLeaguePlayersStats(
-      leagueId: league.leagueId,
+      leagueId: leagueEntity.leagueId,
     );
-
-    tabController = TabController(length: 2, vsync: this);
-
-    tabController.addListener(() {
-      if (!tabController.indexIsChanging) {
-        context.read<StatsNavigationCubit>().navigateTo(
-          StatsTab.values[tabController.index],
-        );
-      }
-    });
+    super.initState();
   }
 
   @override
@@ -50,28 +48,22 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-
     return BlocBuilder<StatsNavigationCubit, StatsTab>(
       builder: (context, state) {
-        final currentIndex = state == StatsTab.goals ? 0 : 1;
-
+        final currentIndex = state.index;
         if (tabController.index != currentIndex) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
-              tabController.animateTo(currentIndex);
-            }
-          });
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => tabController.animateTo(currentIndex),
+          );
         }
 
         return Column(
           children: [
             TabBar(
               controller: tabController,
-              onTap: (value) {
-                context.read<StatsNavigationCubit>().navigateTo(
-                  StatsTab.values[value],
-                );
-              },
+              onTap: (value) => context.read<StatsNavigationCubit>().navigateTo(
+                StatsTab.values[value],
+              ),
               dividerColor: Colors.transparent,
               overlayColor: WidgetStateProperty.all(Colors.transparent),
               indicator: const BoxDecoration(),
@@ -84,7 +76,10 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
             Expanded(
               child: TabBarView(
                 controller: tabController,
-                children: const [StatsGoalsView(), StatsAssistsView()],
+                children: [
+                  StatsGoalsView(leagueId: leagueEntity.leagueId),
+                  StatsAssistsView(leagueId: leagueEntity.leagueId),
+                ],
               ),
             ),
           ],
@@ -95,13 +90,15 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
 
   Widget tabButton(String text, bool isSelected) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.w(12),
+        vertical: context.h(12),
+      ),
       child: isSelected
           ? CustomGradientBorder(
-              height: 40,
-              width: 300,
+              height: context.h(40),
+              width: context.screenWidth / 3,
               border: 8,
-              linearGradient: AppColors.blueGradient,
               child: Center(
                 child: Text(text, style: AppStyles.body14(context)),
               ),

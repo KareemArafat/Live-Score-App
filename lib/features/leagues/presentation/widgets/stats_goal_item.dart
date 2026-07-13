@@ -13,16 +13,16 @@ class StatsGoalItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: context.h(12)),
       child: Row(
         children: [
           SizedBox(
-            width: 15,
+            width: context.w(16),
             child: Text(rank.toString(), style: AppStyles.body12(context)),
           ),
-          SizedBox(width: 5),
+          SizedBox(width: context.w(6)),
           PlayerImage(image: player.playerImage, radius: context.rMin(15)),
-          SizedBox(width: 5),
+          SizedBox(width: context.w(6)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -32,11 +32,14 @@ class StatsGoalItem extends StatelessWidget {
                   context,
                 ).copyWith(fontWeight: FontWeight.w500),
               ),
-              SizedBox(height: 2),
+              SizedBox(height: context.h(2)),
               Row(
                 children: [
-                  CustomNetworkImage(imageUrl: player.teamLogo, size: 12),
-                  SizedBox(width: 2),
+                  CustomNetworkImage(
+                    imageUrl: player.teamLogo,
+                    size: context.rMin(10),
+                  ),
+                  SizedBox(width: context.w(2)),
                   Text(player.teamName, style: AppStyles.grayBody10(context)),
                 ],
               ),
@@ -44,7 +47,7 @@ class StatsGoalItem extends StatelessWidget {
           ),
           Spacer(),
           SizedBox(
-            width: 40,
+            width: context.w(50),
             child: Center(
               child: Text(
                 player.goals.toString(),
@@ -52,9 +55,9 @@ class StatsGoalItem extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 5),
+          SizedBox(width: context.w(6)),
           SizedBox(
-            width: 50,
+            width: context.w(50),
             child: Center(
               child: Text(
                 player.penalties.toString(),
