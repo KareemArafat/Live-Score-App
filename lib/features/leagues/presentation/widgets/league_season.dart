@@ -44,13 +44,14 @@ class _LeagueSeasonState extends State<LeagueSeason> {
           }
         },
         buttonStyleData: ButtonStyleData(
-          height: context.h(20),
+          height: context.rMin(30),
           padding: EdgeInsets.symmetric(
             horizontal: context.w(8),
             vertical: context.h(2),
           ),
+
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(25),
             gradient: AppColors.blueGradient,
           ),
         ),
@@ -60,16 +61,15 @@ class _LeagueSeasonState extends State<LeagueSeason> {
           iconEnabledColor: Colors.white,
         ),
         dropdownStyleData: DropdownStyleData(
-          maxHeight: context.h(150),
-          width: context.w(95),
+          maxHeight: context.rMin(200),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(25),
             gradient: AppColors.blueGradient,
           ),
           offset: Offset(0, -2),
         ),
         menuItemStyleData: MenuItemStyleData(
-          height: context.h(40),
+          height: context.rMin(40),
           padding: EdgeInsets.only(left: context.w(8)),
         ),
       ),

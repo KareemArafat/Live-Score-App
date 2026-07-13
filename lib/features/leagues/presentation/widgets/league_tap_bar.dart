@@ -56,11 +56,23 @@ class _LeagueTapBarState extends State<LeagueTapBar>
           controller: tabController,
           tabs: [
             if (leagueEntity.standings)
-              Padding(padding: EdgeInsets.all(8), child: Text('Table')),
-            Padding(padding: EdgeInsets.all(8), child: Text('Matches')),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: Text('Table'),
+              ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text('Matches'),
+            ),
             if (leagueEntity.stats)
-              Padding(padding: EdgeInsets.all(8), child: Text('Stats')),
-            Padding(padding: EdgeInsets.all(8), child: Text('News')),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: Text('Stats'),
+              ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text('News'),
+            ),
           ],
           indicator: BoxDecoration(
             color: Colors.transparent,

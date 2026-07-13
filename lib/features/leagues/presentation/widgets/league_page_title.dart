@@ -16,7 +16,7 @@ class LeaguePageTitle extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: context.h(12),
+        vertical: context.h(24),
         horizontal: context.w(12),
       ),
       child: Column(

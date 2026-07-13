@@ -72,7 +72,7 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
                 tabButton("Assists", state == StatsTab.assists),
               ],
             ),
-
+            SizedBox(height: context.h(6)),
             Expanded(
               child: TabBarView(
                 controller: tabController,
@@ -89,22 +89,21 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
   }
 
   Widget tabButton(String text, bool isSelected) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.w(12),
-        vertical: context.h(12),
-      ),
-      child: isSelected
-          ? CustomGradientBorder(
-              height: context.h(40),
-              width: context.screenWidth / 3,
-              border: 8,
-              child: Center(
+    return isSelected
+        ? CustomGradientBorder(
+            width: context.screenWidth / 3,
+            border: 8,
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: context.h(12),
+                  horizontal: context.w(12),
+                ),
                 child: Text(text, style: AppStyles.body14(context)),
               ),
-            )
-          : Text(text, style: AppStyles.body14(context)),
-    );
+            ),
+          )
+        : Text(text, style: AppStyles.body14(context));
   }
 
   @override

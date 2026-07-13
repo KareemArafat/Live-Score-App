@@ -58,6 +58,7 @@ class _LeagueMatchesViewState extends State<LeagueMatchesView>
             ),
           ],
         ),
+        SizedBox(height: context.h(6)),
         Expanded(
           child: BlocBuilder<LeagueMatchesCubit, LeagueMatchesState>(
             builder: (context, state) {
