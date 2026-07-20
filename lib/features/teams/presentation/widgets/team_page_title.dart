@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/theme/app_colors.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_icon.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
@@ -12,17 +12,22 @@ class TeamPageTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+      padding: EdgeInsets.symmetric(
+        vertical: context.h(24),
+        horizontal: context.w(12),
+      ),
       child: Row(
         children: [
-          CustomNetworkImage(imageUrl: team.teamImage, size: 60),
+          CustomNetworkImage(imageUrl: team.teamImage, size: context.rMin(60)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(team.teamName, style: AppStyles.heading18(context)),
               Text(
-                team.countryName,
-                style: AppStyles.body12(context).copyWith(color: AppColors.grayColor),
+                team.isNational
+                    ? 'Rank ${team.nationalRank}'
+                    : team.countryName,
+                style: AppStyles.grayBody12(context),
               ),
             ],
           ),

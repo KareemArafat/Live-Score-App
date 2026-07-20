@@ -4,11 +4,11 @@ import 'package:live_score_app/features/teams/presentation/widgets/team_news_vie
 import 'package:live_score_app/features/teams/presentation/widgets/team_standing_view.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_matches_view.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_squad_view.dart';
+import 'package:live_score_app/shard/entities/team_entity.dart';
 
 class TeamTabBar extends StatefulWidget {
-  const TeamTabBar({super.key, required this.teamId, required this.leagueId});
-  final int teamId;
-  final int leagueId;
+  const TeamTabBar({super.key, required this.teamEntity});
+  final TeamEntity teamEntity;
 
   @override
   State<TeamTabBar> createState() => _TeamTabBarState();
@@ -16,18 +16,26 @@ class TeamTabBar extends StatefulWidget {
 
 class _TeamTabBarState extends State<TeamTabBar>
     with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+  late TabController tabController;
 
   @override
   void initState() {
+    tabController = TabController(length: getTabsNum(), vsync: this);
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    tabController.dispose();
     super.dispose();
+  }
+
+  int getTabsNum() {
+    final count = [
+      widget.teamEntity.squad,
+      widget.teamEntity.standing,
+    ].where((e) => e).length;
+    return count + 2;
   }
 
   @override
@@ -40,17 +48,26 @@ class _TeamTabBarState extends State<TeamTabBar>
           unselectedLabelStyle: AppStyles.body14(context),
           labelStyle: AppStyles.body14(context),
           tabAlignment: TabAlignment.center,
-          padding: EdgeInsets.only(top: 20, bottom: 10),
+          padding: const EdgeInsets.symmetric(vertical: 10),
           isScrollable: true,
-          controller: _tabController,
+          controller: tabController,
           tabs: [
-            Padding(padding: const EdgeInsets.all(8.0), child: Text('Squad')),
-            Padding(padding: const EdgeInsets.all(8), child: Text('Matches')),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text('Squad'),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text('Matches'),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               child: Text('Standing'),
             ),
-            Padding(padding: const EdgeInsets.all(8.0), child: Text('News')),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text('News'),
+            ),
           ],
           indicator: BoxDecoration(
             color: Colors.transparent,
@@ -60,12 +77,14 @@ class _TeamTabBarState extends State<TeamTabBar>
         ),
         Expanded(
           child: TabBarView(
-            controller: _tabController,
+            controller: tabController,
             children: [
-              TeamSquadView(teamId: widget.teamId),
-              TeamMatchesView(teamId: widget.teamId),
-              TeamStandingView(teamId: widget.teamId),
-              TeamNewsView(teamId: widget.teamId),
+              if (widget.teamEntity.squad)
+                TeamSquadView(teamId: widget.teamEntity.teamId),
+              TeamMatchesView(teamId: widget.teamEntity.teamId),
+              if (widget.teamEntity.standing)
+                TeamStandingView(teamId: widget.teamEntity.teamId),
+              TeamNewsView(teamId: widget.teamEntity.teamId),
             ],
           ),
         ),

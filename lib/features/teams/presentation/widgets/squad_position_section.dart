@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/features/teams/presentation/widgets/squad_players_list.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/squad_players_item.dart';
 
 class SquadPositionSection extends StatelessWidget {
@@ -20,26 +20,32 @@ class SquadPositionSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
+      padding: EdgeInsets.only(bottom: context.h(16)),
       child: CustomGradientBorder(
-        border: 8,
+        border: 12,
         linearGradient: AppColors.blueGradient,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          padding: EdgeInsets.all(context.rMin(12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8),
+                padding: EdgeInsets.only(left: context.w(6)),
                 child: Text(
                   sectionName,
-                  style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.bold),
+                  style: AppStyles.body14(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
-              SizedBox(height: 6),
+              SizedBox(height: context.h(6)),
               coach != null
                   ? SquadPlayersItem(player: coach!, isCoach: true)
-                  : SquadPlayersList(players: players!),
+                  : Column(
+                      children: players!
+                          .map((player) => SquadPlayersItem(player: player))
+                          .toList(),
+                    ),
             ],
           ),
         ),

@@ -4,7 +4,7 @@ import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/features/teams/data/data_sources/team_remote_data_source.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_entity.dart';
 import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
-import 'package:live_score_app/shard/entities/league_matches_entity.dart';
+import 'package:live_score_app/shard/entities/matches_list_entity.dart';
 import 'package:live_score_app/shard/entities/table_entity.dart';
 import 'package:live_score_app/shard/entities/news_entity.dart';
 
@@ -29,7 +29,7 @@ class TeamRepoImpl extends TeamRepo {
   }
 
   @override
-  Future<Either<Failure, LeagueMatchesEntity>> getTeamMatches({
+  Future<Either<Failure, MatchesListEntity>> getTeamMatches({
     required int teamId,
   }) async {
     try {
@@ -45,7 +45,7 @@ class TeamRepoImpl extends TeamRepo {
   }
 
   @override
-  Future<Either<Failure, LeagueMatchesEntity>> getMoreTeamMatches({
+  Future<Either<Failure, MatchesListEntity>> getMoreTeamMatches({
     required String pageUrl,
   }) async {
     try {

@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/features/leagues/data/data_sources/leagues_remote_data_source.dart';
 import 'package:live_score_app/shard/entities/league_entity.dart';
-import 'package:live_score_app/shard/entities/league_matches_entity.dart';
+import 'package:live_score_app/shard/entities/matches_list_entity.dart';
 import 'package:live_score_app/features/leagues/domain/entities/league_stats_entity/league_stats_entity.dart';
 import 'package:live_score_app/shard/entities/news_entity.dart';
 import 'package:live_score_app/shard/entities/table_entity.dart';
@@ -47,7 +47,7 @@ class LeaguesRepoImpl extends LeaguesRepo {
   }
 
   @override
-  Future<Either<Failure, LeagueMatchesEntity>> getLeagueMatches({
+  Future<Either<Failure, MatchesListEntity>> getLeagueMatches({
     required int leagueId,
   }) async {
     try {
@@ -64,7 +64,7 @@ class LeaguesRepoImpl extends LeaguesRepo {
   }
 
   @override
-  Future<Either<Failure, LeagueMatchesEntity>> getMoreLeagueMatches({
+  Future<Either<Failure, MatchesListEntity>> getMoreLeagueMatches({
     required String pageUrl,
   }) async {
     try {

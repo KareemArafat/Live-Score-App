@@ -7,25 +7,19 @@ sealed class TeamMatchesState extends Equatable {
   List<Object> get props => [];
 }
 
-final class TeamMatchesInitial extends TeamMatchesState {}
+final class MatchesInitial extends TeamMatchesState {}
 
-final class TeamMatchesLoading extends TeamMatchesState {}
+final class MatchesLoading extends TeamMatchesState {}
 
-final class TeamMatchesSuccess extends TeamMatchesState {
-  final LeagueMatchesEntity matches;
-  const TeamMatchesSuccess({required this.matches});
-}
+final class PreviousMatchesLoading extends TeamMatchesState {}
 
-final class TeamMatchesFailure extends TeamMatchesState {
+final class NextMatchesLoading extends TeamMatchesState {}
+
+final class MatchesNotAvailable extends TeamMatchesState {}
+
+final class MatchesFailure extends TeamMatchesState {
   final String errorMess;
-  const TeamMatchesFailure({required this.errorMess});
-}
-
-class PreviousMatchesLoading extends TeamMatchesState {}
-
-final class PreviousMatchesSuccess extends TeamMatchesState {
-  final LeagueMatchesEntity matchesList;
-  const PreviousMatchesSuccess({required this.matchesList});
+  const MatchesFailure({required this.errorMess});
 }
 
 final class PreviousMatchesFailure extends TeamMatchesState {
@@ -33,14 +27,12 @@ final class PreviousMatchesFailure extends TeamMatchesState {
   const PreviousMatchesFailure({required this.errorMess});
 }
 
-class NextMatchesLoading extends TeamMatchesState {}
-
-final class NextMatchesSuccess extends TeamMatchesState {
-  final LeagueMatchesEntity matchesList;
-  const NextMatchesSuccess({required this.matchesList});
-}
-
 final class NextMatchesFailure extends TeamMatchesState {
   final String errorMess;
   const NextMatchesFailure({required this.errorMess});
+}
+
+final class MatchesSuccess extends TeamMatchesState {
+  final MatchesListEntity leagueMatchesEntity;
+  const MatchesSuccess({required this.leagueMatchesEntity});
 }

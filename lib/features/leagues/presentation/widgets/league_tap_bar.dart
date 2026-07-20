@@ -20,18 +20,18 @@ class _LeagueTapBarState extends State<LeagueTapBar>
   late LeagueEntity leagueEntity;
   late TabController tabController;
 
-  int tabsNum() {
-    return leagueEntity.standings && leagueEntity.stats
-        ? 4
-        : leagueEntity.standings || leagueEntity.stats
-        ? 3
-        : 2;
+  int getTabsNum() {
+    final count = [
+      leagueEntity.standings,
+      leagueEntity.stats,
+    ].where((e) => e).length;
+    return count + 2;
   }
 
   @override
   void initState() {
     leagueEntity = context.read<LeagueEntityProvider>().leagueEntity;
-    tabController = TabController(length: tabsNum(), vsync: this);
+    tabController = TabController(length: getTabsNum(), vsync: this);
     super.initState();
   }
 

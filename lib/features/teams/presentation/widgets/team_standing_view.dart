@@ -36,13 +36,13 @@ class _TeamStandingViewState extends State<TeamStandingView>
               if (index == 0) {
                 return TableDetailsBar();
               }
-              if (widget.teamId == tableRows[index - 1].team.teamId) {
+              if (widget.teamId == tableRows[index - 1].teamEntity.teamId) {
                 return TableItem(
-                  teamRow: tableRows[index - 1],
+                  tableRow: tableRows[index - 1],
                   isSelected: true,
                 );
               } else {
-                return TableItem(teamRow: tableRows[index - 1]);
+                return TableItem(tableRow: tableRows[index - 1]);
               }
             },
           );

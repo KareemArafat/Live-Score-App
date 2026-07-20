@@ -10,19 +10,21 @@ import 'package:live_score_app/core/widgets/custom_network_image.dart';
 class TableItem extends StatelessWidget {
   const TableItem({
     super.key,
-    required this.teamRow,
+    required this.tableRow,
     this.textColor = Colors.white,
     this.isSelected = false,
   });
-  final TableRowEntity teamRow;
+  final TableRowEntity tableRow;
   final Color textColor;
   final bool isSelected;
 
   @override
   Widget build(BuildContext context) {
+    print(tableRow.teamEntity.leagueId);
     return GestureDetector(
-      onTap: () =>
-          GoRouter.of(context).push(AppRouters.teamPage, extra: teamRow.team),
+      onTap: () => GoRouter.of(
+        context,
+      ).push(AppRouters.teamPage, extra: tableRow.teamEntity),
       child: Container(
         padding: EdgeInsets.symmetric(
           vertical: context.h(8),
@@ -37,19 +39,19 @@ class TableItem extends StatelessWidget {
               width: context.w(16),
               child: Center(
                 child: Text(
-                  teamRow.teamRank.toString(),
+                  tableRow.teamRank.toString(),
                   style: AppStyles.body10(context).copyWith(color: textColor),
                 ),
               ),
             ),
             SizedBox(width: context.w(6)),
             CustomNetworkImage(
-              imageUrl: teamRow.team.teamImage,
+              imageUrl: tableRow.teamEntity.teamImage,
               size: context.rMin(12),
             ),
             SizedBox(width: context.w(6)),
             Text(
-              teamRow.team.teamName,
+              tableRow.teamEntity.teamName,
               overflow: TextOverflow.ellipsis,
               style: AppStyles.body10(context).copyWith(color: textColor),
             ),
@@ -58,7 +60,7 @@ class TableItem extends StatelessWidget {
               width: context.w(20),
               child: Center(
                 child: Text(
-                  teamRow.matchesNum.toString(),
+                  tableRow.matchesNum.toString(),
                   style: AppStyles.body10(context).copyWith(color: textColor),
                 ),
               ),
@@ -67,7 +69,7 @@ class TableItem extends StatelessWidget {
               width: context.w(20),
               child: Center(
                 child: Text(
-                  teamRow.wins.toString(),
+                  tableRow.wins.toString(),
                   style: AppStyles.body10(
                     context,
                   ).copyWith(color: Colors.green),
@@ -78,7 +80,7 @@ class TableItem extends StatelessWidget {
               width: context.w(20),
               child: Center(
                 child: Text(
-                  teamRow.draws.toString(),
+                  tableRow.draws.toString(),
                   style: AppStyles.body10(
                     context,
                   ).copyWith(color: Colors.yellow),
@@ -89,7 +91,7 @@ class TableItem extends StatelessWidget {
               width: context.w(20),
               child: Center(
                 child: Text(
-                  teamRow.loses.toString(),
+                  tableRow.loses.toString(),
                   style: AppStyles.body10(context).copyWith(color: Colors.red),
                 ),
               ),
@@ -98,7 +100,7 @@ class TableItem extends StatelessWidget {
               width: context.w(40),
               child: Center(
                 child: Text(
-                  '${teamRow.scored}/${teamRow.accepted}',
+                  '${tableRow.scored}/${tableRow.accepted}',
                   style: AppStyles.body10(context).copyWith(color: textColor),
                 ),
               ),
@@ -107,7 +109,7 @@ class TableItem extends StatelessWidget {
               width: context.w(20),
               child: Center(
                 child: Text(
-                  teamRow.diff.toString(),
+                  tableRow.diff.toString(),
                   style: AppStyles.body10(context).copyWith(color: textColor),
                 ),
               ),
@@ -116,7 +118,7 @@ class TableItem extends StatelessWidget {
               width: context.w(30),
               child: Center(
                 child: Text(
-                  teamRow.totalPoints.toString(),
+                  tableRow.totalPoints.toString(),
                   style: AppStyles.body10(
                     context,
                   ).copyWith(color: textColor, fontWeight: FontWeight.bold),

@@ -25,16 +25,19 @@ class TeamEntityAdapter extends TypeAdapter<TeamEntity> {
       countryId: fields[5] as int,
       countryName: fields[6] as String,
       countryImage: fields[7] as String,
-      leagueId: fields[8] as int?,
-      leagueName: fields[9] as String?,
-      leagueImage: fields[10] as String?,
+      leagueId: fields[8] as int,
+      leagueName: fields[9] as String,
+      leagueImage: fields[10] as String,
+      squad: fields[11] as bool,
+      standing: fields[12] as bool,
+      transfers: fields[13] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, TeamEntity obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(14)
       ..writeByte(0)
       ..write(obj.teamId)
       ..writeByte(1)
@@ -56,7 +59,13 @@ class TeamEntityAdapter extends TypeAdapter<TeamEntity> {
       ..writeByte(9)
       ..write(obj.leagueName)
       ..writeByte(10)
-      ..write(obj.leagueImage);
+      ..write(obj.leagueImage)
+      ..writeByte(11)
+      ..write(obj.squad)
+      ..writeByte(12)
+      ..write(obj.standing)
+      ..writeByte(13)
+      ..write(obj.transfers);
   }
 
   @override

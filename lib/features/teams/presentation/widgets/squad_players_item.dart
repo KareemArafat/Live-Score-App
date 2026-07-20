@@ -23,7 +23,7 @@ class SquadPlayersItem extends StatelessWidget {
       leading: PlayerImage(
         image: player.playerPhoto,
         isCoach: isCoach,
-        radius: context.rMin(15),
+        radius: context.rMin(16),
       ),
       title: Text(
         player.playerName,
@@ -31,8 +31,11 @@ class SquadPlayersItem extends StatelessWidget {
       ),
       subtitle: Row(
         children: [
-          CustomNetworkImage(imageUrl: player.countryFlag, size: 12),
-          SizedBox(width: 2),
+          CustomNetworkImage(
+            imageUrl: player.countryFlag,
+            size: context.rMin(12),
+          ),
+          SizedBox(width: context.w(2)),
           Text(player.countryName, style: AppStyles.grayBody10(context)),
         ],
       ),

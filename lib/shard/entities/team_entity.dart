@@ -20,11 +20,17 @@ class TeamEntity extends HiveObject {
   @HiveField(7)
   final String countryImage;
   @HiveField(8)
-  final int? leagueId;
+  final int leagueId;
   @HiveField(9)
-  final String? leagueName;
+  final String leagueName;
   @HiveField(10)
-  final String? leagueImage;
+  final String leagueImage;
+  @HiveField(11)
+  final bool squad;
+  @HiveField(12)
+  final bool standing;
+  @HiveField(13)
+  final bool transfers;
 
   TeamEntity({
     required this.teamId,
@@ -35,8 +41,11 @@ class TeamEntity extends HiveObject {
     required this.countryId,
     required this.countryName,
     required this.countryImage,
-    this.leagueId,
-    this.leagueName,
-    this.leagueImage,
+    required this.leagueId,
+    required this.leagueName,
+    required this.leagueImage,
+    required this.squad,
+    required this.standing,
+    required this.transfers,
   });
 }

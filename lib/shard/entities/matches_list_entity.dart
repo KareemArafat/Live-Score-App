@@ -1,11 +1,11 @@
 import 'package:live_score_app/shard/entities/match_entity.dart';
 
-class LeagueMatchesEntity {
+class MatchesListEntity {
   String? previousPage;
   String? nextPage;
   List<MatchEntity> gamesList;
 
-  LeagueMatchesEntity({
+  MatchesListEntity({
     required this.previousPage,
     required this.nextPage,
     required this.gamesList,

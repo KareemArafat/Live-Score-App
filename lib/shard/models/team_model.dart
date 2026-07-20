@@ -44,8 +44,14 @@ class TeamModel extends TeamEntity {
          isNational: type != 1,
          nationalRank: rankings?.first.position ?? 00,
          countryId: competitorCountryId!,
-         countryName: getCountryName(id),
-         countryImage: getCountryImage(id),
+         countryName: getCountryName(competitorCountryId),
+         countryImage: getCountryImage(competitorCountryId),
+         leagueId: mainCompetitionId!,
+         leagueName: '',
+         leagueImage: ApiConst.leagueImage(mainCompetitionId),
+         squad: hasSquad ?? false,
+         standing: type == 1,
+         transfers: hasTransfers ?? false,
        );
 
   factory TeamModel.fromJson(Map<String, dynamic> json) {

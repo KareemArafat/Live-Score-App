@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/shard/widgets/news_list_item.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_news_cubit/team_news_cubit.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
@@ -13,9 +14,11 @@ class TeamNewsView extends StatefulWidget {
 
 class _TeamNewsViewState extends State<TeamNewsView>
     with AutomaticKeepAliveClientMixin {
+  late TeamNewsCubit cubit;
+
   @override
   void initState() {
-    context.read<TeamNewsCubit>().getTeamNews(teamId: widget.teamId);
+    cubit = context.read<TeamNewsCubit>()..getTeamNews(teamId: widget.teamId);
     super.initState();
   }
 
@@ -25,15 +28,18 @@ class _TeamNewsViewState extends State<TeamNewsView>
     return BlocBuilder<TeamNewsCubit, TeamNewsState>(
       builder: (context, state) {
         if (state is TeamNewsSuccess) {
-          final news = state.news;
+          final newsList = state.news;
           return ListView.builder(
             padding: EdgeInsets.symmetric(horizontal: 25),
-            itemCount: news.length,
+            itemCount: newsList.length,
             itemBuilder: (context, index) =>
-                NewsListItem(newsEntity: news[index]),
+                NewsListItem(newsEntity: newsList[index]),
           );
         } else if (state is TeamNewsFailure) {
-          return Center(child: Text(state.errMess));
+          return CustomErrorWidget(
+            errorMess: state.errMess,
+            onPressed: () => cubit.getTeamNews(teamId: widget.teamId),
+          );
         } else {
           return CustomLoadingWidget();
         }

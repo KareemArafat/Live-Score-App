@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_entity.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_squad_cubit/team_squad_cubit.dart';
@@ -15,9 +16,11 @@ class TeamSquadView extends StatefulWidget {
 
 class _TeamSquadViewState extends State<TeamSquadView>
     with AutomaticKeepAliveClientMixin {
+  late TeamSquadCubit cubit;
+
   @override
   void initState() {
-    context.read<TeamSquadCubit>().getTeamSquad(teamId: widget.teamId);
+    cubit = context.read<TeamSquadCubit>()..getTeamSquad(teamId: widget.teamId);
     super.initState();
   }
 
@@ -51,9 +54,12 @@ class _TeamSquadViewState extends State<TeamSquadView>
             ],
           );
         } else if (state is TeamSquadFailure) {
-          return Center(child: Text(state.errorMess));
+          return CustomErrorWidget(
+            errorMess: state.errorMess,
+            onPressed: () => cubit.getTeamSquad(teamId: widget.teamId),
+          );
         } else {
-          return const Center(child: CustomLoadingWidget());
+          return CustomLoadingWidget();
         }
       },
     );

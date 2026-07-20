@@ -27,7 +27,7 @@ class Row extends TableRowEntity {
     required this.ppg,
     required this.oppg,
   }) : super(
-         team: competitor!,
+         teamEntity: competitor!,
          teamRank: position ?? 0,
          matchesNum: gamePlayed ?? 0,
          wins: gamesWon ?? 0,

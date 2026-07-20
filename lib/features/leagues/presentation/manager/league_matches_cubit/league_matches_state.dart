@@ -33,6 +33,6 @@ final class NextMatchesFailure extends LeagueMatchesState {
 }
 
 final class MatchesSuccess extends LeagueMatchesState {
-  final LeagueMatchesEntity leagueMatchesEntity;
+  final MatchesListEntity leagueMatchesEntity;
   const MatchesSuccess({required this.leagueMatchesEntity});
 }

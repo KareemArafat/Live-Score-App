@@ -50,7 +50,7 @@ class _LeagueTableViewState extends State<LeagueTableView>
               if (index == 0) {
                 return TableDetailsBar();
               }
-              return TableItem(teamRow: tableList[index - 1]);
+              return TableItem(tableRow: tableList[index - 1]);
             },
           );
         } else if (state is TableFailure) {

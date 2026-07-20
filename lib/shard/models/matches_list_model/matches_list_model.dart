@@ -1,8 +1,8 @@
-import 'package:live_score_app/shard/entities/league_matches_entity.dart';
+import 'package:live_score_app/shard/entities/matches_list_entity.dart';
 import 'package:live_score_app/shard/models/match_model.dart';
 import 'package:live_score_app/shard/models/matches_list_model/paging.dart';
 
-class MatchesListModel extends LeagueMatchesEntity {
+class MatchesListModel extends MatchesListEntity {
   final Paging? paging;
   final List<MatchModel>? games;
 

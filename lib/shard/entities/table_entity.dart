@@ -13,7 +13,7 @@ class TableEntity {
 }
 
 class TableRowEntity {
-  final TeamEntity team;
+  final TeamEntity teamEntity;
   final int teamRank;
   final int matchesNum;
   final int wins;
@@ -24,7 +24,7 @@ class TableRowEntity {
   final int diff;
   final int totalPoints;
   const TableRowEntity({
-    required this.team,
+    required this.teamEntity,
     required this.teamRank,
     required this.matchesNum,
     required this.wins,

@@ -52,7 +52,8 @@ abstract class AppRouters {
       ),
       GoRoute(
         path: teamPage,
-        builder: (context, state) => TeamPage(team: state.extra as TeamEntity),
+        builder: (context, state) =>
+            TeamPage(teamEntity: state.extra as TeamEntity),
       ),
       GoRoute(path: contactUsPage, builder: (context, state) => ContactUs()),
     ],

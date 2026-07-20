@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/shard/entities/league_matches_entity.dart';
+import 'package:live_score_app/shard/entities/matches_list_entity.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_matches_use_case.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_more_league_matches_use_case.dart';
 
@@ -14,7 +14,7 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
 
   final GetLeagueMatchesUseCase _getLeagueMatchesUseCase;
   final GetMoreLeagueMatchesUseCase _getMoreLeagueMatchesUseCase;
-  final List<LeagueMatchesEntity> pages = [];
+  final List<MatchesListEntity> pages = [];
   int index = 0;
   bool endNext = false;
   bool endPrevious = false;
