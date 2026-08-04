@@ -1,7 +1,9 @@
 abstract class AppConst {
+  // hive boxes
   static const kFavTeam = 'kFavTeam';
-
   static const kUser = 'kUser';
+  
+  static const unLikedLeagues = [7649, 5802, 7337];
 
   static const leaguesList = [
     7,
@@ -17,8 +19,6 @@ abstract class AppConst {
     649,
     104,
   ];
-
-  static const unLikedLeagues = [7649, 5802, 7337];
 
   static const matchStatsIdsList = [
     10,

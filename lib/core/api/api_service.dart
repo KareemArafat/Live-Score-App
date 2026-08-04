@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'dart:developer';
 import 'package:dio/dio.dart';
 
 class ApiServices {
@@ -14,7 +12,7 @@ class ApiServices {
     var response = await dio.get(
       endPoint,
       queryParameters: queryParameters,
-  //    options: Options(headers: ApiConst.headers),
+      //    options: Options(headers: ApiConst.headers),
       cancelToken: cancelToken,
     );
     //   log(response.toString());

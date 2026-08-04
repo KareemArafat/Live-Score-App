@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
@@ -15,21 +16,17 @@ Future<void> setUpHive() async {
 }
 
 String leagueNameSplit(String name) {
-  final nameList = name.split('-');
-  if (nameList[0].length < 3) {
-    nameList.join('-').trim();
-    return name;
-  }
-  return nameList[0];
+  final List<String> nameList = name.split('-');
+  return nameList[0].length < 3 ? name : nameList[0];
 }
 
 List<List<MatchEntity>> groupMatchesByLeague(List<MatchEntity> matches) {
-  final Map<int, List<MatchEntity>> temp = {};
+  final Map<int, List<MatchEntity>> groupedMatches = {};
   for (var item in matches) {
     if (AppConst.unLikedLeagues.contains(item.leagueId)) continue;
-    (temp[item.leagueId] ??= []).add(item);
+    (groupedMatches[item.leagueId] ??= []).add(item);
   }
-  return temp.values.toList();
+  return groupedMatches.values.toList();
 }
 
 String getCountryName(int id) {
@@ -43,7 +40,7 @@ String getCountryImage(int id) {
   final Map countriesImagesMap = {
     for (var item in AppConst.countiesList) item['id']: item['isoCode'],
   };
-  return countriesImagesMap['id'] ?? '';
+  return ApiConst.countryFlag(countriesImagesMap[id]);
 }
 
 Future<void> openUrl({required String url}) async {

@@ -19,7 +19,6 @@ class TeamMatchesView extends StatefulWidget {
 class _TeamMatchesViewState extends State<TeamMatchesView>
     with AutomaticKeepAliveClientMixin {
   late TeamMatchesCubit cubit;
-  var matches = [];
 
   @override
   void initState() {
@@ -68,11 +67,9 @@ class _TeamMatchesViewState extends State<TeamMatchesView>
                   ),
                 );
               } else if (state is MatchesNotAvailable) {
-                return Center(
-                  child: Text(
-                    'No Matches Available',
-                    style: AppStyles.body14(context),
-                  ),
+                return Text(
+                  'No Matches Available',
+                  style: AppStyles.body14(context),
                 );
               } else if (state is MatchesFailure) {
                 return CustomErrorWidget(

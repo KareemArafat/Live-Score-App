@@ -65,7 +65,6 @@ class LeagueDetailsPage extends StatelessWidget {
 class LeagueEntityProvider extends ChangeNotifier {
   LeagueEntity leagueEntity;
   List? seasons;
-
   LeagueEntityProvider(this.leagueEntity);
 
   void setSeasons(List seasonsList) {

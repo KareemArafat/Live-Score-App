@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class MatchInfoItem extends StatelessWidget {
   const MatchInfoItem({
@@ -29,7 +29,7 @@ class MatchInfoItem extends StatelessWidget {
           SizedBox(
             width: context.w(12),
             child: isLeague
-                ? CustomNetworkImage(imageUrl: image, size: context.w(12))
+                ? TeamImage(image: image, size: context.w(12))
                 : Image.asset(image, width: context.w(12), fit: BoxFit.cover),
           ),
           SizedBox(width: 15),

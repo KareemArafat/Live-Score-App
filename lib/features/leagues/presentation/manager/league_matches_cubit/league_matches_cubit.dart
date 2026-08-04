@@ -22,7 +22,7 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
   Future<void> getLeagueMatches({required int leagueId}) async {
     emit(MatchesLoading());
     final result = await _getLeagueMatchesUseCase.execute(leagueId: leagueId);
-    result.fold((l) => emit(MatchesFailure(errorMess: l.errMessage)), (r) {
+    result.fold((l) => emit(MatchesFailure(errorMess: l.errorMessage)), (r) {
       pages.clear();
       endNext = endPrevious = false;
       index = 0;
@@ -51,17 +51,18 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
     final result = await _getMoreLeagueMatchesUseCase.execute(
       pageUrl: pages[index].previousPage!,
     );
-    result.fold((l) => emit(PreviousMatchesFailure(errorMess: l.errMessage)), (
-      r,
-    ) {
-      if (r.previousPage == null) {
-        endPrevious = true;
-        return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
-      }
-      pages.insert(0, r);
-      index = 0;
-      emit(MatchesSuccess(leagueMatchesEntity: r));
-    });
+    result.fold(
+      (l) => emit(PreviousMatchesFailure(errorMess: l.errorMessage)),
+      (r) {
+        if (r.previousPage == null) {
+          endPrevious = true;
+          return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
+        }
+        pages.insert(0, r);
+        index = 0;
+        emit(MatchesSuccess(leagueMatchesEntity: r));
+      },
+    );
   }
 
   Future<void> getNextLeagueMatches() async {
@@ -83,7 +84,9 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
     final result = await _getMoreLeagueMatchesUseCase.execute(
       pageUrl: pages[index].nextPage!,
     );
-    result.fold((l) => emit(NextMatchesFailure(errorMess: l.errMessage)), (r) {
+    result.fold((l) => emit(NextMatchesFailure(errorMess: l.errorMessage)), (
+      r,
+    ) {
       if (r.nextPage == null) {
         endNext = true;
         return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));

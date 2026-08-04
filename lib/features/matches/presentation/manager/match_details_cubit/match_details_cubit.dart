@@ -17,7 +17,7 @@ class MatchDetailsCubit extends Cubit<MatchDetailsState> {
     if (isClosed) return;
     result.fold(
       (l) =>
-          !isClosed ? emit(MatchDetailsFailure(errMess: l.errMessage)) : null,
+          !isClosed ? emit(MatchDetailsFailure(errMess: l.errorMessage)) : null,
       (r) => !isClosed ? emit(MatchDetailsSuccess(matchDetails: r)) : null,
     );
   }

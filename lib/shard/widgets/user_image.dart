@@ -10,11 +10,9 @@ class UserImage extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white),
       clipBehavior: Clip.antiAlias,
-      child: ClipOval(
-        child: Transform.translate(
-          offset: Offset(0, context.rMin(8)),
-          child: Image.asset(image),
-        ),
+      child: Transform.translate(
+        offset: Offset(0, context.rMin(12)),
+        child: Image.asset(image),
       ),
     );
   }

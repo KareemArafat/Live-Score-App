@@ -31,7 +31,7 @@ class SliderMenu extends StatelessWidget {
             Center(
               child: CustomGradientBorder(
                 height: context.rMin(100),
-                border: 500,
+                border: 100,
                 linearGradient: AppColors.blueGradient,
                 child: UserImage(image: user?.image ?? ''),
               ),

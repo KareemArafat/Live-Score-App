@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class ItemView extends StatelessWidget {
   const ItemView({
@@ -19,7 +19,7 @@ class ItemView extends StatelessWidget {
       dense: true,
       visualDensity: VisualDensity.comfortable,
       title: Text(itemName, style: AppStyles.body14(context)),
-      leading: CustomNetworkImage(imageUrl: itemImage, size: 20),
+      leading: TeamImage(image: itemImage, size: 20),
       onTap: onTap,
     );
   }

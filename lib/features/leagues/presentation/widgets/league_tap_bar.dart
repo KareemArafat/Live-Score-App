@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/league_matches_view.dart';
@@ -51,9 +52,14 @@ class _LeagueTapBarState extends State<LeagueTapBar>
           unselectedLabelStyle: AppStyles.body14(context),
           labelStyle: AppStyles.body14(context),
           tabAlignment: TabAlignment.center,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: EdgeInsets.symmetric(vertical: context.h(12)),
           isScrollable: true,
           controller: tabController,
+          indicator: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(25),
+            border: Border.all(color: Colors.white),
+          ),
           tabs: [
             if (leagueEntity.standings)
               Padding(
@@ -74,11 +80,6 @@ class _LeagueTapBarState extends State<LeagueTapBar>
               child: Text('News'),
             ),
           ],
-          indicator: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(25),
-            border: Border.all(color: Colors.white),
-          ),
         ),
         Expanded(
           child: TabBarView(

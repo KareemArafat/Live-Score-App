@@ -4,7 +4,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 
 class CustomAnimatedButton extends StatefulWidget {
   const CustomAnimatedButton({super.key, this.onTap, required this.widget});
-  final void Function()? onTap;
+  final Function()? onTap;
   final Widget widget;
 
   @override

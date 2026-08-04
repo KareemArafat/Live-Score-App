@@ -4,8 +4,8 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
 import 'package:live_score_app/shard/widgets/match_result_row_state.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class MatchResultRow extends StatelessWidget {
   const MatchResultRow({super.key, required this.matchEntity});
@@ -14,39 +14,37 @@ class MatchResultRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      splashColor: Colors.transparent,
       onTap: () =>
           GoRouter.of(context).push(AppRouters.matchPage, extra: matchEntity),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.w(8),
+          vertical: context.rMin(12),
+        ),
         child: Row(
           children: [
-            CustomNetworkImage(
-              imageUrl: matchEntity.homeTeam.teamImage,
+            TeamImage(
+              image: matchEntity.homeTeam.teamImage,
               size: context.rMin(16),
             ),
-            SizedBox(width: 3),
-            SizedBox(
-              width: context.screenWidth / 3.5,
+            SizedBox(width: context.w(6)),
+            Expanded(
               child: Text(
                 matchEntity.homeTeam.teamName,
                 style: AppStyles.body10(context),
               ),
             ),
-            Spacer(),
             MatchResultRowState(matchEntity: matchEntity),
-            Spacer(),
-            SizedBox(
-              width: context.screenWidth / 3.5,
+            Expanded(
               child: Text(
                 textAlign: TextAlign.right,
                 matchEntity.awayTeam.teamName,
                 style: AppStyles.body10(context),
               ),
             ),
-            SizedBox(width: 3),
-            CustomNetworkImage(
-              imageUrl: matchEntity.awayTeam.teamImage,
+            SizedBox(width: context.w(6)),
+            TeamImage(
+              image: matchEntity.awayTeam.teamImage,
               size: context.rMin(16),
             ),
           ],

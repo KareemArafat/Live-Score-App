@@ -14,7 +14,7 @@ class LeagueNewsCubit extends Cubit<LeagueNewsState> {
     emit(NewsLoading());
     var result = await _getLeagueNewsUseCase.execute(leagueId: leagueId);
     result.fold(
-      (l) => emit(NewsFailure(errMess: l.errMessage)),
+      (l) => emit(NewsFailure(errMess: l.errorMessage)),
       (r) => emit(NewsSuccess(newsList: r)),
     );
   }

@@ -8,65 +8,34 @@ class TableDetailsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        left: context.w(12),
-        right: context.w(12),
-        bottom: context.h(12),
-      ),
+      padding: EdgeInsets.only(bottom: context.rMin(12)),
       child: Row(
         children: [
-          SizedBox(
-            width: context.w(16),
-            child: Center(
-              child: Text('#', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(width: context.w(6)),
-          Text('Team', style: AppStyles.grayBody12(context)),
-          Spacer(),
-          SizedBox(
-            width: context.w(20),
-            child: Center(
-              child: Text('PL', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(20),
-            child: Center(
-              child: Text('W', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(20),
-            child: Center(
-              child: Text('D', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(20),
-            child: Center(
-              child: Text('L', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(40),
-            child: Center(
-              child: Text('+/-', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(20),
-            child: Center(
-              child: Text('=', style: AppStyles.grayBody12(context)),
-            ),
-          ),
-          SizedBox(
-            width: context.w(30),
-            child: Center(
-              child: Text('Pts', style: AppStyles.grayBody12(context)),
-            ),
-          ),
+          tableCell(context, '#', flex: 2),
+          tableCell(context, 'Team', flex: 8, alignment: Alignment.centerLeft),
+          tableCell(context, 'PL'),
+          tableCell(context, 'W'),
+          tableCell(context, 'D'),
+          tableCell(context, 'L'),
+          tableCell(context, '+/-', flex: 2),
+          tableCell(context, '='),
+          tableCell(context, 'Pts', flex: 2),
         ],
+      ),
+    );
+  }
+
+  Widget tableCell(
+    BuildContext context,
+    String text, {
+    int flex = 1,
+    Alignment alignment = Alignment.center,
+  }) {
+    return Expanded(
+      flex: flex,
+      child: Align(
+        alignment: alignment,
+        child: Text(text, style: AppStyles.grayBody12(context)),
       ),
     );
   }

@@ -34,7 +34,7 @@ class LineupPlayer extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            PlayerImage(image: player.playerImage, radius: radius),
+            PlayerImage(image: player.playerImage, size: radius),
             if (player.rate > -1)
               Positioned(
                 left: size * 0.6,

@@ -4,7 +4,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class LeagueTitle extends StatelessWidget {
   const LeagueTitle({super.key, required this.name, required this.image});
@@ -25,7 +25,7 @@ class LeagueTitle extends StatelessWidget {
           ),
           child: Row(
             children: [
-              CustomNetworkImage(imageUrl: image, size: context.rMin(24)),
+              TeamImage(image: image, size: context.rMin(24)),
               SizedBox(width: 10),
               Flexible(
                 child: Text(

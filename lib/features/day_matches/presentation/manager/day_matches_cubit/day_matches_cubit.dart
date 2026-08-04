@@ -23,8 +23,8 @@ class DayMatchesCubit extends Cubit<DayMatchesState> {
 
     result.fold(
       (l) {
-        if (l.errMessage == 'cancelled') return;
-        emit(DayMatchesFailure(errMess: l.errMessage));
+        if (l.errorMessage == 'cancelled') return;
+        emit(DayMatchesFailure(errMess: l.errorMessage));
       },
       (r) {
         final favMatches = _getFavMatchesUseCase.execute(allMatches: r);

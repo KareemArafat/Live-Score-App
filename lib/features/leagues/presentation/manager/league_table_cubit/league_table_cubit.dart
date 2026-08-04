@@ -19,7 +19,7 @@ class LeagueTableCubit extends Cubit<LeagueTableState> {
     );
 
     result.fold(
-      (l) => emit(TableFailure(errorMess: l.errMessage)),
+      (l) => emit(TableFailure(errorMess: l.errorMessage)),
       (r) => emit(TableSuccess(table: r)),
     );
   }

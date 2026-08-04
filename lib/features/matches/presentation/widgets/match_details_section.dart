@@ -7,7 +7,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/match_detai
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_tab_bar.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class MatchDetailsSection extends StatelessWidget {
   const MatchDetailsSection({super.key, required this.tabController});
@@ -35,8 +35,8 @@ class MatchDetailsSection extends StatelessWidget {
                 width: context.screenWidth / 3.5,
                 child: Column(
                   children: [
-                    CustomNetworkImage(
-                      imageUrl: match.homeTeam.teamImage,
+                    TeamImage(
+                      image: match.homeTeam.teamImage,
                       size: context.rMin(35),
                     ),
                     SizedBox(height: 5),
@@ -67,8 +67,8 @@ class MatchDetailsSection extends StatelessWidget {
                 width: context.screenWidth / 3.5,
                 child: Column(
                   children: [
-                    CustomNetworkImage(
-                      imageUrl: match.awayTeam.teamImage,
+                    TeamImage(
+                      image: match.awayTeam.teamImage,
                       size: context.rMin(35),
                     ),
                     SizedBox(height: 5),

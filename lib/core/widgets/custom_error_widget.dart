@@ -11,7 +11,7 @@ class CustomErrorWidget extends StatelessWidget {
     this.textColor,
   });
   final String errorMess;
-  final void Function()? onPressed;
+  final Function()? onPressed;
   final Color? textColor;
 
   @override
@@ -22,7 +22,7 @@ class CustomErrorWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: EdgeInsets.symmetric(horizontal: context.w(24)),
             child: Text(
               textAlign: TextAlign.center,
               errorMess,

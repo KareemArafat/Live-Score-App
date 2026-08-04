@@ -63,7 +63,7 @@ class _SearchFieldState extends State<SearchField> {
                     onTap: () {
                       GoRouter.of(
                         context,
-                      ).push(AppRouters.leagueDetailsPage, extra: league);
+                      ).push(AppRouters.leaguePage, extra: league);
                       searchController.clear();
                       searchFocusNode.unfocus();
                     },

@@ -1,46 +1,52 @@
 import 'package:dio/dio.dart';
 
-class Failure {
-  String errMessage;
-  Failure(this.errMessage);
+abstract class Failure {
+  final String errorMessage;
+  const Failure(this.errorMessage);
 }
 
 class ServerFailure extends Failure {
-  ServerFailure(super.errMessage);
+  const ServerFailure(super.errorMessage);
 
   factory ServerFailure.fromDio(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure('Connection timeout with Api server');
+        return const ServerFailure('Connection timeout');
       case DioExceptionType.sendTimeout:
-        return ServerFailure('Send timeout with Api server');
+        return const ServerFailure('Send timeout');
       case DioExceptionType.receiveTimeout:
-        return ServerFailure('Receive timeout with Api server');
+        return const ServerFailure('Receive timeout');
       case DioExceptionType.badCertificate:
-        return ServerFailure('Bad certificate with Api server');
+        return const ServerFailure('Bad certificate');
       case DioExceptionType.cancel:
-        return ServerFailure('Request to api server was canceled');
+        return const ServerFailure('Request was cancelled');
       case DioExceptionType.connectionError:
-        return ServerFailure('No Internet Connection');
+        return const ServerFailure('No internet connection');
       case DioExceptionType.unknown:
-        return ServerFailure('Oops There was an Error, Please try again');
+        return const ServerFailure('Unexpected error occurred');
       case DioExceptionType.badResponse:
         return ServerFailure.fromResponse(
-          e.response!.statusCode!,
-          e.response!.data,
+          e.response?.statusCode ?? 500,
+          e.response?.data,
         );
     }
   }
 
   factory ServerFailure.fromResponse(int statusCode, dynamic response) {
-    if (statusCode == 404) {
-      return ServerFailure('Your request was not found');
-    } else if (statusCode == 500) {
-      return ServerFailure('There is a problem with server, Please try later');
-    } else if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
-      return ServerFailure(response['error']['message']);
-    } else {
-      return ServerFailure('There was an error, Please try again');
+    switch (statusCode) {
+      case 400:
+      case 401:
+      case 403:
+        if (response is Map<String, dynamic>) {
+          return ServerFailure(response['error']['message']);
+        }
+        return const ServerFailure('Unauthorized request');
+      case 404:
+        return const ServerFailure('Your request was not found');
+      case 500:
+        return const ServerFailure('Internal server error. Please try later');
+      default:
+        return const ServerFailure('There was an error. Please try again');
     }
   }
 }

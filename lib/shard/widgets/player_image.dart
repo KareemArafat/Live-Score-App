@@ -3,27 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
 
 class PlayerImage extends StatelessWidget {
-  const PlayerImage({
-    super.key,
-    required this.image,
-    required this.radius,
-    this.isCoach = false,
-  });
+  const PlayerImage({super.key, required this.image, required this.size});
   final String image;
-  final double radius;
-  final bool isCoach;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: Colors.white,
-      backgroundImage: AssetImage(isCoach ? AppImages.coach : AppImages.player),
-      foregroundImage: CachedNetworkImageProvider(image),
-      onForegroundImageError: (exception, stackTrace) =>
-          AssetImage(isCoach ? AppImages.coach : AppImages.player),
-      onBackgroundImageError: (exception, stackTrace) =>
-          AssetImage(isCoach ? AppImages.coach : AppImages.player),
+    return Container(
+      height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+      clipBehavior: Clip.antiAlias,
+      child: Transform.translate(
+        offset: Offset(0, size * 0.1),
+        child: CachedNetworkImage(
+          imageUrl: image,
+          progressIndicatorBuilder: (context, url, progress) =>
+              Image.asset(AppImages.defaultPlayer),
+          errorWidget: (context, url, error) =>
+              Image.asset(AppImages.defaultPlayer),
+        ),
+      ),
     );
   }
 }

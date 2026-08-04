@@ -44,7 +44,7 @@ class _LeagueTableViewState extends State<LeagueTableView>
           setSeasonsList(state.table.seasons);
           final tableList = state.table.rows;
           return ListView.builder(
-            padding: EdgeInsets.only(top: context.h(20)),
+            padding: EdgeInsets.only(top: context.h(24)),
             itemCount: tableList.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {

@@ -15,7 +15,7 @@ class MatchStatsCubit extends Cubit<MatchStatsState> {
 
     final result = await _matchStatsUseCase.execute(matchId: matchId);
     result.fold(
-      (l) => emit(MatchStatsFailure(errMess: l.errMessage)),
+      (l) => emit(MatchStatsFailure(errMess: l.errorMessage)),
       (r) => emit(MatchStatsSuccess(matchStats: r)),
     );
   }

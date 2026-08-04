@@ -17,7 +17,7 @@ class LeaguePlayersStatsCubit extends Cubit<LeaguePlayersStatsState> {
     );
 
     result.fold(
-      (l) => emit(StatsFailure(errorMess: l.errMessage)),
+      (l) => emit(StatsFailure(errorMess: l.errorMessage)),
       (r) => emit(StatsSuccess(playersStats: r)),
     );
   }

@@ -39,7 +39,7 @@ class TeamRemoteDataSourceImpl extends TeamRemoteDataSource {
   @override
   Future<MatchesListModel> getMoreTeamMatches({required String pageUrl}) async {
     final response = await _apiServices.get(
-      endPoint: 'https://webws.365scores.com$pageUrl ',
+      endPoint: ApiConst.leagueMoreMatchesEndPoint(pageUrl),
     );
     return MatchesListModel.fromJson(response);
   }

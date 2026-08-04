@@ -14,6 +14,8 @@ abstract class ApiConst {
       "$baseImageUrl Athletes:default.png,r_max,c_thumb,g_face,z_0.65/Athletes/$id";
   static String playerNationalImage(int id) =>
       "$baseImageUrl Athletes:$id.png,r_max,c_thumb,g_face,z_0.65/v41/Athletes/NationalTeam/$id";
+  static String countryFlag(String isoCode) =>
+      "https://flagcdn.com/w320/$isoCode.png";
 
   // leagues feature
   static String allLeaguesEndPoint() =>

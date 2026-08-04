@@ -31,7 +31,7 @@ class LineupCoach extends StatelessWidget {
           SizedBox(height: context.h(10)),
           Row(
             children: [
-              PlayerImage(image: coachName, radius: context.rMin(18)),
+              PlayerImage(image: coachName, size: context.rMin(18)),
               SizedBox(width: context.w(12)),
               Text(coachImage, style: AppStyles.body12(context)),
             ],

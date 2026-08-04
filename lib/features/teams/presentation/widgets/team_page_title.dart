@@ -3,7 +3,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_icon.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
-import 'package:live_score_app/core/widgets/custom_network_image.dart';
+import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class TeamPageTitle extends StatelessWidget {
   const TeamPageTitle({super.key, required this.team});
@@ -18,7 +18,7 @@ class TeamPageTitle extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CustomNetworkImage(imageUrl: team.teamImage, size: context.rMin(60)),
+          TeamImage(image: team.teamImage, size: context.rMin(60)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

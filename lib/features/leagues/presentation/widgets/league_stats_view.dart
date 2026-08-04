@@ -96,7 +96,7 @@ class _LeagueStatsViewState extends State<LeagueStatsView>
             child: Center(
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  vertical: context.h(12),
+                  vertical: context.rMin(12),
                   horizontal: context.w(12),
                 ),
                 child: Text(text, style: AppStyles.body14(context)),

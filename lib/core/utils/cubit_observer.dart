@@ -3,6 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CubitObserver extends BlocObserver {
   @override
+  void onCreate(BlocBase bloc) {
+    super.onCreate(bloc);
+    debugPrint('create = $bloc');
+  }
+
+  @override
   void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
     debugPrint('change = $change');
@@ -12,11 +18,5 @@ class CubitObserver extends BlocObserver {
   void onClose(BlocBase bloc) {
     super.onClose(bloc);
     debugPrint('close = $bloc');
-  }
-
-  @override
-  void onCreate(BlocBase bloc) {
-    super.onCreate(bloc);
-    debugPrint('create = $bloc');
   }
 }

@@ -18,7 +18,7 @@ class TeamStandingCubit extends Cubit<TeamStandingState> {
       leagueId: leagueId,
     );
     result.fold(
-      (l) => emit(TeamTableRankFailure(errorMess: l.errMessage)),
+      (l) => emit(TeamTableRankFailure(errorMess: l.errorMessage)),
       (r) => emit(TeamTableRankSuccess(table: r)),
     );
   }

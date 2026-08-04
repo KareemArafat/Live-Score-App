@@ -30,6 +30,7 @@ class CustomScaffold extends StatelessWidget {
         appBar: appBar,
         drawer: drawer,
         body: SafeArea(
+          bottom: false,
           child: Padding(
             padding: EdgeInsets.only(top: context.isLandscape ? 8 : 0),
             child: body,

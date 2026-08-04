@@ -14,7 +14,7 @@ class AllLeaguesCubit extends Cubit<AllLeaguesState> {
     emit(AllLeaguesLoading());
     var result = await getLeaguesListUseCase.execute();
     result.fold(
-      (l) => emit(AllLeaguesFailure(errorMess: l.errMessage)),
+      (l) => emit(AllLeaguesFailure(errorMess: l.errorMessage)),
       (r) => emit(AllLeaguesSuccess(leaguesList: r)),
     );
   }
