@@ -4,7 +4,8 @@ import 'package:live_score_app/features/day_matches/presentation/widgets/date_se
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_list.dart';
 
 class DayMatchesPageBody extends StatefulWidget {
-  const DayMatchesPageBody({super.key});
+  const DayMatchesPageBody({super.key, required this.isActive});
+  final bool isActive;
 
   @override
   State<DayMatchesPageBody> createState() => _DayMatchesPageBodyState();
@@ -41,7 +42,12 @@ class _DayMatchesPageBodyState extends State<DayMatchesPageBody> {
           child: hideTopBar ? SizedBox.shrink() : CustomAppBar(isHome: true),
         ),
         DateSection(),
-        Expanded(child: DayMatchesList(controller: controller)),
+        Expanded(
+          child: DayMatchesList(
+            controller: controller,
+            isActive: widget.isActive,
+          ),
+        ),
       ],
     );
   }

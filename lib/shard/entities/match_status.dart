@@ -7,11 +7,22 @@ class MatchStatus {
   MatchStatus({this.text, this.circleActive});
 
   void getMatchStatus(String status, int? minutes, String? scheduledTime) {
-    final matchStatus = MatchStatusEnum.values.firstWhere(
-      (e) => e.value == status,
-    );
+    MatchStatusEnum? matchStatus;
+    for (final item in MatchStatusEnum.values) {
+      if (item.value == status) {
+        matchStatus = item;
+        break;
+      }
+    }
 
-    switch (matchStatus) {
+    final currentStatus = matchStatus;
+    if (currentStatus == null) {
+      text = status;
+      circleActive = false;
+      return;
+    }
+
+    switch (currentStatus) {
       case MatchStatusEnum.scheduled:
         text = scheduledTime;
         circleActive = false;
@@ -50,7 +61,7 @@ class MatchStatus {
       case MatchStatusEnum.abandoned:
       case MatchStatusEnum.suspend:
       case MatchStatusEnum.awarded:
-        text = matchStatus.value;
+        text = matchStatus?.value;
         circleActive = false;
         break;
     }

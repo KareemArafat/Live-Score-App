@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/day_matches/presentation/manager/day_matches_cubit/day_matches_cubit.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_loading_indicator.dart';
@@ -11,45 +10,94 @@ import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 
 class DayMatchesList extends StatefulWidget {
-  const DayMatchesList({super.key, required this.controller});
+  const DayMatchesList({
+    super.key,
+    required this.controller,
+    required this.isActive,
+  });
   final ScrollController controller;
+  final bool isActive;
 
   @override
   State<DayMatchesList> createState() => _DayMatchesListState();
 }
 
-class _DayMatchesListState extends State<DayMatchesList> {
+class _DayMatchesListState extends State<DayMatchesList>
+    with WidgetsBindingObserver {
   List<List<MatchEntity>> allMatches = [];
   List<MatchEntity> favMatches = [];
   late DayMatchesCubit cubit;
-  late Timer timer;
+  Timer? timer;
+  bool isResumed = true;
   bool get hasData => allMatches.isNotEmpty || favMatches.isNotEmpty;
+  bool get isVisible =>
+      widget.isActive &&
+      isResumed &&
+      (ModalRoute.of(context)?.isCurrent ?? true);
 
   void startTimer() {
-    timer = Timer.periodic(const Duration(seconds: 10), (_) {
-      final currentDay = todayFormat;
-      final isBusy =
-          cubit.state is DayMatchesLoading || cubit.state is RefreshLoading;
-      final isWaitingForManualRetry =
-          cubit.state is DayMatchesFailure && !hasData;
-
-      if (isBusy || isWaitingForManualRetry || currentDay != cubit.day) {
-        return;
-      }
-      cubit.getDayMatches(isRefresh: true);
+    timer?.cancel();
+    timer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (!mounted || !isVisible) return;
+      refresh();
     });
+  }
+
+  void syncTimer() {
+    if (widget.isActive && isResumed) {
+      if (timer == null) startTimer();
+    } else {
+      timer?.cancel();
+      timer = null;
+    }
+  }
+
+  void refreshAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) refresh();
+    });
+  }
+
+  void refresh() {
+    final currentDay = todayFormat;
+    final isBusy =
+        cubit.state is DayMatchesLoading || cubit.state is RefreshLoading;
+    final isWaitingForManualRetry =
+        cubit.state is DayMatchesFailure && !hasData;
+
+    if (isBusy || isWaitingForManualRetry || currentDay != cubit.day) {
+      return;
+    }
+    cubit.getDayMatches(isRefresh: true);
   }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     cubit = BlocProvider.of<DayMatchesCubit>(context)..getDayMatches();
     startTimer();
   }
 
   @override
+  void didUpdateWidget(DayMatchesList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isActive == widget.isActive) return;
+    syncTimer();
+    if (widget.isActive) refreshAfterFrame();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    isResumed = state == AppLifecycleState.resumed;
+    syncTimer();
+    if (isResumed && widget.isActive) refreshAfterFrame();
+  }
+
+  @override
   void dispose() {
-    timer.cancel();
+    timer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -84,7 +132,7 @@ class _DayMatchesListState extends State<DayMatchesList> {
                   );
                 },
               ),
-            if (state is DayMatchesLoading || state is RefreshLoading)
+            if (state is DayMatchesLoading)
               DayMatchesLoadingIndicator(),
             if (state is DayMatchesFailure && !hasData)
               CustomErrorWidget(

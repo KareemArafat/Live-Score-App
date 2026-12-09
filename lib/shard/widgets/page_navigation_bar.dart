@@ -25,7 +25,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
   Widget _buildPage(int index) {
     switch (index) {
       case 0:
-        return const DayMatchesPage();
+        return const DayMatchesPage(isActive: true);
       case 1:
         return const AllLeaguesPage();
       case 2:
@@ -41,6 +41,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
       if (_pagesList[index] == null || index == 2) {
         _pagesList[index] = _buildPage(index);
       }
+      _pagesList[0] = DayMatchesPage(isActive: index == 0);
       currentIndex = index;
     });
   }

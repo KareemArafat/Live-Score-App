@@ -14,9 +14,11 @@ class DayMatchesCubit extends Cubit<DayMatchesState> {
   final GetFavMatchesUseCase _getFavMatchesUseCase;
   String day = todayFormat;
   getDayMatches({bool isRefresh = false}) async {
+    final requestedDay = day;
     isRefresh ? emit(RefreshLoading()) : emit(DayMatchesLoading());
 
-    final result = await _getDayMatchesUseCase.execute(day: day);
+    final result = await _getDayMatchesUseCase.execute(day: requestedDay);
+    if (requestedDay != day) return;
     result.fold(
       (l) {
         if (l.errorMessage == 'cancelled') return;

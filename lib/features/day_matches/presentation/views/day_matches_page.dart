@@ -7,7 +7,8 @@ import 'package:live_score_app/features/day_matches/presentation/manager/day_mat
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_page_body.dart';
 
 class DayMatchesPage extends StatelessWidget {
-  const DayMatchesPage({super.key});
+  const DayMatchesPage({super.key, required this.isActive});
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,7 @@ class DayMatchesPage extends StatelessWidget {
         getIt<GetAllMatchesUseCase>(),
         getIt<GetFavMatchesUseCase>(),
       ),
-      child: DayMatchesPageBody(),
+      child: DayMatchesPageBody(isActive: isActive),
     );
   }
 }

@@ -27,7 +27,8 @@ class DayMatchesRemoteDataSourceImpl extends DayMatchesRemoteDataSource {
     );
 
     final List<MatchModel> matches = [];
-    for (var item in response['games']) {
+    final games = response['games'] as List? ?? const [];
+    for (var item in games) {
       final match = MatchModel.fromJson(item);
       if (match.homeCompetitor!.name!.contains('(W)')) continue;
       matches.add(match);

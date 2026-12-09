@@ -15,4 +15,7 @@ final class GetFavTeamsLoading extends ManageFavTeamsState {}
 final class GetFavTeamsSuccess extends ManageFavTeamsState {
   final List<TeamEntity> teams;
   const GetFavTeamsSuccess({required this.teams});
+
+  @override
+  List<Object> get props => [teams];
 }
