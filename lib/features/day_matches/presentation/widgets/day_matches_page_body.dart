@@ -51,7 +51,9 @@ class _DayMatchesPageBodyState extends State<DayMatchesPageBody> {
         children: [
           AnimatedSize(
             duration: const Duration(milliseconds: 100),
-            child: hideTopBar ? const SizedBox.shrink() : CustomAppBar(isHome: true),
+            child: hideTopBar
+                ? const SizedBox.shrink()
+                : CustomAppBar(isHome: true),
           ),
           DateSection(),
           Expanded(

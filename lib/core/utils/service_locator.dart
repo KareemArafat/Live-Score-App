@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:live_score_app/core/api/api_service.dart';
-import 'package:live_score_app/features/day_matches/data/data_source/day_matches_remote_data_source.dart';
+import 'package:live_score_app/features/day_matches/data/data_sources/day_matches_remote_data_source.dart';
 import 'package:live_score_app/features/day_matches/data/repos/day_matches_repo_impl.dart';
 import 'package:live_score_app/features/day_matches/domain/repos/day_matches_repo.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_all_matches_use_case.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_fav_matches_use_case.dart';
-import 'package:live_score_app/features/fav_teams/data/data_source/fav_teams_local_data_source.dart';
+import 'package:live_score_app/features/fav_teams/data/data_sources/fav_teams_local_data_source.dart';
 import 'package:live_score_app/features/fav_teams/data/repos/fav_teams_repo_impl.dart';
 import 'package:live_score_app/features/fav_teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/features/leagues/data/data_sources/leagues_remote_data_source.dart';
@@ -18,7 +18,7 @@ import 'package:live_score_app/features/leagues/domain/use_cases/get_league_news
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_players_stats_use_case.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_table_use_case.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_more_league_matches_use_case.dart';
-import 'package:live_score_app/features/matches/data/data_source/match_details_remote_data_source.dart';
+import 'package:live_score_app/features/matches/data/data_sources/match_details_remote_data_source.dart';
 import 'package:live_score_app/features/matches/data/repos/match_details_repo_impl.dart';
 import 'package:live_score_app/features/matches/domain/repos/match_details_repo.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_details_use_case.dart';
@@ -32,11 +32,11 @@ import 'package:live_score_app/features/players/data/repos/player_repo_impl.dart
 import 'package:live_score_app/features/players/domain/repos/player_repo.dart';
 import 'package:live_score_app/features/players/domain/use_cases/get_player_games_use_case.dart';
 import 'package:live_score_app/features/players/domain/use_cases/get_player_profile_use_case.dart';
-import 'package:live_score_app/features/profile/data/data source/profile_local_data_source.dart';
+import 'package:live_score_app/features/profile/data/data_sources/profile_local_data_source.dart';
 import 'package:live_score_app/features/profile/data/repos/profile_repo_imp.dart';
 import 'package:live_score_app/features/profile/domain/repos/profile_repo.dart';
-import 'package:live_score_app/features/profile/domain/use cases/create_user_use_case.dart';
-import 'package:live_score_app/features/search/data/data sources/search_remote_data_source.dart';
+import 'package:live_score_app/features/profile/domain/use_cases/create_user_use_case.dart';
+import 'package:live_score_app/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:live_score_app/features/search/data/repos/search_repo_impl.dart';
 import 'package:live_score_app/features/search/domain/repos/search_repo.dart';
 import 'package:live_score_app/features/search/domain/use_cases/search_use_case.dart';

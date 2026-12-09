@@ -1,5 +1,5 @@
 import 'package:live_score_app/features/day_matches/domain/repos/day_matches_repo.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 
 class GetFavMatchesUseCase {
   final DayMatchesRepo _dayMatchesRepo;

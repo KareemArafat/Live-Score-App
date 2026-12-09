@@ -5,7 +5,7 @@ import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/enums.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 import 'package:provider/provider.dart';
 
 class EventsItem extends StatelessWidget {
@@ -30,10 +30,7 @@ class EventsItem extends StatelessWidget {
               gradient: AppColors.blueGradient,
             ),
             child: Center(
-              child: Text(
-                "${eventEntity.time}'",
-                style: context.regular8White,
-              ),
+              child: Text("${eventEntity.time}'", style: context.regular8White),
             ),
           ),
         ],

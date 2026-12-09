@@ -4,10 +4,10 @@ import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/features/teams/data/data_sources/team_remote_data_source.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_entity.dart';
 import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
-import 'package:live_score_app/shard/entities/matches_list_entity.dart';
-import 'package:live_score_app/shard/entities/table_entity.dart';
-import 'package:live_score_app/shard/entities/news_entity.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/matches_list_entity.dart';
+import 'package:live_score_app/shared/entities/table_entity.dart';
+import 'package:live_score_app/shared/entities/news_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 class TeamRepoImpl extends TeamRepo {
   final TeamRemoteDataSource _teamRemoteDataSource;

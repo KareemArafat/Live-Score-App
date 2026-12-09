@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/players/domain/entities/player_game_entity.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class PlayerMatchRow extends StatelessWidget {
   const PlayerMatchRow({super.key, required this.game});
@@ -97,10 +97,7 @@ class PlayerMatchRow extends StatelessWidget {
                               color: Colors.white10,
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: Text(
-                              result,
-                              style: context.regular10White,
-                            ),
+                            child: Text(result, style: context.regular10White),
                           ),
                         if (result.isNotEmpty) SizedBox(width: context.w(6)),
                         if (score.isNotEmpty)

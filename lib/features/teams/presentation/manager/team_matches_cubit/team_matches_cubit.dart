@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_more_team_matches_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_matches_use_case.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/shard/entities/matches_list_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/matches_list_entity.dart';
 
 part 'team_matches_state.dart';
 

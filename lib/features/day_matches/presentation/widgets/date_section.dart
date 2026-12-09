@@ -7,7 +7,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/day_matches/presentation/manager/day_matches_cubit/day_matches_cubit.dart';
-import 'package:live_score_app/features/day_matches/presentation/widgets/calender_sheet.dart';
+import 'package:live_score_app/features/day_matches/presentation/widgets/calendar_sheet.dart';
 
 class DateSection extends StatefulWidget {
   const DateSection({super.key});

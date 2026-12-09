@@ -5,7 +5,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
+import 'package:live_score_app/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 
 class UserNameTextField extends StatelessWidget {
   const UserNameTextField({super.key});

@@ -1,10 +1,10 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/generated/app_styles.dart';
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/all_leagues_cubit/all_leagues_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/all_leagues_list_item.dart';
 
@@ -19,11 +19,9 @@ class AllLeaguesList extends StatelessWidget {
           final List<LeagueEntity> leaguesList = state.leaguesList;
           if (leaguesList.isEmpty) {
             return SliverFillRemaining(
-              child: Center(
-                child: Text(
-                  t.noLeaguesAvailable,
-                  style: context.regular14White,
-                ),
+              child: CustomEmptyWidget(
+                message: t.noLeaguesAvailable,
+                icon: Icons.emoji_events_outlined,
               ),
             );
           }

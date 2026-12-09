@@ -113,16 +113,20 @@ class PlayerProfileModel {
     String birthdate = '';
     final List details = athlete["playerDetails"] as List? ?? [];
     for (final item in details) {
-      final Map<String, dynamic> detail = Map<String, dynamic>.from(item as Map);
+      final Map<String, dynamic> detail = Map<String, dynamic>.from(
+        item as Map,
+      );
       final String title = detail["title"]?.toString() ?? '';
       final String value = detail["value"]?.toString() ?? '';
       final String lower = title.toLowerCase();
       if (lower == 'height') height = value;
       if (lower.contains('foot')) preferredFoot = value;
       if (RegExp(r'^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$').hasMatch(title)) {
-        birthdate = _longDate(DateTime.tryParse(
-          "${title.substring(6)}-${title.substring(3, 5)}-${title.substring(0, 2)}",
-        ));
+        birthdate = _longDate(
+          DateTime.tryParse(
+            "${title.substring(6)}-${title.substring(3, 5)}-${title.substring(0, 2)}",
+          ),
+        );
       }
     }
 
@@ -208,12 +212,15 @@ class PlayerProfileModel {
           tables[i] as Map,
         );
         final String categoryName = i < categories.length
-            ? Map<String, dynamic>.from(categories[i] as Map)["name"]
-                      ?.toString() ??
+            ? Map<String, dynamic>.from(
+                    categories[i] as Map,
+                  )["name"]?.toString() ??
                   ''
             : '';
         for (final row in table["rows"] as List? ?? []) {
-          final Map<String, dynamic> map = Map<String, dynamic>.from(row as Map);
+          final Map<String, dynamic> map = Map<String, dynamic>.from(
+            row as Map,
+          );
           seasonCompetitions.add(
             PlayerSeasonCompetitionEntity(
               categoryName: categoryName,

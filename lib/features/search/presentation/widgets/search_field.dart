@@ -7,7 +7,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/search/domain/entities/search_result_entity.dart';
-import 'package:live_score_app/features/search/presentation/manager/search%20result%20cubit/search_result_cubit.dart';
+import 'package:live_score_app/features/search/presentation/manager/search_result_cubit/search_result_cubit.dart';
 import 'package:live_score_app/features/search/presentation/widgets/item_title.dart';
 import 'package:live_score_app/features/search/presentation/widgets/item_view.dart';
 import 'package:live_score_app/features/search/presentation/widgets/search_text_field.dart';

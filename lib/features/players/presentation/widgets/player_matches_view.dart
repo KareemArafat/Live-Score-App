@@ -1,12 +1,12 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_matches_cubit/player_matches_cubit.dart';
 import 'package:live_score_app/features/players/presentation/widgets/player_match_row.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 
 class PlayerMatchesView extends StatelessWidget {
   const PlayerMatchesView({super.key, required this.player});
@@ -18,11 +18,9 @@ class PlayerMatchesView extends StatelessWidget {
       builder: (context, state) {
         if (state is PlayerMatchesSuccess) {
           if (state.games.isEmpty) {
-            return Center(
-              child: Text(
-                t.noMatchesAvailable,
-                style: context.regular14White,
-              ),
+            return CustomEmptyWidget(
+              message: t.noMatchesAvailable,
+              icon: Icons.sports_soccer_outlined,
             );
           }
           return ListView.builder(

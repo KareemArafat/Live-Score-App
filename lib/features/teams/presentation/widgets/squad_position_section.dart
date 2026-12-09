@@ -35,7 +35,9 @@ class SquadPositionSection extends StatelessWidget {
                 padding: EdgeInsets.only(left: context.w(6)),
                 child: Text(
                   sectionName,
-                  style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
+                  style: context.regular14White.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               SizedBox(height: context.h(6)),

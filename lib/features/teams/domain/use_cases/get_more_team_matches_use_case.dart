@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
-import 'package:live_score_app/shard/entities/matches_list_entity.dart';
+import 'package:live_score_app/shared/entities/matches_list_entity.dart';
 
 class GetMoreTeamMatchesUseCase {
   final TeamRepo _teamRepo;

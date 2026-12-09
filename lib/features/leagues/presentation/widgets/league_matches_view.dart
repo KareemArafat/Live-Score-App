@@ -1,15 +1,15 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_matches_cubit/league_matches_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
-import 'package:live_score_app/shard/widgets/match_result_row.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
+import 'package:live_score_app/shared/widgets/match_result_row.dart';
 
 class LeagueMatchesView extends StatefulWidget {
   const LeagueMatchesView({super.key});
@@ -71,11 +71,9 @@ class _LeagueMatchesViewState extends State<LeagueMatchesView>
                   ),
                 );
               } else if (state is MatchesNotAvailable) {
-                return Center(
-                  child: Text(
-                    t.noMatchesAvailable,
-                    style: context.regular14White,
-                  ),
+                return CustomEmptyWidget(
+                  message: t.noMatchesAvailable,
+                  icon: Icons.sports_soccer_outlined,
                 );
               } else if (state is MatchesFailure) {
                 return CustomErrorWidget(

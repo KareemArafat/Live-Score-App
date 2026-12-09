@@ -5,11 +5,11 @@ import 'package:live_score_app/core/theme/app_images.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_member_entity.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
+import 'package:live_score_app/shared/widgets/player_image.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_player_score.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 
 class LineupPlayer extends StatelessWidget {
   const LineupPlayer({
@@ -149,7 +149,7 @@ class LineupPlayer extends StatelessWidget {
                     size: size * 0.375,
                   ),
                 ),
-              
+
               if (hasSubstitution)
                 Positioned(
                   left: -size * 0.11,
@@ -181,7 +181,9 @@ class LineupPlayer extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           "$substitutionTime'",
-                          style: context.regular8White.copyWith(fontWeight: FontWeight.bold),
+                          style: context.regular8White.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -211,7 +213,9 @@ class LineupPlayer extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           player.rate.toString(),
-                          style: context.regular8White.copyWith(fontWeight: FontWeight.bold),
+                          style: context.regular8White.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),

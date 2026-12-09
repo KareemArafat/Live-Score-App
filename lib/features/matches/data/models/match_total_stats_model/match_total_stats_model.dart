@@ -2,7 +2,7 @@ import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/features/matches/data/models/match_total_stats_model/statistic.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_total_stats_entity/match_stat_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_total_stats_entity/match_total_stats_entity.dart';
-import 'package:live_score_app/shard/models/team_model.dart';
+import 'package:live_score_app/shared/models/team_model.dart';
 
 class MatchTotalStatsModel {
   MatchTotalStatsModel({required this.statistics, required this.competitors});

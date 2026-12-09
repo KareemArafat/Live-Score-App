@@ -169,8 +169,10 @@ String? venueDisplayName(Venue? venue) {
   if (name != null && name.isNotEmpty) return name;
   final slug = venue.shortName ?? '';
   if (slug.isEmpty) return null;
-  return slug.replaceAll('-', ' ').replaceAllMapped(
-    RegExp(r'(^|\s|\()([a-z])'),
-    (match) => '${match[1]}${match[2]!.toUpperCase()}',
-  );
+  return slug
+      .replaceAll('-', ' ')
+      .replaceAllMapped(
+        RegExp(r'(^|\s|\()([a-z])'),
+        (match) => '${match[1]}${match[2]!.toUpperCase()}',
+      );
 }

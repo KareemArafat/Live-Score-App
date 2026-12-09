@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
-import 'package:live_score_app/shard/widgets/user_image.dart';
+import 'package:live_score_app/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
+import 'package:live_score_app/shared/widgets/user_image.dart';
 
 class UserImagesList extends StatefulWidget {
   const UserImagesList({super.key});

@@ -1,15 +1,15 @@
+import 'package:flutter/material.dart';
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_table_cubit/league_table_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
-import 'package:live_score_app/shard/widgets/table_details_bar.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
+import 'package:live_score_app/shared/widgets/table_details_bar.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/shard/widgets/table_item.dart';
+import 'package:live_score_app/shared/widgets/table_item.dart';
 
 class LeagueTableView extends StatefulWidget {
   const LeagueTableView({super.key});
@@ -44,11 +44,9 @@ class _LeagueTableViewState extends State<LeagueTableView>
         if (state is TableSuccess) {
           final tableList = state.table.rows;
           if (tableList.isEmpty) {
-            return Center(
-              child: Text(
-                t.noTableAvailable,
-                style: context.regular14White,
-              ),
+            return CustomEmptyWidget(
+              message: t.noTableAvailable,
+              icon: Icons.leaderboard_outlined,
             );
           }
           return ListView.builder(

@@ -5,7 +5,8 @@ import 'package:live_score_app/features/players/domain/use_cases/get_player_prof
 part 'player_profile_state.dart';
 
 class PlayerProfileCubit extends Cubit<PlayerProfileState> {
-  PlayerProfileCubit(this.getPlayerProfileUseCase) : super(PlayerProfileInitial());
+  PlayerProfileCubit(this.getPlayerProfileUseCase)
+    : super(PlayerProfileInitial());
 
   final GetPlayerProfileUseCase getPlayerProfileUseCase;
 

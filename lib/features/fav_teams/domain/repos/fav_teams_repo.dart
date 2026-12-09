@@ -1,4 +1,4 @@
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 abstract class FavTeamsRepo {
   Future<void> addFavTeam({required TeamEntity team});

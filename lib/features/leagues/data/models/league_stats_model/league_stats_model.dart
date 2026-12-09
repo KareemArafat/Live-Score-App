@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/features/leagues/data/models/league_stats_model/players_stats.dart';
 import 'package:live_score_app/features/leagues/domain/entities/league_stats_entity/league_stats_entity.dart';
-import 'package:live_score_app/shard/models/team_model.dart';
+import 'package:live_score_app/shared/models/team_model.dart';
 
 class LeagueStatsModel {
   final PlayersStats? playersStats;

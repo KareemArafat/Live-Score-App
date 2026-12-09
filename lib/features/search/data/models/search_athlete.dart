@@ -1,6 +1,6 @@
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/utils/functions.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 
 class SearchAthlete extends PlayerEntity {
   SearchAthlete({

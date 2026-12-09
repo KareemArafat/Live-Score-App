@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/fav_teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 class ManageFavTeamsCubit extends Cubit<ManageFavTeamsState> {
   ManageFavTeamsCubit(this._favTeamsRepo) : super(ManageFavTeamsInitial()) {

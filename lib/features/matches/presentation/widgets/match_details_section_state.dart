@@ -4,7 +4,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/shard/entities/match_status.dart';
+import 'package:live_score_app/shared/entities/match_status.dart';
 
 class MatchDetailsSectionState extends StatelessWidget {
   const MatchDetailsSectionState({
@@ -39,7 +39,9 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   homeTeamGoals.toString(),
-                  style: context.regular14White.copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular14White.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
               CustomGradientBorder(
@@ -48,10 +50,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 height: context.rMin(40),
                 width: context.rMin(40),
                 child: Center(
-                  child: Text(
-                    matchStatus.text!,
-                    style: context.regular12White,
-                  ),
+                  child: Text(matchStatus.text!, style: context.regular12White),
                 ),
               ),
               SizedBox(
@@ -59,7 +58,9 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   awayTeamGoals.toString(),
-                  style: context.regular14White.copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular14White.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

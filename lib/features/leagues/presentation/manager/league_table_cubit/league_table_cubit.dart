@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/shard/entities/table_entity.dart';
+import 'package:live_score_app/shared/entities/table_entity.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_table_use_case.dart';
 
 part 'league_table_state.dart';
@@ -22,12 +22,9 @@ class LeagueTableCubit extends Cubit<LeagueTableState> {
 
     if (isClosed) return;
 
-    result.fold(
-      (l) => emit(TableFailure(errorMess: l.errorMessage)),
-      (r) {
-        this.season = r.currentSeason;
-        emit(TableSuccess(table: r));
-      },
-    );
+    result.fold((l) => emit(TableFailure(errorMess: l.errorMessage)), (r) {
+      this.season = r.currentSeason;
+      emit(TableSuccess(table: r));
+    });
   }
 }

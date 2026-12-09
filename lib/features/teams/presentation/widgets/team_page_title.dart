@@ -10,10 +10,10 @@ import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fa
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
 import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_icon.dart';
 import 'package:live_score_app/features/search/domain/use_cases/search_use_case.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
-import 'package:live_score_app/shard/widgets/team_identity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/team_identity.dart';
 
 class TeamPageTitle extends StatelessWidget {
   const TeamPageTitle({super.key, required this.team});
@@ -23,21 +23,20 @@ class TeamPageTitle extends StatelessWidget {
     final result = await getIt<SearchUseCase>().execute(
       keyword: team.countryName,
     );
-    final nationalTeam = result.fold<TeamEntity?>(
-      (failure) => null,
-      (searchResult) {
-        final matches = searchResult.teamEntity
-            .where(
-              (item) =>
-                  item.isNational &&
-                  item.countryId == team.countryId &&
-                  item.teamName.trim().toLowerCase() ==
-                      team.countryName.trim().toLowerCase(),
-            )
-            .toList();
-        return matches.length == 1 ? matches.first : null;
-      },
-    );
+    final nationalTeam = result.fold<TeamEntity?>((failure) => null, (
+      searchResult,
+    ) {
+      final matches = searchResult.teamEntity
+          .where(
+            (item) =>
+                item.isNational &&
+                item.countryId == team.countryId &&
+                item.teamName.trim().toLowerCase() ==
+                    team.countryName.trim().toLowerCase(),
+          )
+          .toList();
+      return matches.length == 1 ? matches.first : null;
+    });
     if (nationalTeam == null) return;
     router.push(AppRouters.teamPage, extra: nationalTeam);
   }
@@ -47,7 +46,7 @@ class TeamPageTitle extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: context.h(24),
-        horizontal: context.w(12),
+        horizontal: context.w(16),
       ),
       child: Row(
         children: [
@@ -69,11 +68,10 @@ class TeamPageTitle extends StatelessWidget {
                           image: team.countryImage,
                           size: context.rMin(5),
                         ),
-                  horizontalPadding: 6,
-                  verticalPadding: 2,
                   markGap: 4,
                   textStyle: context.regular10White,
-                  onTap: team.isNational ||
+                  onTap:
+                      team.isNational ||
                           team.countryId == 0 ||
                           team.countryName.isEmpty
                       ? null

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 
 class FavIcon extends StatelessWidget {
@@ -14,6 +14,7 @@ class FavIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final favCubit = context.read<ManageFavTeamsCubit>();
     return CustomGradientWidget(
+      linearGradient: AppColors.blueGradient,
       child: IconButton(
         onPressed: () async {
           if (isFav) {
@@ -25,7 +26,6 @@ class FavIcon extends StatelessWidget {
         icon: Icon(isFav ? Icons.star_rounded : Icons.star_border_rounded),
         iconSize: 30,
       ),
-      linearGradient: AppColors.blueGradient,
     );
   }
 }

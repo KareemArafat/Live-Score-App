@@ -4,7 +4,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_profile_entity.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
 
 class CoachInfoCard extends StatelessWidget {
   const CoachInfoCard({super.key, required this.profile});

@@ -38,7 +38,10 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
             delegate: SliverChildListDelegate([
               Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     gradient: AppColors.blueGradient,
@@ -51,7 +54,10 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
               ),
               LineupField(lineup: lineup, events: events),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   gradient: AppColors.blueGradient,
@@ -60,10 +66,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                   children: [
                     Text('Formation', style: context.regular12White),
                     const Spacer(),
-                    Text(
-                      lineup.lineupFormation,
-                      style: context.regular12White,
-                    ),
+                    Text(lineup.lineupFormation, style: context.regular12White),
                   ],
                 ),
               ),

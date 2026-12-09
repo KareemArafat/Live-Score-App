@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_tab_bar_view.dart';

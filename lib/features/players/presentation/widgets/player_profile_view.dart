@@ -11,11 +11,11 @@ import 'package:live_score_app/features/players/domain/entities/player_season_co
 import 'package:live_score_app/features/players/domain/entities/player_trophy_entity.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_matches_cubit/player_matches_cubit.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/utils/functions.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class PlayerProfileView extends StatelessWidget {
   const PlayerProfileView({super.key, required this.player});
@@ -28,9 +28,9 @@ class PlayerProfileView extends StatelessWidget {
         if (state is PlayerProfileFailure) {
           return CustomErrorWidget(
             errorMess: state.errorMess,
-            onPressed: () => context.read<PlayerProfileCubit>().getPlayerProfile(
-              playerId: player.playerId,
-            ),
+            onPressed: () => context
+                .read<PlayerProfileCubit>()
+                .getPlayerProfile(playerId: player.playerId),
           );
         }
         if (state is! PlayerProfileSuccess) {
@@ -54,10 +54,7 @@ class PlayerProfileView extends StatelessWidget {
             ],
             if (profile.seasonCompetitions.isNotEmpty) ...[
               SizedBox(height: context.h(20)),
-              Text(
-                t.competitionsThisSeason,
-                style: context.medium16White,
-              ),
+              Text(t.competitionsThisSeason, style: context.medium16White),
               SizedBox(height: context.h(8)),
               _competitions(context, profile.seasonCompetitions),
             ],
@@ -165,10 +162,7 @@ class PlayerProfileView extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (leading != null) ...[
-              leading,
-              SizedBox(width: context.w(6)),
-            ],
+            if (leading != null) ...[leading, SizedBox(width: context.w(6))],
             Flexible(
               child: Text(
                 value,
@@ -230,41 +224,45 @@ class PlayerProfileView extends StatelessWidget {
         ? [
             _statBox(
               context,
-              'Matches',
-              _matches(_value(competition, 'Appearances')),
+              t.playerMatches,
+              _shortValue(_value(competition, 'Appearances')),
             ),
             _statBox(
               context,
-              'Clean sheets',
+              t.cleanSheets,
               _value(competition, 'Clean Sheets'),
             ),
             _statBox(
               context,
-              'Saved penalties',
+              t.savedPenalties,
               _value(competition, 'Penalties Saved'),
             ),
             _statBox(
               context,
-              'Yellow cards',
+              t.yellowCards,
               _value(competition, 'Yellow Cards'),
             ),
-            _statBox(context, 'Red cards', _value(competition, 'Red Cards')),
+            _statBox(context, t.redCards, _value(competition, 'Red Cards')),
             _ratingBox(context, _value(competition, 'Rating')),
           ]
         : [
-            _statBox(context, 'Goals', _value(competition, 'Goals')),
-            _statBox(context, 'Assists', _value(competition, 'Assists')),
             _statBox(
               context,
-              'Matches',
-              _matches(_value(competition, 'Appearances')),
+              t.goals,
+              _shortValue(_value(competition, 'Goals')),
+            ),
+            _statBox(context, t.assists, _value(competition, 'Assists')),
+            _statBox(
+              context,
+              t.playerMatches,
+              _shortValue(_value(competition, 'Appearances')),
             ),
             _statBox(
               context,
-              'Yellow cards',
+              t.yellowCards,
               _value(competition, 'Yellow Cards'),
             ),
-            _statBox(context, 'Red cards', _value(competition, 'Red Cards')),
+            _statBox(context, t.redCards, _value(competition, 'Red Cards')),
             _ratingBox(context, _value(competition, 'Rating')),
           ];
     return Column(
@@ -295,9 +293,8 @@ class PlayerProfileView extends StatelessWidget {
     return children;
   }
 
-  String _matches(String value) {
-    if (!value.contains('/')) return value;
-    return value.split('/').first;
+  String _shortValue(String value) {
+    return value.split('/').first.split('(').first.trim();
   }
 
   Widget _ratingBox(BuildContext context, String value) {
@@ -318,7 +315,7 @@ class PlayerProfileView extends StatelessWidget {
               style: context.medium16White,
             ),
             SizedBox(height: context.h(4)),
-            _label(context, 'Rating'),
+            _label(context, t.rating),
           ],
         ),
       ),
@@ -409,10 +406,7 @@ class PlayerProfileView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (categories[index].isNotEmpty) ...[
-                  Text(
-                    categories[index],
-                    style: context.regular12GrayColor,
-                  ),
+                  Text(categories[index], style: context.regular12GrayColor),
                   SizedBox(height: context.h(10)),
                 ],
                 for (final item in competitions)

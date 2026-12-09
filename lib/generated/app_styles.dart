@@ -4,6 +4,7 @@
 // Run `dart run generate_styles.dart` to update this file.
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
+
 extension WeightAtoms on BuildContext {
   TextStyle get style => Theme.of(this).textTheme.titleMedium!;
   // .copyWith(
@@ -16,7 +17,7 @@ extension WeightAtoms on BuildContext {
   TextStyle get semiBold => style.copyWith(fontWeight: FontWeight.w600);
   TextStyle get bold => style.copyWith(fontWeight: FontWeight.bold);
 }
-  
+
 extension ColorAtoms on TextStyle {
   TextStyle get white => copyWith(color: AppColors.white);
   TextStyle get black => copyWith(color: AppColors.black);
@@ -26,7 +27,6 @@ extension ColorAtoms on TextStyle {
   TextStyle get secColor1 => copyWith(color: AppColors.secColor1);
   TextStyle get secColor2 => copyWith(color: AppColors.secColor2);
 }
-
 
 extension FontSizeAtoms on TextStyle {
   TextStyle get px8 => copyWith(fontSize: 8.0);
@@ -47,7 +47,6 @@ extension FontSizeAtoms on TextStyle {
   TextStyle get px36 => copyWith(fontSize: 36.0);
   TextStyle get px40 => copyWith(fontSize: 40.0);
 }
-
 
 extension WeightAndPxMixes on BuildContext {
   TextStyle get light8 => light.px8;
@@ -136,6 +135,7 @@ extension WeightAndPxMixes on BuildContext {
   TextStyle get semiBold40 => semiBold.px40;
   TextStyle get bold40 => bold.px40;
 }
+
 extension LightAtoms on BuildContext {
   TextStyle get light8White => light8.white;
   TextStyle get light8Black => light8.black;
@@ -257,6 +257,7 @@ extension LightAtoms on BuildContext {
   TextStyle get light40SecColor1 => light40.secColor1;
   TextStyle get light40SecColor2 => light40.secColor2;
 }
+
 extension RegularAtoms on BuildContext {
   TextStyle get regular8White => regular8.white;
   TextStyle get regular8Black => regular8.black;
@@ -378,6 +379,7 @@ extension RegularAtoms on BuildContext {
   TextStyle get regular40SecColor1 => regular40.secColor1;
   TextStyle get regular40SecColor2 => regular40.secColor2;
 }
+
 extension MediumAtoms on BuildContext {
   TextStyle get medium8White => medium8.white;
   TextStyle get medium8Black => medium8.black;
@@ -499,6 +501,7 @@ extension MediumAtoms on BuildContext {
   TextStyle get medium40SecColor1 => medium40.secColor1;
   TextStyle get medium40SecColor2 => medium40.secColor2;
 }
+
 extension SemiBoldAtoms on BuildContext {
   TextStyle get semiBold8White => semiBold8.white;
   TextStyle get semiBold8Black => semiBold8.black;
@@ -620,6 +623,7 @@ extension SemiBoldAtoms on BuildContext {
   TextStyle get semiBold40SecColor1 => semiBold40.secColor1;
   TextStyle get semiBold40SecColor2 => semiBold40.secColor2;
 }
+
 extension BoldAtoms on BuildContext {
   TextStyle get bold8White => bold8.white;
   TextStyle get bold8Black => bold8.black;

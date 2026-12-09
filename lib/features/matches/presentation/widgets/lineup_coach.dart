@@ -6,7 +6,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_entity.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
+import 'package:live_score_app/shared/widgets/player_image.dart';
 
 class LineupCoach extends StatelessWidget {
   const LineupCoach({
@@ -52,15 +52,14 @@ class LineupCoach extends StatelessWidget {
                 SizedBox(
                   width: context.rMin(40),
                   height: context.rMin(40),
-                  child: PlayerImage(
-                    image: coachName,
-                    size: context.rMin(40),
-                  ),
+                  child: PlayerImage(image: coachName, size: context.rMin(40)),
                 ),
                 SizedBox(width: context.w(20)),
                 Text(
                   coachImage,
-                  style: context.regular14White.copyWith(fontSize: context.sp(16)),
+                  style: context.regular14White.copyWith(
+                    fontSize: context.sp(16),
+                  ),
                 ),
               ],
             ),

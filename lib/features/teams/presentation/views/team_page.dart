@@ -8,7 +8,7 @@ import 'package:live_score_app/features/teams/domain/use_cases/get_more_team_mat
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_competitor_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_news_use_case.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_news_cubit/team_news_cubit.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_matches_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_squad_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_standing_use_case.dart';

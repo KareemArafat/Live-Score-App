@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:live_score_app/core/errors/failure.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_entity.dart';
-import 'package:live_score_app/shard/entities/matches_list_entity.dart';
-import 'package:live_score_app/shard/entities/table_entity.dart';
-import 'package:live_score_app/shard/entities/news_entity.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/matches_list_entity.dart';
+import 'package:live_score_app/shared/entities/table_entity.dart';
+import 'package:live_score_app/shared/entities/news_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 abstract class TeamRepo {
   Future<Either<Failure, SquadEntity>> getTeamSquad({required int teamId});

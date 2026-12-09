@@ -7,8 +7,8 @@ import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_entity.dart';
 import 'package:live_score_app/features/coaches/presentation/manager/coach_profile_cubit/coach_profile_cubit.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
-import 'package:live_score_app/shard/widgets/team_identity.dart';
+import 'package:live_score_app/shared/widgets/player_image.dart';
+import 'package:live_score_app/shared/widgets/team_identity.dart';
 
 class CoachPageTitle extends StatelessWidget {
   const CoachPageTitle({super.key, required this.coach});

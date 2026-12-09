@@ -1,10 +1,11 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/events_list.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_info.dart';
 
@@ -21,17 +22,14 @@ class _EventsViewState extends State<EventsView>
   Widget build(BuildContext context) {
     super.build(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: AppPadding.pageHorizontal(context),
       child: BlocBuilder<MatchDetailsCubit, MatchDetailsState>(
         builder: (context, state) {
           if (state is MatchDetailsSuccess) {
             if (!state.matchDetails.isAvailable) {
-              return Center(
-                child: Text(
-                  t.matchDetailsNotAvailable,
-                  textAlign: TextAlign.center,
-                  style: context.regular14White,
-                ),
+              return CustomEmptyWidget(
+                message: t.matchDetailsNotAvailable,
+                icon: Icons.event_busy_outlined,
               );
             }
             final events = state.matchDetails.events;

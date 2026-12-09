@@ -4,8 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_news_cubit/league_news_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
-import 'package:live_score_app/shard/widgets/news_list_item.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
+import 'package:live_score_app/shared/widgets/news_list_item.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 
 class LeagueNewsView extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:live_score_app/core/errors/failure.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 
 abstract class DayMatchesRepo {
   Future<Either<Failure, List<MatchEntity>>> getAllMatches({String? day});

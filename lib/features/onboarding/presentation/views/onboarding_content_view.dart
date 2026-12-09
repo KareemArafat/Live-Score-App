@@ -29,7 +29,7 @@ class OnboardingContentView extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(
           vertical: context.h(20),
-          horizontal: context.w(12),
+          horizontal: context.w(16),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,

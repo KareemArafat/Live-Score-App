@@ -78,10 +78,7 @@ class ResetDialog extends StatelessWidget {
                   Expanded(
                     child: CustomAnimatedButton(
                       widget: Center(
-                        child: Text(
-                          t.reset,
-                          style: context.regular12White,
-                        ),
+                        child: Text(t.reset, style: context.regular12White),
                       ),
                       onTap: () {
                         Navigator.of(context).pop();

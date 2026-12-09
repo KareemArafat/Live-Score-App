@@ -27,7 +27,9 @@ class PossessionStat extends StatelessWidget {
             percent: parsePercentage(homeTeamPossession),
             center: Text(
               homeTeamPossession,
-              style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
+              style: context.regular14White.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             circularStrokeCap: CircularStrokeCap.round,
           ),
@@ -47,7 +49,9 @@ class PossessionStat extends StatelessWidget {
             percent: parsePercentage(awayTeamPossession),
             center: Text(
               awayTeamPossession,
-              style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
+              style: context.regular14White.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             circularStrokeCap: CircularStrokeCap.round,
           ),

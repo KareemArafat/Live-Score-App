@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/shard/entities/news_entity.dart';
+import 'package:live_score_app/shared/entities/news_entity.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_news_use_case.dart';
 
 part 'league_news_state.dart';

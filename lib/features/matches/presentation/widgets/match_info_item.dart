@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/generated/app_styles.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class MatchInfoItem extends StatelessWidget {
   const MatchInfoItem({

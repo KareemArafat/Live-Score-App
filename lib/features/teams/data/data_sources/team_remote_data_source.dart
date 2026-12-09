@@ -1,11 +1,11 @@
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/api/api_service.dart';
 import 'package:live_score_app/features/teams/data/models/squad_model/squad_model.dart';
-import 'package:live_score_app/shard/models/matches_list_model/matches_list_model.dart';
-import 'package:live_score_app/shard/models/table_model.dart/table_model.dart';
+import 'package:live_score_app/shared/models/matches_list_model/matches_list_model.dart';
+import 'package:live_score_app/shared/models/table_model/table_model.dart';
 import 'package:live_score_app/core/utils/functions.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
-import 'package:live_score_app/shard/models/news_model/news_model.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
+import 'package:live_score_app/shared/models/news_model/news_model.dart';
 
 abstract class TeamRemoteDataSource {
   Future<SquadModel> getSquadPlayers({required int teamId});

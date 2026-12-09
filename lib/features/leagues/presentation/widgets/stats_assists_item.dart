@@ -5,10 +5,10 @@ import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/leagues/domain/entities/league_stats_entity/league_player_states_entity.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
-import 'package:live_score_app/shard/widgets/team_identity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/player_image.dart';
+import 'package:live_score_app/shared/widgets/team_identity.dart';
 
 class StatsAssistsItem extends StatelessWidget {
   const StatsAssistsItem({super.key, required this.player, required this.rank});
@@ -51,7 +51,9 @@ class StatsAssistsItem extends StatelessWidget {
                     player.playerName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
+                    style: context.regular14White.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   SizedBox(height: context.h(2)),
                   Row(
@@ -60,7 +62,8 @@ class StatsAssistsItem extends StatelessWidget {
                         child: TeamIdentity(
                           name: player.teamName,
                           image: player.teamLogo,
-                          leading: player.teamIsNational &&
+                          leading:
+                              player.teamIsNational &&
                                   player.teamFlag.isNotEmpty
                               ? CircularFlag(
                                   image: player.teamFlag,
@@ -68,8 +71,7 @@ class StatsAssistsItem extends StatelessWidget {
                                 )
                               : null,
                           markSize: 10,
-                          horizontalPadding: 6,
-                          verticalPadding: 2,
+
                           markGap: 4,
                           textStyle: context.regular10White,
                           onTap: player.teamId == 0

@@ -9,15 +9,15 @@ import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
-import 'package:live_score_app/core/utils/shard_pref.dart';
+import 'package:live_score_app/core/utils/shared_pref.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
 import 'package:live_score_app/features/slider_menu/presentation/widgets/reset_dialog.dart';
 import 'package:live_score_app/features/slider_menu/presentation/widgets/slider_menu_item.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
-import 'package:live_score_app/shard/widgets/user_image.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
+import 'package:live_score_app/shared/widgets/user_image.dart';
 
 class SliderMenu extends StatelessWidget {
   const SliderMenu({super.key});
@@ -56,7 +56,9 @@ class SliderMenu extends StatelessWidget {
             SizedBox(height: context.h(12)),
             Text(
               user?.name ?? '',
-              style: context.medium16White.copyWith(fontWeight: FontWeight.bold),
+              style: context.medium16White.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: context.h(12)),

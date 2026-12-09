@@ -7,11 +7,11 @@ import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/cubit_observer.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/utils/service_locator.dart';
-import 'package:live_score_app/core/utils/shard_pref.dart';
+import 'package:live_score_app/core/utils/shared_pref.dart';
 import 'package:live_score_app/features/fav_teams/domain/repos/fav_teams_repo.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/search/domain/use_cases/search_use_case.dart';
-import 'package:live_score_app/features/search/presentation/manager/search%20result%20cubit/search_result_cubit.dart';
+import 'package:live_score_app/features/search/presentation/manager/search_result_cubit/search_result_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

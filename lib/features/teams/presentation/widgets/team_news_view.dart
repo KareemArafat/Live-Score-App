@@ -1,9 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
-import 'package:live_score_app/shard/widgets/news_list_item.dart';
+import 'package:live_score_app/shared/widgets/news_list_item.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_news_cubit/team_news_cubit.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 
@@ -32,11 +32,9 @@ class _TeamNewsViewState extends State<TeamNewsView>
         if (state is TeamNewsSuccess) {
           final newsList = state.news;
           if (newsList.isEmpty) {
-            return Center(
-              child: Text(
-                t.noNewsAvailable,
-                style: context.regular14White,
-              ),
+            return CustomEmptyWidget(
+              message: t.noNewsAvailable,
+              icon: Icons.newspaper_outlined,
             );
           }
           return ListView.builder(

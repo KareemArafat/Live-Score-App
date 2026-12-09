@@ -4,12 +4,12 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_entity.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
-import 'package:live_score_app/shard/widgets/player_image.dart';
-import 'package:live_score_app/shard/widgets/team_identity.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/player_image.dart';
+import 'package:live_score_app/shared/widgets/team_identity.dart';
 
 class SquadPlayersItem extends StatelessWidget {
   const SquadPlayersItem({
@@ -60,8 +60,6 @@ class SquadPlayersItem extends StatelessWidget {
             size: context.rMin(5),
           ),
           markSize: 10,
-          horizontalPadding: 6,
-          verticalPadding: 2,
           markGap: 4,
           textStyle: context.regular10White,
           onTap: nationalTeamId == 0
@@ -77,10 +75,7 @@ class SquadPlayersItem extends StatelessWidget {
         ),
       ),
       trailing: player.playerNumber > 0
-          ? Text(
-              player.playerNumber.toString(),
-              style: context.regular12White,
-            )
+          ? Text(player.playerNumber.toString(), style: context.regular12White)
           : null,
     );
   }

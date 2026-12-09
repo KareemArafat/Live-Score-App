@@ -24,14 +24,13 @@ class ContactUs extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                t.contactIntro,
-                style: context.regular14White,
-              ),
+              Text(t.contactIntro, style: context.regular14White),
               const SizedBox(height: 40),
               Text(
                 t.getInTouch,
-                style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
+                style: context.regular14White.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 20),
               SupportButton(
@@ -42,26 +41,17 @@ class ContactUs extends StatelessWidget {
                       'mailto:kareemarafat72@email.com?subject=${t.emailSubject}',
                 ),
               ),
-              Text(
-                t.emailBody,
-                style: context.regular12GrayColor,
-              ),
+              Text(t.emailBody, style: context.regular12GrayColor),
               const SizedBox(height: 16),
               SupportButton(
                 icon: AppImages.whatsapp,
                 text: t.whatsappSupport,
                 onPressed: () => openUrl(url: 'https://wa.me/201066962146'),
               ),
-              Text(
-                t.whatsappBody,
-                style: context.regular12GrayColor,
-              ),
+              Text(t.whatsappBody, style: context.regular12GrayColor),
 
               const SizedBox(height: 40),
-              Text(
-                t.contactThanks,
-                style: context.regular14White,
-              ),
+              Text(t.contactThanks, style: context.regular14White),
             ],
           ),
         ),

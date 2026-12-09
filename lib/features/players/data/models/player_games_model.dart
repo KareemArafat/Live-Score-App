@@ -10,7 +10,9 @@ class PlayerGamesModel {
     final List list = json["games"] as List? ?? [];
     return PlayerGamesModel(
       games: List<PlayerGameModel>.from(
-        list.map((x) => PlayerGameModel.fromJson(Map<String, dynamic>.from(x as Map))),
+        list.map(
+          (x) => PlayerGameModel.fromJson(Map<String, dynamic>.from(x as Map)),
+        ),
       ),
     );
   }

@@ -5,8 +5,7 @@ import 'package:live_score_app/features/coaches/domain/use_cases/get_coach_profi
 part 'coach_profile_state.dart';
 
 class CoachProfileCubit extends Cubit<CoachProfileState> {
-  CoachProfileCubit(this.getCoachProfileUseCase)
-    : super(CoachProfileInitial());
+  CoachProfileCubit(this.getCoachProfileUseCase) : super(CoachProfileInitial());
 
   final GetCoachProfileUseCase getCoachProfileUseCase;
 

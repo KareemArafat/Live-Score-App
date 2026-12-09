@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 class SearchResultEntity extends Equatable {
   final List<LeagueEntity> leagueEntity;

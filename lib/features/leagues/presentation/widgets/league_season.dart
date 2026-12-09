@@ -6,7 +6,7 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_table_cubit/league_table_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
-import 'package:live_score_app/shard/entities/table_entity.dart';
+import 'package:live_score_app/shared/entities/table_entity.dart';
 
 class LeagueSeason extends StatelessWidget {
   const LeagueSeason({super.key});

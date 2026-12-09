@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
-import 'package:live_score_app/core/utils/shard_pref.dart';
+import 'package:live_score_app/core/utils/shared_pref.dart';
 import 'package:live_score_app/core/widgets/custom_animated_button.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
+import 'package:live_score_app/features/profile/presentation/manager/profile_cubit/profile_cubit.dart';
 
 class JoinButton extends StatelessWidget {
   const JoinButton({super.key});

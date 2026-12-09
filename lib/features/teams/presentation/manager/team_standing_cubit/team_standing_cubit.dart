@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_standing_use_case.dart';
-import 'package:live_score_app/shard/entities/table_entity.dart';
+import 'package:live_score_app/shared/entities/table_entity.dart';
 
 part 'team_standing_state.dart';
 

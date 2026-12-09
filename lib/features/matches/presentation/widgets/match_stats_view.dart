@@ -5,10 +5,10 @@ import 'package:live_score_app/features/matches/domain/entities/match_total_stat
 import 'package:live_score_app/features/matches/presentation/manager/match_stats_cubit/match_stats_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/possession_stat.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/total_stats_item.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 
 class MatchStatsView extends StatefulWidget {
   const MatchStatsView({super.key});
@@ -36,12 +36,9 @@ class _MatchStatsViewState extends State<MatchStatsView>
           if (state is MatchStatsSuccess) {
             final MatchTotalStatsEntity matchStats = state.matchStats;
             if (matchStats.homeStats.isEmpty || matchStats.awayStats.isEmpty) {
-              return Center(
-                child: Text(
-                  t.matchStatsNotAvailable,
-                  style: context.regular14White,
-                  textAlign: TextAlign.center,
-                ),
+              return CustomEmptyWidget(
+                message: t.matchStatsNotAvailable,
+                icon: Icons.bar_chart_rounded,
               );
             }
             final int statsCount =

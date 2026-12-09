@@ -5,7 +5,8 @@ import 'package:live_score_app/features/players/domain/use_cases/get_player_game
 part 'player_matches_state.dart';
 
 class PlayerMatchesCubit extends Cubit<PlayerMatchesState> {
-  PlayerMatchesCubit(this.getPlayerGamesUseCase) : super(PlayerMatchesInitial());
+  PlayerMatchesCubit(this.getPlayerGamesUseCase)
+    : super(PlayerMatchesInitial());
 
   final GetPlayerGamesUseCase getPlayerGamesUseCase;
 

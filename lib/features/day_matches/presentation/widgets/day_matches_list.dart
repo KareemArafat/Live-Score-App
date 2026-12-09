@@ -6,7 +6,7 @@ import 'package:live_score_app/features/day_matches/presentation/manager/day_mat
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_loading_indicator.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/fav_matches_list.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/league_day_matches_list.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 
 class DayMatchesList extends StatefulWidget {
@@ -132,8 +132,7 @@ class _DayMatchesListState extends State<DayMatchesList>
                   );
                 },
               ),
-            if (state is DayMatchesLoading)
-              DayMatchesLoadingIndicator(),
+            if (state is DayMatchesLoading) DayMatchesLoadingIndicator(),
             if (state is DayMatchesFailure && !hasData)
               CustomErrorWidget(
                 errorMess: state.errMess,

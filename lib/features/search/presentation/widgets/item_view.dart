@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/generated/app_styles.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class ItemView extends StatelessWidget {
   const ItemView({

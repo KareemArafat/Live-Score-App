@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:live_score_app/core/errors/failure.dart';
-import 'package:live_score_app/features/search/data/data%20sources/search_remote_data_source.dart';
+import 'package:live_score_app/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:live_score_app/features/search/domain/entities/search_result_entity.dart';
 import 'package:live_score_app/features/search/domain/repos/search_repo.dart';
 

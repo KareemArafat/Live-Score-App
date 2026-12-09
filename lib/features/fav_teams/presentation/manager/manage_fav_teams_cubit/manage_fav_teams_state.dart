@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 
 sealed class ManageFavTeamsState extends Equatable {
   const ManageFavTeamsState();

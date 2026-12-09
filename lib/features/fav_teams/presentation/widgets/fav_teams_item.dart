@@ -5,10 +5,10 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_icon.dart';
-import 'package:live_score_app/shard/entities/team_entity.dart';
+import 'package:live_score_app/shared/entities/team_entity.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/shard/widgets/circular_flag.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/circular_flag.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class FavTeamsItem extends StatelessWidget {
   const FavTeamsItem({super.key, required this.teamEntity});
@@ -55,10 +55,7 @@ class FavTeamsItem extends StatelessWidget {
                       size: context.rMin(6),
                     ),
                     SizedBox(width: context.w(6)),
-                    Text(
-                      teamEntity.countryName,
-                      style: context.regular12White,
-                    ),
+                    Text(teamEntity.countryName, style: context.regular12White),
                   ],
                 ),
               ],

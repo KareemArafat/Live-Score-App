@@ -49,6 +49,7 @@ class Athlete extends SquadPlayerEntity {
   final int? sportId;
   final int? clubId;
   final int? nationalityId;
+  @override
   final int? nationalTeamId;
   final int? imageVersion;
 

@@ -8,7 +8,7 @@ import 'package:live_score_app/features/leagues/domain/use_cases/get_league_news
 import 'package:live_score_app/features/leagues/domain/use_cases/get_more_league_matches_use_case.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_news_cubit/league_news_cubit.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_matches_use_case.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_table_use_case.dart';
 import 'package:live_score_app/features/leagues/domain/use_cases/get_league_players_stats_use_case.dart';
@@ -17,7 +17,7 @@ import 'package:live_score_app/features/leagues/presentation/manager/stats_aviga
 import 'package:live_score_app/features/leagues/presentation/manager/League_players_stats_cubit/league_players_stats_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_table_cubit/league_table_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/league_page_title.dart';
-import 'package:live_score_app/features/leagues/presentation/widgets/league_tap_bar.dart';
+import 'package:live_score_app/features/leagues/presentation/widgets/league_tab_bar.dart';
 import 'package:provider/provider.dart';
 
 class LeagueDetailsPage extends StatelessWidget {

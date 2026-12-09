@@ -1,12 +1,12 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_standing_cubit/team_standing_cubit.dart';
-import 'package:live_score_app/shard/widgets/table_details_bar.dart';
-import 'package:live_score_app/shard/widgets/table_item.dart';
+import 'package:live_score_app/shared/widgets/table_details_bar.dart';
+import 'package:live_score_app/shared/widgets/table_item.dart';
 
 class TeamStandingView extends StatefulWidget {
   const TeamStandingView({super.key, this.leagueId, required this.teamId});
@@ -33,11 +33,9 @@ class _TeamStandingViewState extends State<TeamStandingView>
         if (state is TeamTableRankSuccess) {
           final tableRows = state.table.rows;
           if (tableRows.isEmpty) {
-            return Center(
-              child: Text(
-                t.noStandingAvailable,
-                style: context.regular14White,
-              ),
+            return CustomEmptyWidget(
+              message: t.noStandingAvailable,
+              icon: Icons.leaderboard_outlined,
             );
           }
           return ListView.builder(
@@ -60,9 +58,9 @@ class _TeamStandingViewState extends State<TeamStandingView>
         } else if (state is TeamTableRankFailure) {
           return CustomErrorWidget(
             errorMess: state.errorMess,
-            onPressed: () => context
-                .read<TeamStandingCubit>()
-                .getTeamStanding(teamId: widget.teamId),
+            onPressed: () => context.read<TeamStandingCubit>().getTeamStanding(
+              teamId: widget.teamId,
+            ),
           );
         } else {
           return CustomLoadingWidget();

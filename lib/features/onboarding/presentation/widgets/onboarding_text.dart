@@ -23,10 +23,7 @@ class OnboardingText extends StatelessWidget {
                 Text(titles[index], style: context.bold20White),
                 if (index == 0)
                   CustomGradientWidget(
-                    child: Text(
-                      t.livescore,
-                      style: context.bold22White,
-                    ),
+                    child: Text(t.livescore, style: context.bold22White),
                   ),
               ],
             ),
@@ -42,11 +39,7 @@ class OnboardingText extends StatelessWidget {
     );
   }
 
-  final List<String> titles = [
-    t.welcome,
-    t.realtimeTitle,
-    t.favoritesTitle,
-  ];
+  final List<String> titles = [t.welcome, t.realtimeTitle, t.favoritesTitle];
 
   final List<String> descriptions = [
     t.welcomeBody,

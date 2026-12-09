@@ -6,7 +6,7 @@ import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/league_season.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class LeaguePageTitle extends StatelessWidget {
   const LeaguePageTitle({super.key});
@@ -18,7 +18,7 @@ class LeaguePageTitle extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: context.h(24),
-        horizontal: context.w(12),
+        horizontal: context.w(16),
       ),
       child: Column(
         children: [

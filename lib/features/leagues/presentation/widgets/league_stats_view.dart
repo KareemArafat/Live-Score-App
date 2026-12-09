@@ -8,7 +8,7 @@ import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/stats_avigation_cubit/stats_navigation_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/stats_assists_view.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/stats_goals_view.dart';
-import 'package:live_score_app/shard/entities/league_entity.dart';
+import 'package:live_score_app/shared/entities/league_entity.dart';
 
 class LeagueStatsView extends StatefulWidget {
   const LeagueStatsView({super.key});

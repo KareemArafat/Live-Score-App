@@ -9,7 +9,7 @@ import 'package:live_score_app/features/players/presentation/manager/player_matc
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
 import 'package:live_score_app/features/players/presentation/widgets/player_page_title.dart';
 import 'package:live_score_app/features/players/presentation/widgets/player_tab_bar.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 
 class PlayerPage extends StatelessWidget {
   const PlayerPage({super.key, required this.player});

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ import 'package:live_score_app/features/players/domain/entities/player_competiti
 import 'package:live_score_app/features/players/domain/entities/player_profile_entity.dart';
 import 'package:live_score_app/features/players/domain/entities/player_stat_row_entity.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class PlayerStatsView extends StatefulWidget {
@@ -73,9 +74,9 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
         if (state is PlayerProfileFailure) {
           return CustomErrorWidget(
             errorMess: state.errorMess,
-            onPressed: () => context.read<PlayerProfileCubit>().getPlayerProfile(
-              playerId: widget.player.playerId,
-            ),
+            onPressed: () => context
+                .read<PlayerProfileCubit>()
+                .getPlayerProfile(playerId: widget.player.playerId),
           );
         }
         if (state is! PlayerProfileSuccess) {
@@ -84,8 +85,9 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
         final profile = state.profile;
         final competitions = profile.competitionStats;
         if (competitions.isEmpty) {
-          return Center(
-            child: Text(t.noStatsAvailable, style: context.regular14White),
+          return CustomEmptyWidget(
+            message: t.noStatsAvailable,
+            icon: Icons.bar_chart_rounded,
           );
         }
         final competition = _selected(profile);
@@ -218,11 +220,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
     );
   }
 
-  Widget _row(
-    BuildContext context,
-    PlayerStatRowEntity stat,
-    double max,
-  ) {
+  Widget _row(BuildContext context, PlayerStatRowEntity stat, double max) {
     final double? value = _number(stat.value);
     final int percent = value == null || max <= 0
         ? 0
@@ -231,9 +229,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
       padding: EdgeInsets.symmetric(vertical: context.rMin(7)),
       child: Row(
         children: [
-          Expanded(
-            child: Text(stat.statName, style: context.regular12White),
-          ),
+          Expanded(child: Text(stat.statName, style: context.regular12White)),
           SizedBox(width: context.w(8)),
           Text(stat.value, style: context.regular12White),
           SizedBox(width: context.w(8)),

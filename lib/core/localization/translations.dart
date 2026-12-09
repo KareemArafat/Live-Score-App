@@ -193,10 +193,8 @@ class _Translations {
   // Coach
   String get coachCareer => 'coachCareer'.tr();
   String get coachCountry => 'coachCountry'.tr();
-  String monthYear({required Object month, required Object year}) =>
-      'monthYear'.tr(
-        namedArgs: {'month': month.toString(), 'year': year.toString()},
-      );
+  String monthYear({required Object month, required Object year}) => 'monthYear'
+      .tr(namedArgs: {'month': month.toString(), 'year': year.toString()});
   String activeSince({required Object date}) =>
       'activeSince'.tr(namedArgs: {'date': date.toString()});
 

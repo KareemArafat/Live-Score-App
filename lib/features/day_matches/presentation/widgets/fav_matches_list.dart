@@ -6,8 +6,8 @@ import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/shard/widgets/match_result_row.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
+import 'package:live_score_app/shared/widgets/match_result_row.dart';
 
 class FavMatchesList extends StatelessWidget {
   const FavMatchesList({super.key, required this.favMatches});
@@ -23,7 +23,7 @@ class FavMatchesList extends StatelessWidget {
       itemBuilder: (context, index) {
         if (index == 0) {
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: AppPadding.pageHorizontal(context),
             child: CustomGradientBorder(
               linearGradient: AppColors.blueGradient,
               border: 8,
@@ -35,8 +35,8 @@ class FavMatchesList extends StatelessWidget {
                 child: Row(
                   children: [
                     CustomGradientWidget(
-                      child: Icon(Icons.star_rate_rounded, size: 35),
                       linearGradient: AppColors.blueGradient,
+                      child: Icon(Icons.star_rate_rounded, size: 35),
                     ),
                     const SizedBox(width: 15),
                     Flexible(

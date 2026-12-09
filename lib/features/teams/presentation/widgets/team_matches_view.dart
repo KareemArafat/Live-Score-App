@@ -1,12 +1,12 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_loading_indicator.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_matches_cubit/team_matches_cubit.dart';
-import 'package:live_score_app/shard/widgets/match_result_row.dart';
+import 'package:live_score_app/shared/widgets/match_result_row.dart';
 
 class TeamMatchesView extends StatefulWidget {
   const TeamMatchesView({super.key, required this.teamId});
@@ -43,16 +43,13 @@ class _TeamMatchesViewState extends State<TeamMatchesView>
           return Stack(
             children: [
               _matchesList(state),
-              if (state.loadingMore)
-                const DayMatchesLoadingIndicator(),
+              if (state.loadingMore) const DayMatchesLoadingIndicator(),
             ],
           );
         } else if (state is MatchesNotAvailable) {
-          return Center(
-            child: Text(
-              t.noMatchesAvailable,
-              style: context.regular14White,
-            ),
+          return CustomEmptyWidget(
+            message: t.noMatchesAvailable,
+            icon: Icons.sports_soccer_outlined,
           );
         } else if (state is MatchesFailure) {
           return CustomErrorWidget(

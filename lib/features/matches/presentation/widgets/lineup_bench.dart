@@ -8,7 +8,7 @@ import 'package:live_score_app/features/matches/domain/entities/match_details_en
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_player.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
 
 class LineupBench extends StatelessWidget {
   const LineupBench({super.key, required this.lineup, required this.events});
@@ -70,18 +70,24 @@ class LineupBench extends StatelessWidget {
                               children: [
                                 Text(
                                   player.playerName,
-                                  style: context.regular14White.copyWith(fontSize: context.sp(16)),
+                                  style: context.regular14White.copyWith(
+                                    fontSize: context.sp(16),
+                                  ),
                                 ),
                                 Text(
                                   player.positionName,
-                                  style: context.regular12White.copyWith(fontSize: context.sp(14)),
+                                  style: context.regular12White.copyWith(
+                                    fontSize: context.sp(14),
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                           Text(
                             player.playerNum.toString(),
-                            style: context.regular14White.copyWith(fontSize: context.sp(16)),
+                            style: context.regular14White.copyWith(
+                              fontSize: context.sp(16),
+                            ),
                           ),
                         ],
                       ),

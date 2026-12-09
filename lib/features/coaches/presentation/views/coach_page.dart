@@ -20,8 +20,9 @@ class CoachPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CoachProfileCubit(getIt<GetCoachProfileUseCase>())
-        ..getCoachProfile(coachId: coach.coachId),
+      create: (context) =>
+          CoachProfileCubit(getIt<GetCoachProfileUseCase>())
+            ..getCoachProfile(coachId: coach.coachId),
       child: CustomScaffold(
         body: NestedScrollView(
           headerSliverBuilder: (context, innerBoxIsScrolled) => [
@@ -33,10 +34,9 @@ class CoachPage extends StatelessWidget {
               if (state is CoachProfileFailure) {
                 return CustomErrorWidget(
                   errorMess: state.errorMess,
-                  onPressed: () =>
-                      context.read<CoachProfileCubit>().getCoachProfile(
-                        coachId: coach.coachId,
-                      ),
+                  onPressed: () => context
+                      .read<CoachProfileCubit>()
+                      .getCoachProfile(coachId: coach.coachId),
                 );
               }
               if (state is! CoachProfileSuccess) {

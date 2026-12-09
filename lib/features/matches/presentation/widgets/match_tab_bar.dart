@@ -25,11 +25,20 @@ class MatchTabBar extends StatelessWidget {
       isScrollable: true,
       controller: tabController,
       tabs: [
-        Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.eventsTab} ')),
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(' ${t.eventsTab} '),
+        ),
         if (showLineup)
-          Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.lineupTab} ')),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(' ${t.lineupTab} '),
+          ),
         if (showStats)
-          Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.statsTab} ')),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(' ${t.statsTab} '),
+          ),
       ],
       indicator: BoxDecoration(
         color: Colors.transparent,

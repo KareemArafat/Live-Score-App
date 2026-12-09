@@ -7,7 +7,7 @@ import 'package:live_score_app/features/matches/domain/use_cases/get_match_stats
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_stats_cubit/match_stats_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_page_body.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 import 'package:provider/provider.dart';
 
 class MatchPage extends StatelessWidget {

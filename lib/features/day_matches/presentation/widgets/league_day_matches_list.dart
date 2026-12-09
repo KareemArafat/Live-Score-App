@@ -1,8 +1,8 @@
 import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/league_title.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/shard/widgets/match_result_row.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
+import 'package:live_score_app/shared/widgets/match_result_row.dart';
 
 class LeagueDayMatchesList extends StatelessWidget {
   const LeagueDayMatchesList({super.key, required this.leagueMatches});

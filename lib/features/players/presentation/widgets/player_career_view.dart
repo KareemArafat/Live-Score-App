@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/widgets/custom_empty_widget.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,8 +8,8 @@ import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/domain/entities/player_transfer_entity.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
-import 'package:live_score_app/shard/entities/player_entity.dart';
-import 'package:live_score_app/shard/widgets/team_identity.dart';
+import 'package:live_score_app/shared/entities/player_entity.dart';
+import 'package:live_score_app/shared/widgets/team_identity.dart';
 
 class PlayerCareerView extends StatelessWidget {
   const PlayerCareerView({super.key, required this.player});
@@ -21,9 +22,9 @@ class PlayerCareerView extends StatelessWidget {
         if (state is PlayerProfileFailure) {
           return CustomErrorWidget(
             errorMess: state.errorMess,
-            onPressed: () => context.read<PlayerProfileCubit>().getPlayerProfile(
-              playerId: player.playerId,
-            ),
+            onPressed: () => context
+                .read<PlayerProfileCubit>()
+                .getPlayerProfile(playerId: player.playerId),
           );
         }
         if (state is! PlayerProfileSuccess) {
@@ -31,8 +32,9 @@ class PlayerCareerView extends StatelessWidget {
         }
         final transfers = state.profile.transfers;
         if (transfers.isEmpty) {
-          return Center(
-            child: Text(t.noCareerAvailable, style: context.regular14White),
+          return CustomEmptyWidget(
+            message: t.noCareerAvailable,
+            icon: Icons.history_outlined,
           );
         }
         return ListView.separated(

@@ -10,7 +10,7 @@ import 'package:live_score_app/features/matches/domain/entities/match_details_en
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_details_section.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_tab_bar_view.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
 
 class MatchPageBody extends StatefulWidget {
   const MatchPageBody({super.key});
@@ -80,10 +80,7 @@ class _MatchPageBodyState extends State<MatchPageBody>
       }
       for (final photo in photos) {
         precacheImage(
-          ResizeImage(
-            CachedNetworkImageProvider(photo),
-            width: decodeWidth,
-          ),
+          ResizeImage(CachedNetworkImageProvider(photo), width: decodeWidth),
           context,
         ).catchError((Object _) {});
       }
@@ -114,14 +111,18 @@ class _MatchPageBodyState extends State<MatchPageBody>
   Widget build(BuildContext context) {
     return BlocBuilder<MatchDetailsCubit, MatchDetailsState>(
       builder: (context, state) {
-        final details = state is MatchDetailsSuccess ? state.matchDetails : null;
+        final details = state is MatchDetailsSuccess
+            ? state.matchDetails
+            : null;
         if (details != null) precacheLineups(details);
         final int count = matchTabsCount(details);
         if (count != tabsCount) {
           final previous = tabController;
           tabsCount = count;
           tabController = TabController(length: count, vsync: this);
-          WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => previous.dispose(),
+          );
         }
         final bool showLineup = matchShowsLineup(details);
         final bool showStats = matchShowsStats(details);

@@ -1,8 +1,8 @@
-import 'package:live_score_app/shard/models/league_model.dart';
+import 'package:live_score_app/shared/models/league_model.dart';
 import 'package:live_score_app/features/search/data/models/search_athlete.dart';
 
 import 'package:live_score_app/features/search/domain/entities/search_result_entity.dart';
-import 'package:live_score_app/shard/models/team_model.dart';
+import 'package:live_score_app/shared/models/team_model.dart';
 
 class SearchResultModel extends SearchResultEntity {
   const SearchResultModel({

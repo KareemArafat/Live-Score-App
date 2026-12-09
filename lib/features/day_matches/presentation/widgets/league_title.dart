@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class LeagueTitle extends StatelessWidget {
   const LeagueTitle({super.key, required this.name, required this.image});
@@ -14,7 +15,7 @@ class LeagueTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: AppPadding.pageHorizontal(context),
       child: CustomGradientBorder(
         linearGradient: AppColors.blueGradient,
         border: 8,

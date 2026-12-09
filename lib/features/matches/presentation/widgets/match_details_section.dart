@@ -7,8 +7,8 @@ import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_details_section_state.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_tab_bar.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shared/entities/match_entity.dart';
+import 'package:live_score_app/shared/widgets/team_image.dart';
 
 class MatchDetailsSection extends StatelessWidget {
   const MatchDetailsSection({
@@ -41,10 +41,9 @@ class MatchDetailsSection extends StatelessWidget {
             children: [
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => GoRouter.of(context).push(
-                  AppRouters.teamPage,
-                  extra: match.homeTeam,
-                ),
+                onTap: () => GoRouter.of(
+                  context,
+                ).push(AppRouters.teamPage, extra: match.homeTeam),
                 child: SizedBox(
                   width: context.screenWidth / 3.5,
                   child: Column(
@@ -94,10 +93,9 @@ class MatchDetailsSection extends StatelessWidget {
               const Spacer(),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => GoRouter.of(context).push(
-                  AppRouters.teamPage,
-                  extra: match.awayTeam,
-                ),
+                onTap: () => GoRouter.of(
+                  context,
+                ).push(AppRouters.teamPage, extra: match.awayTeam),
                 child: SizedBox(
                   width: context.screenWidth / 3.5,
                   child: Column(

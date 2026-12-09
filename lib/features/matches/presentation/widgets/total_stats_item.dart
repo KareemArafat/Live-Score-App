@@ -25,7 +25,10 @@ class TotalStatsItem extends StatelessWidget {
             children: [
               SizedBox(
                 width: 30,
-                child: Text(homeTeamStats.statValue, style: context.regular10White),
+                child: Text(
+                  homeTeamStats.statValue,
+                  style: context.regular10White,
+                ),
               ),
               const SizedBox(width: 5),
               Expanded(
