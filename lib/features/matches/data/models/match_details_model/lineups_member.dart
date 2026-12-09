@@ -86,6 +86,7 @@ class LineupsMember {
       playerNum: members[id]?.number ?? 0,
       rate: ranking ?? -1,
       hasStats: memberHasStats ?? false,
+      hasHighestRanking: hasHighestRanking ?? false,
       positionName: position?.name ?? '',
       line: yardFormation?.line ?? 0,
       linePosition: yardFormation?.fieldSide?.toDouble() ?? 0,

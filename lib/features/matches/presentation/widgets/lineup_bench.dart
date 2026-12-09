@@ -19,7 +19,7 @@ class LineupBench extends StatelessWidget {
         vertical: context.h(12),
       ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(16),
         gradient: AppColors.blueGradient,
       ),
       child: Column(
@@ -37,27 +37,37 @@ class LineupBench extends StatelessWidget {
                       children: [
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: context.h(6)),
-                          child: LineupPlayer(player: player, events: events),
+                          child: LineupPlayer(
+                            player: player,
+                            events: events,
+                            photoSize: context.rMin(40),
+                          ),
                         ),
-                        SizedBox(width: context.w(12)),
+                        SizedBox(width: context.w(20)),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 player.playerName,
-                                style: AppStyles.body12(context),
+                                style: AppStyles.body14(
+                                  context,
+                                ).copyWith(fontSize: context.sp(16)),
                               ),
                               Text(
                                 player.positionName,
-                                style: AppStyles.grayBody10(context),
+                                style: AppStyles.body12(
+                                  context,
+                                ).copyWith(fontSize: context.sp(14)),
                               ),
                             ],
                           ),
                         ),
                         Text(
                           player.playerNum.toString(),
-                          style: AppStyles.body12(context),
+                          style: AppStyles.body14(
+                            context,
+                          ).copyWith(fontSize: context.sp(16)),
                         ),
                       ],
                     ),

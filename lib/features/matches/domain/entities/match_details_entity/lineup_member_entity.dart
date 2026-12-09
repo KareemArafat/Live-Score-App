@@ -9,6 +9,7 @@ class LineupMemberEntity {
   final int playerNum;
   final double rate;
   final bool hasStats;
+  final bool hasHighestRanking;
   final String positionName;
   final int line;
   final double linePosition;
@@ -26,6 +27,7 @@ class LineupMemberEntity {
     required this.playerNum,
     required this.rate,
     required this.hasStats,
+    required this.hasHighestRanking,
     required this.positionName,
     required this.line,
     required this.linePosition,

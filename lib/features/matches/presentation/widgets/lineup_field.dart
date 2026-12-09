@@ -22,43 +22,72 @@ class LineupField extends StatelessWidget {
         top: context.h(40),
       ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         image: DecorationImage(
           image: AssetImage(AppImages.lineupField),
           fit: BoxFit.fill,
         ),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          if (lineup.line5.isNotEmpty)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: lineup.line5
-                  .map((player) => LineupPlayer(player: player, events: events))
-                  .toList(),
-            ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: lineup.line4
-                .map((player) => LineupPlayer(player: player, events: events))
-                .toList(),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: lineup.line3
-                .map((player) => LineupPlayer(player: player, events: events))
-                .toList(),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: lineup.line2
-                .map((player) => LineupPlayer(player: player, events: events))
-                .toList(),
-          ),
-          if (lineup.goalKeeper != null)
-            LineupPlayer(player: lineup.goalKeeper!, events: events),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final rowWidth = constraints.maxWidth;
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (lineup.line5.isNotEmpty)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: lineup.line5
+                      .map(
+                        (player) => LineupPlayer(
+                          player: player,
+                          events: events,
+                          maxWidth: rowWidth / lineup.line5.length,
+                        ),
+                      )
+                      .toList(),
+                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: lineup.line4
+                    .map(
+                      (player) => LineupPlayer(
+                        player: player,
+                        events: events,
+                        maxWidth: rowWidth / lineup.line4.length,
+                      ),
+                    )
+                    .toList(),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: lineup.line3
+                    .map(
+                      (player) => LineupPlayer(
+                        player: player,
+                        events: events,
+                        maxWidth: rowWidth / lineup.line3.length,
+                      ),
+                    )
+                    .toList(),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: lineup.line2
+                    .map(
+                      (player) => LineupPlayer(
+                        player: player,
+                        events: events,
+                        maxWidth: rowWidth / lineup.line2.length,
+                      ),
+                    )
+                    .toList(),
+              ),
+              if (lineup.goalKeeper != null)
+                LineupPlayer(player: lineup.goalKeeper!, events: events),
+            ],
+          );
+        },
       ),
     );
   }

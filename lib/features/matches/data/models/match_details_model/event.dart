@@ -57,6 +57,7 @@ class Event {
   EventEntity toEntity(Map<int, MemberEntity> members) {
     return EventEntity(
       teamId: competitorId ?? 0,
+      memberId: memberId ?? 0,
       playerId: members[memberId]?.playerId ?? 0,
       playerName: members[memberId]?.playerShortName ?? '',
       playerImage: members[memberId]?.playerImage ?? '',

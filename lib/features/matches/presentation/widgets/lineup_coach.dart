@@ -21,7 +21,7 @@ class LineupCoach extends StatelessWidget {
         vertical: context.h(8),
       ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(16),
         gradient: AppColors.blueGradient,
       ),
       child: Column(
@@ -31,9 +31,18 @@ class LineupCoach extends StatelessWidget {
           SizedBox(height: context.h(10)),
           Row(
             children: [
-              PlayerImage(image: coachName, size: context.rMin(18)),
-              SizedBox(width: context.w(12)),
-              Text(coachImage, style: AppStyles.body12(context)),
+              SizedBox(
+                width: context.rMin(40),
+                height: context.rMin(40),
+                child: PlayerImage(image: coachName, size: context.rMin(40)),
+              ),
+              SizedBox(width: context.w(20)),
+              Text(
+                coachImage,
+                style: AppStyles.body14(
+                  context,
+                ).copyWith(fontSize: context.sp(16)),
+              ),
             ],
           ),
         ],

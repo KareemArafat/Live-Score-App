@@ -1,5 +1,6 @@
 class EventEntity {
   final int teamId;
+  final int memberId;
   final int playerId;
   final String playerName;
   final String playerImage;
@@ -12,6 +13,7 @@ class EventEntity {
 
   EventEntity({
     required this.teamId,
+    required this.memberId,
     required this.playerId,
     required this.playerName,
     required this.playerImage,

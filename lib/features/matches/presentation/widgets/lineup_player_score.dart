@@ -7,15 +7,17 @@ class LineupPlayerScore extends StatelessWidget {
     required this.image,
     required this.num,
     required this.isLeft,
+    this.size,
   });
   final String image;
   final int num;
   final bool isLeft;
+  final double? size;
 
   @override
   Widget build(BuildContext context) {
-    final imageSize = context.rMin(15);
-    final overlap = context.rMin(6);
+    final imageSize = size ?? context.rMin(15);
+    final overlap = imageSize * 0.4;
     return SizedBox(
       width: imageSize + ((num - 1) * overlap),
       height: imageSize,
@@ -23,10 +25,10 @@ class LineupPlayerScore extends StatelessWidget {
         children: List.generate(
           num,
           (index) => Positioned(
-            left: isLeft ? index * overlap : null,
-            right: isLeft ? null : index * overlap,
+            left: isLeft ? (num - 1 - index) * overlap : null,
+            right: isLeft ? null : (num - 1 - index) * overlap,
             child: Container(
-              padding: EdgeInsets.all(context.rMin(2)),
+              padding: EdgeInsets.all(imageSize * 2 / 15),
               height: imageSize,
               width: imageSize,
               decoration: BoxDecoration(
