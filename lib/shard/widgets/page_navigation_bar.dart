@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
@@ -7,7 +6,6 @@ import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
 import 'package:live_score_app/features/day_matches/presentation/views/day_matches_page.dart';
-import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/fav_teams/presentation/views/fav_page.dart';
 import 'package:live_score_app/features/leagues/presentation/views/all_leagues_page.dart';
 import 'package:live_score_app/features/slider_menu/presentation/views/slider_menu.dart';
@@ -41,7 +39,6 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
     if (currentIndex == index) return;
     setState(() {
       if (_pagesList[index] == null || index == 2) {
-        BlocProvider.of<ManageFavTeamsCubit>(context).getFavTeams();
         _pagesList[index] = _buildPage(index);
       }
       currentIndex = index;

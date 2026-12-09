@@ -5,38 +5,22 @@ import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fa
 import 'package:live_score_app/shard/entities/team_entity.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 
-class FavIcon extends StatefulWidget {
-  const FavIcon({super.key, required this.team});
+class FavIcon extends StatelessWidget {
+  const FavIcon({super.key, required this.team, required this.isFav});
   final TeamEntity team;
-
-  @override
-  State<FavIcon> createState() => _FavIconState();
-}
-
-class _FavIconState extends State<FavIcon> {
-  late ManageFavTeamsCubit favCubit;
-  late bool isFav;
-
-  @override
-  void initState() {
-    favCubit = BlocProvider.of<ManageFavTeamsCubit>(context);
-    isFav = favCubit.checkFavTeam(teamId: widget.team.teamId);
-    super.initState();
-  }
+  final bool isFav;
 
   @override
   Widget build(BuildContext context) {
+    final favCubit = context.read<ManageFavTeamsCubit>();
     return CustomGradientWidget(
       child: IconButton(
         onPressed: () async {
           if (isFav) {
-            await favCubit.removeFavTeam(team: widget.team);
+            await favCubit.removeFavTeam(team: team);
           } else {
-            await favCubit.addFavTeam(team: widget.team);
+            await favCubit.addFavTeam(team: team);
           }
-          setState(() {
-            isFav = !isFav;
-          });
         },
         icon: Icon(isFav ? Icons.star_rounded : Icons.star_border_rounded),
         iconSize: 30,

@@ -38,7 +38,11 @@ class FavTeamsItem extends StatelessWidget {
                       size: context.rMin(50),
                     ),
                     Spacer(),
-                    FavIcon(team: teamEntity),
+                    FavIcon(
+                      key: ValueKey(teamEntity.teamId),
+                      team: teamEntity,
+                      isFav: true,
+                    ),
                   ],
                 ),
                 Spacer(),

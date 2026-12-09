@@ -4,7 +4,10 @@ import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fa
 import 'package:live_score_app/shard/entities/team_entity.dart';
 
 class ManageFavTeamsCubit extends Cubit<ManageFavTeamsState> {
-  ManageFavTeamsCubit(this._favTeamsRepo) : super(ManageFavTeamsInitial());
+  ManageFavTeamsCubit(this._favTeamsRepo) : super(ManageFavTeamsInitial()) {
+    getFavTeams();
+  }
+
   final FavTeamsRepo _favTeamsRepo;
 
   bool checkFavTeam({required int teamId}) {
@@ -19,9 +22,16 @@ class ManageFavTeamsCubit extends Cubit<ManageFavTeamsState> {
 
   Future<void> addFavTeam({required TeamEntity team}) async {
     await _favTeamsRepo.addFavTeam(team: team);
+    _emitFavTeams();
   }
 
   Future<void> removeFavTeam({required TeamEntity team}) async {
     await _favTeamsRepo.removeFavTeam(team: team);
+    _emitFavTeams();
+  }
+
+  void _emitFavTeams() {
+    if (isClosed) return;
+    emit(GetFavTeamsSuccess(teams: _favTeamsRepo.getAllFavTeams()));
   }
 }
