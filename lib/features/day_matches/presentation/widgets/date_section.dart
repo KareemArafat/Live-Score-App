@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -19,23 +20,44 @@ class _DateSectionState extends State<DateSection> {
   late String dayDate;
   late DateTime selectedDate;
   late DayMatchesCubit cubit;
+  late Timer timer;
 
-  void getDateInfo({DateTime? calenderDate, int count = 0}) {
+  void midNightRefresh() {
     final now = DateTime.now();
-    selectedDate = (calenderDate ?? now).add(Duration(days: count));
-    bool isToday =
-        selectedDate.year == now.year &&
-        selectedDate.month == now.month &&
-        selectedDate.day == now.day;
+    final nextMidnight = DateTime(now.year, now.month, now.day + 1);
+    timer = Timer(nextMidnight.difference(now), () {
+      setState(dateInfo);
+      cubit.day = dayDate;
+      cubit.getDayMatches();
+    });
+  }
+
+  void dateInfo({DateTime? calendarDate, int? count}) {
+    final now = DateTime.now();
+    selectedDate = (calendarDate ?? now).add(Duration(days: count ?? 0));
+    final isToday = DateUtils.isSameDay(selectedDate, now);
     dayName = isToday ? 'Today' : DateFormat('EEEE').format(selectedDate);
     dayDate = DateFormat('dd/MM/y').format(selectedDate);
   }
 
+  void updateDate({DateTime? calendarDate, int? count}) {
+    setState(() => dateInfo(calendarDate: calendarDate, count: count));
+    cubit.day = dayDate;
+    cubit.getDayMatches();
+  }
+
   @override
   void initState() {
-    cubit = BlocProvider.of<DayMatchesCubit>(context);
-    getDateInfo();
     super.initState();
+    cubit = context.read<DayMatchesCubit>();
+    dateInfo();
+    midNightRefresh();
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
   }
 
   @override
@@ -53,13 +75,8 @@ class _DateSectionState extends State<DateSection> {
                     showDialog(
                       context: context,
                       builder: (context) => CalendarSheet(
-                        onSelect: (selectedDate) {
-                          setState(() {
-                            getDateInfo(calenderDate: selectedDate);
-                          });
-                          cubit.day = dayDate;
-                          cubit.getDayMatches();
-                        },
+                        onSelect: (selectedDay) =>
+                            updateDate(calendarDate: selectedDay),
                       ),
                     );
                   },
@@ -72,17 +89,11 @@ class _DateSectionState extends State<DateSection> {
                 Text(dayDate, style: AppStyles.grayBody12(context)),
               ],
             ),
-
             Row(
               children: [
                 IconButton(
-                  onPressed: () {
-                    setState(() {
-                      getDateInfo(calenderDate: selectedDate, count: -1);
-                    });
-                    cubit.day = dayDate;
-                    cubit.getDayMatches();
-                  },
+                  onPressed: () =>
+                      updateDate(calendarDate: selectedDate, count: -1),
                   icon: Icon(
                     Icons.arrow_circle_left_outlined,
                     size: context.sp(28),
@@ -90,13 +101,8 @@ class _DateSectionState extends State<DateSection> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {
-                    setState(() {
-                      getDateInfo(calenderDate: selectedDate, count: 1);
-                    });
-                    cubit.day = dayDate;
-                    cubit.getDayMatches();
-                  },
+                  onPressed: () =>
+                      updateDate(calendarDate: selectedDate, count: 1),
                   icon: Icon(
                     Icons.arrow_circle_right_outlined,
                     size: context.sp(28),
@@ -107,7 +113,6 @@ class _DateSectionState extends State<DateSection> {
             ),
           ],
         ),
-
         Text(dayName, style: AppStyles.heading16(context)),
       ],
     );

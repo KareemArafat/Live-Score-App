@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:intl/intl.dart';
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
@@ -23,7 +24,6 @@ String leagueNameSplit(String name) {
 List<List<MatchEntity>> groupMatchesByLeague(List<MatchEntity> matches) {
   final Map<int, List<MatchEntity>> groupedMatches = {};
   for (var item in matches) {
-    if (AppConst.unLikedLeagues.contains(item.leagueId)) continue;
     (groupedMatches[item.leagueId] ??= []).add(item);
   }
   return groupedMatches.values.toList();
@@ -40,7 +40,7 @@ String getCountryImage(int id) {
   final Map countriesImagesMap = {
     for (var item in AppConst.countiesList) item['id']: item['isoCode'],
   };
-  return ApiConst.countryFlag(countriesImagesMap[id]);
+  return ApiConst.countryFlag(countriesImagesMap[id] ?? '');
 }
 
 Future<void> openUrl({required String url}) async {
@@ -59,3 +59,5 @@ Future<void> shareItem({
     ShareParams(text: url, title: title, subject: subTitle),
   );
 }
+
+String get todayFormat => DateFormat('dd/MM/y').format(DateTime.now());

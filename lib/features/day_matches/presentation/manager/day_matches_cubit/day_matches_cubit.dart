@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_all_matches_use_case.dart';
 import 'package:live_score_app/features/day_matches/domain/use_cases/get_fav_matches_use_case.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
-
 part 'day_matches_state.dart';
 
 class DayMatchesCubit extends Cubit<DayMatchesState> {
@@ -12,15 +12,11 @@ class DayMatchesCubit extends Cubit<DayMatchesState> {
 
   final GetAllMatchesUseCase _getDayMatchesUseCase;
   final GetFavMatchesUseCase _getFavMatchesUseCase;
-
-  String? day;
-
+  String day = todayFormat;
   getDayMatches({bool isRefresh = false}) async {
-    if (state is RefreshLoading) return;
     isRefresh ? emit(RefreshLoading()) : emit(DayMatchesLoading());
 
     final result = await _getDayMatchesUseCase.execute(day: day);
-
     result.fold(
       (l) {
         if (l.errorMessage == 'cancelled') return;

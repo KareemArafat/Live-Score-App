@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 
 class ApiServices {
-  ApiServices(this.dio);
   final Dio dio;
+  const ApiServices(this.dio);
 
   Future<Map<String, dynamic>> get({
     required String endPoint,
@@ -12,8 +12,8 @@ class ApiServices {
     var response = await dio.get(
       endPoint,
       queryParameters: queryParameters,
-      //    options: Options(headers: ApiConst.headers),
       cancelToken: cancelToken,
+      //    options: Options(headers: ApiConst.headers),
     );
     //   log(response.toString());
     return response.data;

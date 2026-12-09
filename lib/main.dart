@@ -1,4 +1,5 @@
 import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_provider.dart';
@@ -20,7 +21,7 @@ void main() async {
   final isSeen = await ShardPref.getOnBoarding();
   runApp(
     DevicePreview(
-      enabled: true,
+      enabled: !kReleaseMode,
       builder: (context) => LiveScoreApp(isSeen: isSeen),
     ),
   );

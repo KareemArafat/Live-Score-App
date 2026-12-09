@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:live_score_app/core/api/api_const.dart';
 import 'package:live_score_app/core/api/api_service.dart';
+import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/shard/models/match_model.dart';
 
 abstract class DayMatchesRemoteDataSource {
@@ -9,31 +10,30 @@ abstract class DayMatchesRemoteDataSource {
 
 class DayMatchesRemoteDataSourceImpl extends DayMatchesRemoteDataSource {
   final ApiServices _apiServices;
-  CancelToken? cancelToken;
-  final Map<String, dynamic> cache = {};
+  CancelToken? _cancelToken;
+  final Map _cache = {};
   DayMatchesRemoteDataSourceImpl(this._apiServices);
 
   @override
   Future<List<MatchModel>> getDayMatches({String? day}) async {
-    final key = day ?? 'today';
-    if (cache.containsKey(key)) {
-      return cache[key];
-    }
+    if (_cache.containsKey(day)) return _cache[day];
 
-    cancelToken?.cancel();
-    cancelToken = CancelToken();
+    _cancelToken?.cancel();
+    _cancelToken = CancelToken();
 
     var response = await _apiServices.get(
       endPoint: ApiConst.dayMatchesEndPoint(day),
-      cancelToken: cancelToken,
+      cancelToken: _cancelToken,
     );
 
-    List<MatchModel> matches = [];
+    final List<MatchModel> matches = [];
     for (var item in response['games']) {
-      matches.add(MatchModel.fromJson(item));
+      final match = MatchModel.fromJson(item);
+      if (match.homeCompetitor!.name!.contains('(W)')) continue;
+      matches.add(match);
     }
 
-    cache[key] = matches;
+    if (day != todayFormat) _cache[day] = matches;
     return matches;
   }
 }

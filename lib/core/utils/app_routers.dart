@@ -20,6 +20,7 @@ abstract class AppRouters {
   static const String matchPage = '/matchPage';
 
   static GoRouter router(bool isSeen) => GoRouter(
+    
     initialLocation: isSeen ? homePage : onBoardingPage,
     routes: <RouteBase>[
       GoRoute(
