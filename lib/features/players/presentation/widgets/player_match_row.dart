@@ -57,7 +57,7 @@ class PlayerMatchRow extends StatelessWidget {
           Row(
             children: [
               Text(dateText, style: context.regular10GrayColor),
-              Spacer(),
+              const Spacer(),
               Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: context.w(10),

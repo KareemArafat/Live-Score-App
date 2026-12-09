@@ -75,7 +75,7 @@ class _TeamMatchesViewState extends State<TeamMatchesView>
         return false;
       },
       child: SingleChildScrollView(
-        padding: EdgeInsets.only(top: 25),
+        padding: const EdgeInsets.only(top: 25),
         child: Column(
           children: [
             for (final match in matches) MatchResultRow(matchEntity: match),

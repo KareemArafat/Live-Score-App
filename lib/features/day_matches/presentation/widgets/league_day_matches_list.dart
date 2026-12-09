@@ -1,5 +1,5 @@
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/league_title.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/widgets/match_result_row.dart';
@@ -11,7 +11,7 @@ class LeagueDayMatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.only(bottom: context.h(30)),
+      padding: AppPadding.listBottom(context),
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: leagueMatches.length + 1,

@@ -37,7 +37,7 @@ class FavTeamsItem extends StatelessWidget {
                       image: teamEntity.teamImage,
                       size: context.rMin(50),
                     ),
-                    Spacer(),
+                    const Spacer(),
                     FavIcon(
                       key: ValueKey(teamEntity.teamId),
                       team: teamEntity,
@@ -45,7 +45,7 @@ class FavTeamsItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                Spacer(),
+                const Spacer(),
                 Text(teamEntity.teamName, style: context.medium16White),
                 SizedBox(height: context.h(6)),
                 Row(

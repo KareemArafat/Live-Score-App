@@ -77,7 +77,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 ),
               ),
               if (day.isNotEmpty) ...[
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 Text(day, style: context.regular12GrayColor),
               ],
             ],

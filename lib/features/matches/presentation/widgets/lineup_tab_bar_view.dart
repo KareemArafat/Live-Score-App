@@ -33,12 +33,12 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           sliver: SliverList(
             delegate: SliverChildListDelegate([
               Center(
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     gradient: AppColors.blueGradient,
@@ -51,7 +51,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
               ),
               LineupField(lineup: lineup, events: events),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   gradient: AppColors.blueGradient,
@@ -59,7 +59,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                 child: Row(
                   children: [
                     Text('Formation', style: context.regular12White),
-                    Spacer(),
+                    const Spacer(),
                     Text(
                       lineup.lineupFormation,
                       style: context.regular12White,
@@ -67,7 +67,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                   ],
                 ),
               ),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
               if (lineup.coach != null)
                 LineupCoach(
                   coachName: lineup.coach!.playerImage,
@@ -75,7 +75,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                   coachId: lineup.coach!.playerId,
                 ),
               if (lineup.substitutions?.isNotEmpty ?? false) ...[
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 LineupBench(lineup: lineup, events: events),
               ],
             ]),

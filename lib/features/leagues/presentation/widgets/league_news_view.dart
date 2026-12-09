@@ -1,6 +1,6 @@
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_news_cubit/league_news_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
@@ -36,7 +36,7 @@ class _LeagueNewsViewState extends State<LeagueNewsView>
         if (state is NewsSuccess) {
           final newsList = state.newsList;
           return ListView.builder(
-            padding: EdgeInsets.symmetric(horizontal: context.w(24)),
+            padding: AppPadding.errorHorizontal(context),
             itemCount: newsList.length,
             itemBuilder: (context, index) =>
                 NewsListItem(newsEntity: newsList[index]),

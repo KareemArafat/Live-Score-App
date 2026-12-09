@@ -14,7 +14,7 @@ class LineupField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: context.isLandscape ? context.w(250) : context.h(500),
-      margin: EdgeInsets.symmetric(vertical: 4),
+      margin: const EdgeInsets.symmetric(vertical: 4),
       padding: EdgeInsets.only(
         left: context.w(8),
         right: context.w(8),

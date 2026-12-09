@@ -1,6 +1,6 @@
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_news_view.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_standing_view.dart';
@@ -50,28 +50,16 @@ class _TeamTabBarState extends State<TeamTabBar>
           unselectedLabelStyle: context.regular14White,
           labelStyle: context.regular14White,
           tabAlignment: TabAlignment.center,
-          padding: EdgeInsets.symmetric(vertical: context.h(12)),
+          padding: AppPadding.tabBarVertical(context),
           isScrollable: true,
           controller: tabController,
           tabs: [
             if (widget.teamEntity.squad)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text(t.squadTab),
-              ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(t.matches),
-            ),
+              Padding(padding: AppPadding.tabItem, child: Text(t.squadTab)),
+            Padding(padding: AppPadding.tabItem, child: Text(t.matches)),
             if (widget.teamEntity.standing)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text(t.standingTab),
-              ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(t.newsTab),
-            ),
+              Padding(padding: AppPadding.tabItem, child: Text(t.standingTab)),
+            Padding(padding: AppPadding.tabItem, child: Text(t.newsTab)),
           ],
           indicator: BoxDecoration(
             color: Colors.transparent,

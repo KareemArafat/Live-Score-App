@@ -40,7 +40,7 @@ class _TeamNewsViewState extends State<TeamNewsView>
             );
           }
           return ListView.builder(
-            padding: EdgeInsets.symmetric(horizontal: 25),
+            padding: const EdgeInsets.symmetric(horizontal: 25),
             itemCount: newsList.length,
             itemBuilder: (context, index) =>
                 NewsListItem(newsEntity: newsList[index]),

@@ -27,7 +27,7 @@ class TotalStatsItem extends StatelessWidget {
                 width: 30,
                 child: Text(homeTeamStats.statValue, style: context.regular10White),
               ),
-              SizedBox(width: 5),
+              const SizedBox(width: 5),
               Expanded(
                 child: ClipRRect(
                   borderRadius: const BorderRadius.only(
@@ -47,7 +47,7 @@ class TotalStatsItem extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Expanded(
                 child: ClipRRect(
                   borderRadius: const BorderRadius.only(
@@ -66,7 +66,7 @@ class TotalStatsItem extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: 5),
+              const SizedBox(width: 5),
               SizedBox(
                 width: 30,
                 child: Text(

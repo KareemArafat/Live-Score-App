@@ -26,7 +26,7 @@ class LeagueTitle extends StatelessWidget {
           child: Row(
             children: [
               TeamImage(image: image, size: context.rMin(24)),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Flexible(
                 child: Text(
                   leagueNameSplit(name),

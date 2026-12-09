@@ -37,7 +37,7 @@ class _SearchFieldState extends State<SearchField> {
       hideOnError: true,
       hideWithKeyboard: false,
       controller: searchController,
-      debounceDuration: Duration(milliseconds: 400),
+      debounceDuration: const Duration(milliseconds: 400),
       constraints: BoxConstraints(maxHeight: context.screenHeight / 2),
       onSelected: (item) {},
       loadingBuilder: (context) =>

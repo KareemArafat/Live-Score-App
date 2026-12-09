@@ -38,11 +38,11 @@ class _EventsViewState extends State<EventsView>
             return CustomScrollView(
               slivers: [
                 if (events.isNotEmpty) EventsList(events: events),
-                SliverToBoxAdapter(child: SizedBox(height: 20)),
+                SliverToBoxAdapter(child: const SizedBox(height: 20)),
                 SliverToBoxAdapter(
                   child: MatchInfo(matchInfoEntity: state.matchDetails.info),
                 ),
-                SliverToBoxAdapter(child: SizedBox(height: 20)),
+                SliverToBoxAdapter(child: const SizedBox(height: 20)),
               ],
             );
           } else if (state is MatchDetailsFailure) {

@@ -41,7 +41,7 @@ class _TeamStandingViewState extends State<TeamStandingView>
             );
           }
           return ListView.builder(
-            padding: EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: 12),
             itemCount: tableRows.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {

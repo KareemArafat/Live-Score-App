@@ -36,7 +36,7 @@ class NewsListItem extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           InkWell(
             onTap: () => openUrl(url: newsEntity.url),
             child: Text(
@@ -47,11 +47,11 @@ class NewsListItem extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Row(
             children: [
               Text(newsEntity.source, style: context.regular10GrayColor),
-              Spacer(),
+              const Spacer(),
               Text(formattedDate, style: context.regular10GrayColor),
             ],
           ),

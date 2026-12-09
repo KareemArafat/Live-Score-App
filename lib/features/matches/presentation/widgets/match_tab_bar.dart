@@ -21,7 +21,7 @@ class MatchTabBar extends StatelessWidget {
       unselectedLabelStyle: context.regular12GrayColor,
       labelStyle: context.regular12White,
       tabAlignment: TabAlignment.center,
-      padding: EdgeInsets.only(top: 20, bottom: 10),
+      padding: const EdgeInsets.only(top: 20, bottom: 10),
       isScrollable: true,
       controller: tabController,
       tabs: [

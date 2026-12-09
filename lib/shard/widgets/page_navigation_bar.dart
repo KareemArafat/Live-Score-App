@@ -108,7 +108,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
   Widget _barItem(String image, String label, BuildContext context) {
     return Column(
       children: [
-        SizedBox(height: 2),
+        const SizedBox(height: 2),
         Image.asset(image, height: context.rMin(25)),
         Text(label, style: context.regular10White),
       ],

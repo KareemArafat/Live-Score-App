@@ -19,7 +19,7 @@ class MatchInfo extends StatelessWidget {
         leagueName.isEmpty &&
         venueName.isEmpty &&
         officialName.isEmpty) {
-      return SizedBox.shrink();
+      return const SizedBox.shrink();
     }
     return Container(
       decoration: BoxDecoration(
@@ -28,7 +28,7 @@ class MatchInfo extends StatelessWidget {
       ),
       child: Column(
         children: [
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           if (startTime.isNotEmpty)
             MatchInfoItem(image: AppImages.schedule, infoText: startTime),
           if (leagueName.isNotEmpty)
@@ -41,7 +41,7 @@ class MatchInfo extends StatelessWidget {
             MatchInfoItem(image: AppImages.stadium, infoText: venueName),
           if (officialName.isNotEmpty)
             MatchInfoItem(image: AppImages.referee, infoText: officialName),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
         ],
       ),
     );

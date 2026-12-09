@@ -81,7 +81,7 @@ class TeamPageTitle extends StatelessWidget {
                 ),
             ],
           ),
-          Spacer(),
+          const Spacer(),
           BlocBuilder<ManageFavTeamsCubit, ManageFavTeamsState>(
             builder: (context, state) {
               final isFav =

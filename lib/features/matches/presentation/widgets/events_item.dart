@@ -45,7 +45,7 @@ class EventsItem extends StatelessWidget {
     return Row(
       children: [
         Image.asset(_eventImage(), height: context.rMin(18)),
-        SizedBox(width: 10),
+        const SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -66,7 +66,7 @@ class EventsItem extends StatelessWidget {
           flipX: true,
           child: Image.asset(_eventImage(), height: context.rMin(18)),
         ),
-        SizedBox(width: 10),
+        const SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [

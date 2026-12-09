@@ -1,6 +1,6 @@
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/league_matches_view.dart';
@@ -53,7 +53,7 @@ class _LeagueTapBarState extends State<LeagueTapBar>
           unselectedLabelStyle: context.regular14White,
           labelStyle: context.regular14White,
           tabAlignment: TabAlignment.center,
-          padding: EdgeInsets.symmetric(vertical: context.h(12)),
+          padding: AppPadding.tabBarVertical(context),
           isScrollable: true,
           controller: tabController,
           indicator: BoxDecoration(
@@ -63,23 +63,11 @@ class _LeagueTapBarState extends State<LeagueTapBar>
           ),
           tabs: [
             if (leagueEntity.standings)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text(t.tableTab),
-              ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(t.matches),
-            ),
+              Padding(padding: AppPadding.tabItem, child: Text(t.tableTab)),
+            Padding(padding: AppPadding.tabItem, child: Text(t.matches)),
             if (leagueEntity.stats)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text(t.statsTab),
-              ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(t.newsTab),
-            ),
+              Padding(padding: AppPadding.tabItem, child: Text(t.statsTab)),
+            Padding(padding: AppPadding.tabItem, child: Text(t.newsTab)),
           ],
         ),
         Expanded(

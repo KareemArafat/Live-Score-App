@@ -18,7 +18,7 @@ class EventsList extends StatelessWidget {
         if (index == 0) {
           return Center(
             child: Container(
-              margin: EdgeInsets.symmetric(vertical: 12),
+              margin: const EdgeInsets.symmetric(vertical: 12),
               padding: EdgeInsets.symmetric(
                 horizontal: context.w(8),
                 vertical: 4,

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/theme/app_padding.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -22,7 +23,7 @@ class CustomErrorWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.w(24)),
+            padding: AppPadding.errorHorizontal(context),
             child: Text(
               textAlign: TextAlign.center,
               errorMess,

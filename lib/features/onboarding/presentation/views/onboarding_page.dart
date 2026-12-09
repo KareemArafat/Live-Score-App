@@ -32,7 +32,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             onPageChanged: (value) {
               setState(() => isOut = true);
               Timer(
-                Duration(milliseconds: 300),
+                const Duration(milliseconds: 300),
                 () => setState(() {
                   currentPage = value;
                   isOut = false;

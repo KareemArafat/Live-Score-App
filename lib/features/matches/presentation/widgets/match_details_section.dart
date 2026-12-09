@@ -53,7 +53,7 @@ class MatchDetailsSection extends StatelessWidget {
                         image: match.homeTeam.teamImage,
                         size: context.rMin(35),
                       ),
-                      SizedBox(height: 5),
+                      const SizedBox(height: 5),
                       Text(
                         textAlign: TextAlign.center,
                         match.homeTeam.teamName,
@@ -63,7 +63,7 @@ class MatchDetailsSection extends StatelessWidget {
                   ),
                 ),
               ),
-              Spacer(),
+              const Spacer(),
               BlocBuilder<MatchDetailsCubit, MatchDetailsState>(
                 builder: (context, state) {
                   if (state is MatchDetailsSuccess) {
@@ -91,7 +91,7 @@ class MatchDetailsSection extends StatelessWidget {
                   );
                 },
               ),
-              Spacer(),
+              const Spacer(),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => GoRouter.of(context).push(
@@ -106,7 +106,7 @@ class MatchDetailsSection extends StatelessWidget {
                         image: match.awayTeam.teamImage,
                         size: context.rMin(35),
                       ),
-                      SizedBox(height: 5),
+                      const SizedBox(height: 5),
                       Text(
                         textAlign: TextAlign.center,
                         match.awayTeam.teamName,

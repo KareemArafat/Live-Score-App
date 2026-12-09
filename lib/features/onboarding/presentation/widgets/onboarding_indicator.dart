@@ -9,7 +9,7 @@ class OnboardingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 500),
       margin: EdgeInsets.symmetric(horizontal: context.rMin(2)),
       height: context.rMin(12),
       width: context.rMin(isActive ? 20 : 12),

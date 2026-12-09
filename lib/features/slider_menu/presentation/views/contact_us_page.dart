@@ -28,12 +28,12 @@ class ContactUs extends StatelessWidget {
                 t.contactIntro,
                 style: context.regular14White,
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               Text(
                 t.getInTouch,
                 style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               SupportButton(
                 icon: AppImages.gmail,
                 text: t.emailSupport,
@@ -46,7 +46,7 @@ class ContactUs extends StatelessWidget {
                 t.emailBody,
                 style: context.regular12GrayColor,
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               SupportButton(
                 icon: AppImages.whatsapp,
                 text: t.whatsappSupport,
@@ -57,7 +57,7 @@ class ContactUs extends StatelessWidget {
                 style: context.regular12GrayColor,
               ),
 
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               Text(
                 t.contactThanks,
                 style: context.regular14White,

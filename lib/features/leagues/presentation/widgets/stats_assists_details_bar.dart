@@ -19,7 +19,7 @@ class StatsAssistsDetailsBar extends StatelessWidget {
           SizedBox(width: context.w(6)),
           SizedBox(width: context.w(50)),
           Text(t.name, style: context.regular12GrayColor),
-          Spacer(),
+          const Spacer(),
           SizedBox(
             width: context.w(50),
             child: Center(

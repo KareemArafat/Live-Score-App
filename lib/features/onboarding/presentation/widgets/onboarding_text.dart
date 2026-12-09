@@ -17,7 +17,7 @@ class OnboardingText extends StatelessWidget {
         children: [
           AnimatedSlide(
             offset: isOut ? Offset(-1.5, 0) : Offset.zero,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             child: Row(
               children: [
                 Text(titles[index], style: context.bold20White),
@@ -34,7 +34,7 @@ class OnboardingText extends StatelessWidget {
           SizedBox(height: context.h(12)),
           AnimatedSlide(
             offset: isOut ? Offset(1.5, 0) : Offset.zero,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             child: Text(descriptions[index], style: context.regular14White),
           ),
         ],

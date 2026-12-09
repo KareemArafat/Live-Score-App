@@ -20,7 +20,7 @@ class _CustomAnimatedButtonState extends State<CustomAnimatedButton>
   void initState() {
     controller = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 1600),
+      duration: const Duration(milliseconds: 1600),
     )..repeat(reverse: true);
     super.initState();
   }

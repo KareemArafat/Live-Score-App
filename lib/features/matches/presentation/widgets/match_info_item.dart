@@ -18,8 +18,8 @@ class MatchInfoItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(50),
         borderRadius: BorderRadius.circular(25),
@@ -32,7 +32,7 @@ class MatchInfoItem extends StatelessWidget {
                 ? TeamImage(image: image, size: context.w(12))
                 : Image.asset(image, width: context.w(12), fit: BoxFit.cover),
           ),
-          SizedBox(width: 15),
+          const SizedBox(width: 15),
           Flexible(child: Text(infoText, style: context.regular12White)),
         ],
       ),

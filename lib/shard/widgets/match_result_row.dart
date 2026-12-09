@@ -56,7 +56,7 @@ class MatchResultRow extends StatelessWidget {
           GoRouter.of(context).push(AppRouters.matchPage, extra: matchEntity),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: context.w(12),
+          horizontal: context.w(16),
           vertical: context.rMin(12),
         ),
         child: Row(

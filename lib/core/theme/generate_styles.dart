@@ -65,10 +65,7 @@ String capitalize(String s) => s[0].toUpperCase() + s.substring(1);
 Future<void> generateWeightAtoms(IOSink sink) async => sink.writeln('''
 extension WeightAtoms on BuildContext {
   TextStyle get style => Theme.of(this).textTheme.titleMedium!;
-  // .copyWith(
-  //       color: Color(0xFF1A1A1A),
-  //       fontFamily: 'Almarai',
-  //     );
+  // .copyWith(color: Color(0xFF1A1A1A), fontFamily: 'Almarai');
   TextStyle get light => style.copyWith(fontWeight: FontWeight.w300);
   TextStyle get regular => style.copyWith(fontWeight: FontWeight.normal);
   TextStyle get medium => style.copyWith(fontWeight: FontWeight.w500);

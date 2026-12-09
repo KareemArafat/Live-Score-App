@@ -19,14 +19,14 @@ class SupportButton extends StatelessWidget {
         minimumSize: Size(0, 0),
         elevation: 0,
         backgroundColor: Colors.white.withValues(alpha: 0.04),
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
       onPressed: onPressed,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(icon),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Text(
             '$text Support',
             style: context.regular14White.copyWith(fontWeight: FontWeight.bold),

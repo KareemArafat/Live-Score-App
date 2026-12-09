@@ -116,7 +116,7 @@ class _DayMatchesListState extends State<DayMatchesList>
             if (hasData)
               ListView.builder(
                 controller: widget.controller,
-                padding: EdgeInsets.only(top: 25),
+                padding: const EdgeInsets.only(top: 25),
                 itemCount: favMatches.isNotEmpty
                     ? allMatches.length + 1
                     : allMatches.length,

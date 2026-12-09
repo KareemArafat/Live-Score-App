@@ -32,12 +32,12 @@ class PossessionStat extends StatelessWidget {
             circularStrokeCap: CircularStrokeCap.round,
           ),
 
-          Spacer(),
+          const Spacer(),
           Text(
             t.possession,
             style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
           ),
-          Spacer(),
+          const Spacer(),
           CircularPercentIndicator(
             reverse: true,
             linearGradient: AppColors.greenGradient,

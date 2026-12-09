@@ -9,7 +9,7 @@ class MatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: 10, bottom: 30),
+      padding: const EdgeInsets.only(top: 10, bottom: 30),
       child: ListView.builder(
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,

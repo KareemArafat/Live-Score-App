@@ -27,7 +27,7 @@ class SearchTextField extends StatelessWidget {
           isDense: true,
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.04),
-          contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
           hintText: t.searchHint,
           hintStyle: context.regular14White,
           prefixIcon: Padding(
