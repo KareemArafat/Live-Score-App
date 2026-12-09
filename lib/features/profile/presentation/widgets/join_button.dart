@@ -17,9 +17,11 @@ class JoinButton extends StatelessWidget {
     return SizedBox(
       height: context.h(100),
       child: BlocConsumer<ProfileCubit, ProfileState>(
-        listener: (context, state) {
+        listener: (context, state) async {
           if (state is ProfileSuccess) {
-            GoRouter.of(context).go(AppRouters.homePage);
+            final GoRouter router = GoRouter.of(context);
+            await ShardPref.setOnBoarding();
+            router.go(AppRouters.homePage);
           }
         },
         builder: (context, state) {
@@ -27,10 +29,7 @@ class JoinButton extends StatelessWidget {
           return Center(
             child: CustomAnimatedButton(
               widget: Text('Join Now', style: AppStyles.heading16(context)),
-              onTap: () async {
-                context.read<ProfileCubit>().createUser();
-                await ShardPref.setOnBoarding();
-              },
+              onTap: () => context.read<ProfileCubit>().createUser(),
             ),
           );
         },

@@ -19,46 +19,40 @@ class CreateUserPage extends StatelessWidget {
     return BlocProvider(
       create: (context) => ProfileCubit(getIt<CreateUserUseCase>()),
       child: CustomScaffold(
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                SizedBox(width: context.w(12)),
-                Image.asset(
-                  AppImages.logo,
-                  fit: BoxFit.contain,
-                  height: context.sp(15),
+        resizeToAvoidBottomInset: true,
+        body: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            child: IntrinsicHeight(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        SizedBox(width: context.w(12)),
+                        Image.asset(
+                          AppImages.logo,
+                          fit: BoxFit.contain,
+                          height: context.rMin(15),
+                        ),
+                        SizedBox(width: context.w(10)),
+                        Text('Live Score', style: AppStyles.heading16(context)),
+                      ],
+                    ),
+                    Spacer(flex: 2),
+                    UserImagesList(),
+                    Spacer(flex: 2),
+                    UserNameTextField(),
+                    Spacer(flex: 3),
+                    JoinButton(),
+                    Spacer(flex: 3),
+                  ],
                 ),
-                SizedBox(width: 10),
-                Text('Live Score', style: AppStyles.heading16(context)),
-              ],
+              ),
             ),
-            Spacer(),
-            Text('Get Started !', style: AppStyles.heading18(context)),
-            Spacer(),
-            UserImagesList(),
-            Spacer(flex: 2),
-            UserNameTextField(),
-            Spacer(),
-            BlocBuilder<ProfileCubit, ProfileState>(
-              builder: (context, state) {
-                if (state is ProfileFailure) {
-                  return Text(
-                    state.errMess,
-                    style: AppStyles.body12(
-                      context,
-                    ).copyWith(color: Colors.redAccent),
-                  );
-                }
-                return Text(' ', style: AppStyles.body12(context));
-              },
-            ),
-            Spacer(flex: 2),
-            JoinButton(),
-            Spacer(flex: 3),
-          ],
+          ),
         ),
       ),
     );

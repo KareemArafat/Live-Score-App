@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
+import 'package:live_score_app/core/theme/app_colors.dart';
+import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
 import 'package:live_score_app/shard/widgets/user_image.dart';
 
@@ -54,7 +56,20 @@ class _UserImagesListState extends State<UserImagesList> {
           double scale = (1 - (diff * 0.3)).clamp(0.7, 1.0);
           return Transform.scale(
             scale: scale,
-            child: UserImage(image: images[index]),
+            child: Center(
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: CustomGradientBorder(
+                  border: 100,
+                  linearGradient: diff < 0.5
+                      ? AppColors.blueGradient
+                      : const LinearGradient(
+                          colors: [Colors.transparent, Colors.transparent],
+                        ),
+                  child: UserImage(image: images[index]),
+                ),
+              ),
+            ),
           );
         },
       ),
