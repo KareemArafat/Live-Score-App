@@ -10,4 +10,9 @@ abstract class ShardPref {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getBool('key') ?? false;
   }
+
+  static clearData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('key');
+  }
 }

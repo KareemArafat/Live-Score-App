@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -7,10 +8,14 @@ import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
+import 'package:live_score_app/core/utils/shard_pref.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
+import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/profile/domain/entities/user_entity.dart';
+import 'package:live_score_app/features/slider_menu/presentation/widgets/reset_dialog.dart';
 import 'package:live_score_app/features/slider_menu/presentation/widgets/slider_menu_item.dart';
+import 'package:live_score_app/shard/entities/team_entity.dart';
 import 'package:live_score_app/shard/widgets/user_image.dart';
 
 class SliderMenu extends StatelessWidget {
@@ -19,6 +24,17 @@ class SliderMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = Hive.box<UserEntity>(AppConst.kUser).get(AppConst.kUser);
+
+    Future<void> resetApp() async {
+      final GoRouter router = GoRouter.of(context);
+      final ManageFavTeamsCubit favTeamsCubit = context
+          .read<ManageFavTeamsCubit>();
+      await Hive.box<TeamEntity>(AppConst.kFavTeam).clear();
+      await Hive.box<UserEntity>(AppConst.kUser).clear();
+      await ShardPref.clearData();
+      favTeamsCubit.getFavTeams();
+      router.go(AppRouters.createUserPage);
+    }
 
     return Drawer(
       backgroundColor: AppColors.groundColor,
@@ -67,6 +83,14 @@ class SliderMenu extends StatelessWidget {
               iconData: Icons.support_agent,
               tittle: 'Contact US',
               onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
+            ),
+            SliderMenuItem(
+              iconData: Icons.restart_alt,
+              tittle: 'Reset',
+              onTap: () => showDialog(
+                context: context,
+                builder: (dialogContext) => ResetDialog(onConfirm: resetApp),
+              ),
             ),
           ],
         ),
