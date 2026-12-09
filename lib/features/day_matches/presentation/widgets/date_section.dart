@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -36,8 +37,8 @@ class _DateSectionState extends State<DateSection> {
     final now = DateTime.now();
     selectedDate = (calendarDate ?? now).add(Duration(days: count ?? 0));
     final isToday = DateUtils.isSameDay(selectedDate, now);
-    dayName = isToday ? 'Today' : DateFormat('EEEE').format(selectedDate);
-    dayDate = DateFormat('dd/MM/y').format(selectedDate);
+    dayName = isToday ? t.today : DateFormat('EEEE', 'en').format(selectedDate);
+    dayDate = DateFormat('dd/MM/y', 'en').format(selectedDate);
   }
 
   void updateDate({DateTime? calendarDate, int? count}) {

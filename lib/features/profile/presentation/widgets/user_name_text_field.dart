@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -43,7 +44,7 @@ class UserNameTextField extends StatelessWidget {
                   cursorColor: AppColors.baseColor1,
                   decoration: InputDecoration(
                     border: InputBorder.none,
-                    hintText: "User Name",
+                    hintText: t.userName,
                     hintStyle: AppStyles.grayBody12(context),
                     isDense: true,
                     contentPadding: EdgeInsets.symmetric(

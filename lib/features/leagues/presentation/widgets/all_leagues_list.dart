@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -20,7 +21,7 @@ class AllLeaguesList extends StatelessWidget {
             return SliverFillRemaining(
               child: Center(
                 child: Text(
-                  'No Leagues Available',
+                  t.noLeaguesAvailable,
                   style: AppStyles.body14(context),
                 ),
               ),

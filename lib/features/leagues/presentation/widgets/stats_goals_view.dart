@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -21,7 +22,7 @@ class StatsGoalsView extends StatelessWidget {
           if (topScoresList.isEmpty) {
             return Center(
               child: Text(
-                'No Stats Available',
+                t.noStatsAvailable,
                 style: AppStyles.body14(context),
               ),
             );

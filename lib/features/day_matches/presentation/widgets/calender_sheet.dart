@@ -27,6 +27,7 @@ class _CalendarSheetState extends State<CalendarSheet> {
           borderRadius: BorderRadius.circular(25),
         ),
         child: TableCalendar(
+          locale: 'en_US',
           daysOfWeekHeight: context.h(50),
           shouldFillViewport: true,
           headerStyle: HeaderStyle(

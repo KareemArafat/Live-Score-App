@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -27,7 +28,7 @@ class SearchTextField extends StatelessWidget {
           filled: true,
           fillColor: Colors.white.withValues(alpha: 0.04),
           contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-          hintText: 'Search',
+          hintText: t.searchHint,
           hintStyle: AppStyles.body14(context),
           prefixIcon: Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),

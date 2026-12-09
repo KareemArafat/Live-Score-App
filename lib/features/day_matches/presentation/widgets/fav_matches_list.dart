@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -39,7 +40,7 @@ class FavMatchesList extends StatelessWidget {
                     SizedBox(width: 15),
                     Flexible(
                       child: Text(
-                        'Favorite Matches',
+                        t.favoriteMatches,
                         style: AppStyles.heading16(context),
                       ),
                     ),

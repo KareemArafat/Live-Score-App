@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -33,7 +34,7 @@ class _TeamNewsViewState extends State<TeamNewsView>
           if (newsList.isEmpty) {
             return Center(
               child: Text(
-                'No News Available',
+                t.noNewsAvailable,
                 style: AppStyles.body14(context),
               ),
             );

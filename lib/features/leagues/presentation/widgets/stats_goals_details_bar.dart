@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -13,23 +14,23 @@ class StatsGoalsDetailsBar extends StatelessWidget {
         children: [
           SizedBox(
             width: context.w(16),
-            child: Text('#', style: AppStyles.grayBody12(context)),
+            child: Text(t.rank, style: AppStyles.grayBody12(context)),
           ),
           SizedBox(width: context.w(6)),
           SizedBox(width: context.w(50)),
-          Text('Name', style: AppStyles.grayBody12(context)),
+          Text(t.name, style: AppStyles.grayBody12(context)),
           Spacer(),
           SizedBox(
             width: context.w(50),
             child: Center(
-              child: Text('Goal', style: AppStyles.grayBody12(context)),
+              child: Text(t.goal, style: AppStyles.grayBody12(context)),
             ),
           ),
           SizedBox(width: context.w(6)),
           SizedBox(
             width: context.w(50),
             child: Center(
-              child: Text('Penalty', style: AppStyles.grayBody12(context)),
+              child: Text(t.penalty, style: AppStyles.grayBody12(context)),
             ),
           ),
         ],

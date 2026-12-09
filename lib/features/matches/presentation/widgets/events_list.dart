@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -26,7 +27,7 @@ class EventsList extends StatelessWidget {
                 gradient: AppColors.blueGradient,
                 borderRadius: BorderRadius.circular(25),
               ),
-              child: Text('Match Events', style: AppStyles.body10(context)),
+              child: Text(t.matchEvents, style: AppStyles.body10(context)),
             ),
           );
         }

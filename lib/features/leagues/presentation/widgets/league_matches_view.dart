@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -72,7 +73,7 @@ class _LeagueMatchesViewState extends State<LeagueMatchesView>
               } else if (state is MatchesNotAvailable) {
                 return Center(
                   child: Text(
-                    'No Matches Available',
+                    t.noMatchesAvailable,
                     style: AppStyles.body14(context),
                   ),
                 );

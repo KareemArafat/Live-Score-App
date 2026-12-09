@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -64,20 +65,20 @@ class _LeagueTapBarState extends State<LeagueTapBar>
             if (leagueEntity.standings)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text('Table'),
+                child: Text(t.tableTab),
               ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Matches'),
+              child: Text(t.matches),
             ),
             if (leagueEntity.stats)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text('Stats'),
+                child: Text(t.statsTab),
               ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('News'),
+              child: Text(t.newsTab),
             ),
           ],
         ),

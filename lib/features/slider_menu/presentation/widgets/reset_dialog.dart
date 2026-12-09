@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -33,11 +34,10 @@ class ResetDialog extends StatelessWidget {
                 size: context.rMin(26),
               ),
               SizedBox(height: context.h(10)),
-              Text('Reset App', style: AppStyles.heading16(context)),
+              Text(t.resetApp, style: AppStyles.heading16(context)),
               SizedBox(height: context.h(8)),
               Text(
-                'This will delete your profile and your favourite teams, '
-                'and you will start again from creating your user.',
+                t.resetMessage,
                 style: AppStyles.grayBody12(context),
                 textAlign: TextAlign.center,
               ),
@@ -66,7 +66,7 @@ class ResetDialog extends StatelessWidget {
                             ),
                             child: Center(
                               child: Text(
-                                'Cancel',
+                                t.cancel,
                                 style: AppStyles.grayBody12(context),
                               ),
                             ),
@@ -79,7 +79,7 @@ class ResetDialog extends StatelessWidget {
                     child: CustomAnimatedButton(
                       widget: Center(
                         child: Text(
-                          'Reset',
+                          t.reset,
                           style: AppStyles.body12(context),
                         ),
                       ),

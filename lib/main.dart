@@ -1,4 +1,5 @@
 import 'package:device_preview/device_preview.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,14 +16,23 @@ import 'package:live_score_app/features/search/presentation/manager/search%20res
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  Intl.defaultLocale = 'en';
   await setUpHive();
   setupGetIt();
   Bloc.observer = CubitObserver();
   final isSeen = await ShardPref.getOnBoarding();
   runApp(
-    DevicePreview(
-      enabled: kReleaseMode,
-      builder: (context) => LiveScoreApp(isSeen: isSeen),
+    EasyLocalization(
+      supportedLocales: const [Locale('en')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: const Locale('en'),
+      saveLocale: false,
+      child: DevicePreview(
+        enabled: kReleaseMode,
+        builder: (context) => LiveScoreApp(isSeen: isSeen),
+      ),
     ),
   );
 }
@@ -47,6 +57,9 @@ class LiveScoreApp extends StatelessWidget {
         child: MaterialApp.router(
           routerConfig: AppRouters.router(isSeen),
           debugShowCheckedModeBanner: false,
+          locale: const Locale('en'),
+          supportedLocales: context.supportedLocales,
+          localizationsDelegates: context.localizationDelegates,
           theme: ThemeData.dark().copyWith(
             textTheme: ThemeData.dark().textTheme.apply(
               fontFamily: 'Poppins',

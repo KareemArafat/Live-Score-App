@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -56,19 +57,19 @@ class _PlayerTabBarState extends State<PlayerTabBar>
           tabs: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Profile'),
+              child: Text(t.profileTab),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Matches'),
+              child: Text(t.matches),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Stats'),
+              child: Text(t.statsTab),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Career'),
+              child: Text(t.careerTab),
             ),
           ],
           indicator: BoxDecoration(

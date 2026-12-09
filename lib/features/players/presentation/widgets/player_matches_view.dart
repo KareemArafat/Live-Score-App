@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -19,7 +20,7 @@ class PlayerMatchesView extends StatelessWidget {
           if (state.games.isEmpty) {
             return Center(
               child: Text(
-                'No Matches Available',
+                t.noMatchesAvailable,
                 style: AppStyles.body14(context),
               ),
             );

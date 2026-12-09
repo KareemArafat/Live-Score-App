@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 
@@ -24,11 +25,11 @@ class MatchTabBar extends StatelessWidget {
       isScrollable: true,
       controller: tabController,
       tabs: [
-        Padding(padding: const EdgeInsets.all(8), child: Text(' Events ')),
+        Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.eventsTab} ')),
         if (showLineup)
-          Padding(padding: const EdgeInsets.all(8), child: Text(' Lineup ')),
+          Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.lineupTab} ')),
         if (showStats)
-          Padding(padding: const EdgeInsets.all(8), child: Text(' Stats ')),
+          Padding(padding: const EdgeInsets.all(8), child: Text(' ${t.statsTab} ')),
       ],
       indicator: BoxDecoration(
         color: Colors.transparent,

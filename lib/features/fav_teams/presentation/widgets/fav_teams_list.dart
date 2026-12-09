@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -20,7 +21,7 @@ class FavTeamsList extends StatelessWidget {
             return SliverFillRemaining(
               child: Center(
                 child: Text(
-                  'No favorite teams added yet',
+                  t.noFavoriteTeams,
                   style: AppStyles.body14(context),
                 ),
               ),

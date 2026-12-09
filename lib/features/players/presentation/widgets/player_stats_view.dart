@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -84,7 +85,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
         final competitions = profile.competitionStats;
         if (competitions.isEmpty) {
           return Center(
-            child: Text('No Stats Available', style: AppStyles.body14(context)),
+            child: Text(t.noStatsAvailable, style: AppStyles.body14(context)),
           );
         }
         final competition = _selected(profile);

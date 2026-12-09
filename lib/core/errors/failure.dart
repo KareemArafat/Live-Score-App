@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:dio/dio.dart';
 
 abstract class Failure {
@@ -11,19 +12,19 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromDio(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
-        return const ServerFailure('Connection timeout');
+        return ServerFailure(t.connectionTimeout);
       case DioExceptionType.sendTimeout:
-        return const ServerFailure('Send timeout');
+        return ServerFailure(t.sendTimeout);
       case DioExceptionType.receiveTimeout:
-        return const ServerFailure('Receive timeout');
+        return ServerFailure(t.receiveTimeout);
       case DioExceptionType.badCertificate:
-        return const ServerFailure('Bad certificate');
+        return ServerFailure(t.badCertificate);
       case DioExceptionType.cancel:
-        return const ServerFailure('Request was cancelled');
+        return ServerFailure(t.requestCancelled);
       case DioExceptionType.connectionError:
-        return const ServerFailure('No internet connection');
+        return ServerFailure(t.noInternet);
       case DioExceptionType.unknown:
-        return const ServerFailure('Unexpected error occurred');
+        return ServerFailure(t.unexpectedError);
       case DioExceptionType.badResponse:
         return ServerFailure.fromResponse(
           e.response?.statusCode ?? 500,
@@ -40,13 +41,13 @@ class ServerFailure extends Failure {
         if (response is Map<String, dynamic>) {
           return ServerFailure(response['error']['message']);
         }
-        return const ServerFailure('Unauthorized request');
+        return ServerFailure(t.unauthorized);
       case 404:
-        return const ServerFailure('Your request was not found');
+        return ServerFailure(t.notFound);
       case 500:
-        return const ServerFailure('Internal server error. Please try later');
+        return ServerFailure(t.serverError);
       default:
-        return const ServerFailure('There was an error. Please try again');
+        return ServerFailure(t.genericError);
     }
   }
 }

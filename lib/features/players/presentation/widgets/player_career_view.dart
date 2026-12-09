@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -31,7 +32,7 @@ class PlayerCareerView extends StatelessWidget {
         final transfers = state.profile.transfers;
         if (transfers.isEmpty) {
           return Center(
-            child: Text('No Career Available', style: AppStyles.body14(context)),
+            child: Text(t.noCareerAvailable, style: AppStyles.body14(context)),
           );
         }
         return ListView.separated(

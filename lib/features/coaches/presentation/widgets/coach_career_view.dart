@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -33,7 +34,7 @@ class CoachCareerView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Career', style: AppStyles.heading16(context)),
+        Text(t.careerTab, style: AppStyles.heading16(context)),
         SizedBox(height: context.h(10)),
         for (int index = 0; index < transfers.length; index++) ...[
           if (index > 0) SizedBox(height: context.h(8)),

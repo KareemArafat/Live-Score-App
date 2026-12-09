@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -47,14 +48,14 @@ class PlayerProfileView extends StatelessWidget {
             _leagueStats(context, profile),
             if (profile.trophies.isNotEmpty) ...[
               SizedBox(height: context.h(20)),
-              Text('Trophies', style: AppStyles.heading16(context)),
+              Text(t.trophies, style: AppStyles.heading16(context)),
               SizedBox(height: context.h(8)),
               _trophies(context, profile.trophies),
             ],
             if (profile.seasonCompetitions.isNotEmpty) ...[
               SizedBox(height: context.h(20)),
               Text(
-                'Competitions this season',
+                t.competitionsThisSeason,
                 style: AppStyles.heading16(context),
               ),
               SizedBox(height: context.h(8)),
@@ -90,7 +91,7 @@ class PlayerProfileView extends StatelessWidget {
                 child: _cell(
                   context,
                   value: _height(profile.height),
-                  label: 'Height',
+                  label: t.height,
                 ),
               ),
               SizedBox(width: context.w(8)),
@@ -108,7 +109,7 @@ class PlayerProfileView extends StatelessWidget {
                   value: countryCode.isEmpty
                       ? profile.countryCode.toUpperCase()
                       : countryCode,
-                  label: 'Country',
+                  label: t.country,
                   leading: CircularFlag(
                     image: getCountryImage(profile.countryId),
                     size: context.rMin(10),
@@ -127,7 +128,7 @@ class PlayerProfileView extends StatelessWidget {
                   value: profile.jerseyNum == null || profile.jerseyNum == 0
                       ? '-'
                       : '${profile.jerseyNum}',
-                  label: 'Shirt',
+                  label: t.shirt,
                 ),
               ),
               SizedBox(width: context.w(8)),
@@ -135,7 +136,7 @@ class PlayerProfileView extends StatelessWidget {
                 child: _cell(
                   context,
                   value: _orDash(profile.preferredFoot),
-                  label: 'Preferred foot',
+                  label: t.preferredFoot,
                 ),
               ),
               SizedBox(width: context.w(8)),
@@ -143,7 +144,7 @@ class PlayerProfileView extends StatelessWidget {
                 child: _cell(
                   context,
                   value: _orDash(getPositionCode(positionName)),
-                  label: 'Position',
+                  label: t.position,
                 ),
               ),
             ],

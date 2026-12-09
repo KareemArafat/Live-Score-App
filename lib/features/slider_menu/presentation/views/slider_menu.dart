@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -67,26 +68,22 @@ class SliderMenu extends StatelessWidget {
             SizedBox(height: context.h(12)),
             SliderMenuItem(
               iconData: Icons.notifications,
-              tittle: 'Notifications',
+              tittle: t.notifications,
               onTap: () {},
             ),
             SliderMenuItem(
               iconData: Icons.share,
-              tittle: 'Share App',
-              onTap: () => shareItem(
-                url:
-                    'The best live score app is here! ⚽\n\n'
-                    'https://github.com/KareemArafat/Live-score',
-              ),
+              tittle: t.shareApp,
+              onTap: () => shareItem(url: t.shareMessage),
             ),
             SliderMenuItem(
               iconData: Icons.support_agent,
-              tittle: 'Contact US',
+              tittle: t.contactUs,
               onTap: () => GoRouter.of(context).push(AppRouters.contactUsPage),
             ),
             SliderMenuItem(
               iconData: Icons.restart_alt,
-              tittle: 'Reset',
+              tittle: t.reset,
               onTap: () => showDialog(
                 context: context,
                 builder: (dialogContext) => ResetDialog(onConfirm: resetApp),

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_total_stats_entity/match_total_stats_entity.dart';
@@ -37,7 +38,7 @@ class _MatchStatsViewState extends State<MatchStatsView>
             if (matchStats.homeStats.isEmpty || matchStats.awayStats.isEmpty) {
               return Center(
                 child: Text(
-                  'Statistics are not available for this match',
+                  t.matchStatsNotAvailable,
                   style: AppStyles.body14(context),
                   textAlign: TextAlign.center,
                 ),

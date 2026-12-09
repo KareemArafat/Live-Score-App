@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -38,7 +39,7 @@ class CreateUserPage extends StatelessWidget {
                           height: context.rMin(15),
                         ),
                         SizedBox(width: context.w(10)),
-                        Text('Live Score', style: AppStyles.heading16(context)),
+                        Text(t.appName, style: AppStyles.heading16(context)),
                       ],
                     ),
                     Spacer(flex: 2),

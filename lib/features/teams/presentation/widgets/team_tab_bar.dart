@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -56,20 +57,20 @@ class _TeamTabBarState extends State<TeamTabBar>
             if (widget.teamEntity.squad)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text('Squad'),
+                child: Text(t.squadTab),
               ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Matches'),
+              child: Text(t.matches),
             ),
             if (widget.teamEntity.standing)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Text('Standing'),
+                child: Text(t.standingTab),
               ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('News'),
+              child: Text(t.newsTab),
             ),
           ],
           indicator: BoxDecoration(

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -39,21 +40,21 @@ class _TeamSquadViewState extends State<TeamSquadView>
               top: context.h(12),
             ),
             children: [
-              SquadPositionSection(sectionName: 'Coach', coach: squad.coach),
+              SquadPositionSection(sectionName: t.coach, coach: squad.coach),
               SquadPositionSection(
-                sectionName: 'Goalkeepers',
+                sectionName: t.goalkeepers,
                 players: squad.goalkeepers,
               ),
               SquadPositionSection(
-                sectionName: 'Defenders',
+                sectionName: t.defenders,
                 players: squad.defenders,
               ),
               SquadPositionSection(
-                sectionName: 'Midfielders',
+                sectionName: t.midfielders,
                 players: squad.midfielders,
               ),
               SquadPositionSection(
-                sectionName: 'Attackers',
+                sectionName: t.attackers,
                 players: squad.attackers,
               ),
             ],

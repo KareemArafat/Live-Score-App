@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -47,7 +48,7 @@ class OnboardingContentView extends StatelessWidget {
             currentPage == 2
                 ? CustomAnimatedButton(
                     widget: Text(
-                      'Get Started',
+                      t.getStarted,
                       style: AppStyles.body14(context).copyWith(height: 1),
                     ),
                     onTap: () => goToCreateUser(),
@@ -57,7 +58,7 @@ class OnboardingContentView extends StatelessWidget {
                     children: [
                       CustomAnimatedButton(
                         widget: Text(
-                          'Skip',
+                          t.skip,
                           style: AppStyles.body14(context).copyWith(height: 1),
                         ),
                         onTap: () => goToCreateUser(),

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -23,7 +24,7 @@ class OnboardingText extends StatelessWidget {
                 if (index == 0)
                   CustomGradientWidget(
                     child: Text(
-                      'LiveScore',
+                      t.livescore,
                       style: AppStyles.heading22(context),
                     ),
                   ),
@@ -42,14 +43,14 @@ class OnboardingText extends StatelessWidget {
   }
 
   final List<String> titles = [
-    'Welcome to ',
-    'Get Real-Time Updates',
-    'Follow Your Favorites',
+    t.welcome,
+    t.realtimeTitle,
+    t.favoritesTitle,
   ];
 
   final List<String> descriptions = [
-    'Enjoy the world of football with live scores, match updates, and the latest football news.',
-    'Get real-time match statistics, player performance, and detailed game insights instantly.',
-    'Stay connected with your favorite teams, leagues, and players all in one place.',
+    t.welcomeBody,
+    t.realtimeBody,
+    t.favoritesBody,
   ];
 }

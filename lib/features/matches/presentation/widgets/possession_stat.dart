@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -33,7 +34,7 @@ class PossessionStat extends StatelessWidget {
 
           Spacer(),
           Text(
-            'Possession',
+            t.possession,
             style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.w600),
           ),
           Spacer(),

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/profile/domain/use%20cases/create_user_use_case.dart';
@@ -22,11 +23,11 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> createUser() async {
     final String name = (cubitName ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
     if (name.isEmpty) {
-      emit(ProfileFailure(errMess: "Please enter your name"));
+      emit(ProfileFailure(errMess: t.enterName));
       return;
     }
     if (name.length <= 2) {
-      emit(ProfileFailure(errMess: "User Name must be at least 3 characters"));
+      emit(ProfileFailure(errMess: t.nameTooShort));
       return;
     }
     emit(ProfileLoading());

@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
@@ -32,7 +33,7 @@ class LineupCoach extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Coach', style: AppStyles.heading16(context)),
+          Text(t.coach, style: AppStyles.heading16(context)),
           SizedBox(height: context.h(10)),
           GestureDetector(
             behavior: HitTestBehavior.opaque,

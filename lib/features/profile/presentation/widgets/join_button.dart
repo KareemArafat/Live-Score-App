@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +29,7 @@ class JoinButton extends StatelessWidget {
           if (state is ProfileLoading) return CustomLoadingWidget();
           return Center(
             child: CustomAnimatedButton(
-              widget: Text('Join Now', style: AppStyles.heading16(context)),
+              widget: Text(t.joinNow, style: AppStyles.heading16(context)),
               onTap: () => context.read<ProfileCubit>().createUser(),
             ),
           );

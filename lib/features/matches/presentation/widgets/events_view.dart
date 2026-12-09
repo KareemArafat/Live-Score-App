@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
@@ -27,7 +28,7 @@ class _EventsViewState extends State<EventsView>
             if (!state.matchDetails.isAvailable) {
               return Center(
                 child: Text(
-                  'Match details are not available',
+                  t.matchDetailsNotAvailable,
                   textAlign: TextAlign.center,
                   style: AppStyles.body14(context),
                 ),

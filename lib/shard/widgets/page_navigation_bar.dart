@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -75,26 +76,26 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
           elevation: 12,
           items: [
             BottomNavigationBarItem(
-              icon: _barItem(AppImages.matches, 'Matches', context),
+              icon: _barItem(AppImages.matches, t.matches, context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                child: _barItem(AppImages.matches, 'Matches', context),
+                child: _barItem(AppImages.matches, t.matches, context),
               ),
               label: "",
             ),
             BottomNavigationBarItem(
-              icon: _barItem(AppImages.leagues, 'Leagues', context),
+              icon: _barItem(AppImages.leagues, t.leagues, context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                child: _barItem(AppImages.leagues, 'Leagues', context),
+                child: _barItem(AppImages.leagues, t.leagues, context),
               ),
               label: "",
             ),
             BottomNavigationBarItem(
-              icon: _barItem(AppImages.fav, 'Favorites', context),
+              icon: _barItem(AppImages.fav, t.favorites, context),
               activeIcon: CustomGradientWidget(
                 linearGradient: AppColors.blueGradient,
-                child: _barItem(AppImages.fav, 'Favorites', context),
+                child: _barItem(AppImages.fav, t.favorites, context),
               ),
               label: "",
             ),

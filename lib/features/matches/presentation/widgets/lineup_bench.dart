@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
@@ -28,7 +29,7 @@ class LineupBench extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Substitutions', style: AppStyles.heading16(context)),
+          Text(t.substitutions, style: AppStyles.heading16(context)),
           SizedBox(height: context.h(10)),
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

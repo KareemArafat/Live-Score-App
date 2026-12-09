@@ -1,3 +1,4 @@
+import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
@@ -32,7 +33,7 @@ class CoachInfoCard extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  profile.age == null ? '-' : '${profile.age} years',
+                  profile.age == null ? '-' : t.years(age: profile.age!),
                   style: AppStyles.heading16(context),
                 ),
                 SizedBox(height: context.h(4)),
@@ -51,14 +52,11 @@ class CoachInfoCard extends StatelessWidget {
                       size: context.rMin(10),
                     ),
                     SizedBox(width: context.w(6)),
-                    Text(
-                      countryCode,
-                      style: AppStyles.heading16(context),
-                    ),
+                    Text(countryCode, style: AppStyles.heading16(context)),
                   ],
                 ),
                 SizedBox(height: context.h(4)),
-                Text('Country', style: AppStyles.grayBody12(context)),
+                Text(t.country, style: AppStyles.grayBody12(context)),
               ],
             ),
           ),
