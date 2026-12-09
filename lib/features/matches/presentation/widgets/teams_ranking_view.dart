@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:live_score_app/core/theme/app_styles.dart';
+// import 'package:live_score_app/generated/app_styles.dart';
 // import 'package:live_score_app/features/matches_details/presentation/manager/match_teams_rank_cubit/match_teams_rank_cubit.dart';
 // import 'package:live_score_app/del_match_entity.dart';
 // import 'package:live_score_app/shard/widgets/custom_loading_widget.dart';

@@ -5,7 +5,7 @@ import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_entity.dart';
 import 'package:live_score_app/shard/entities/player_entity.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
 import 'package:live_score_app/shard/widgets/circular_flag.dart';
 import 'package:live_score_app/shard/widgets/player_image.dart';
@@ -49,7 +49,7 @@ class SquadPlayersItem extends StatelessWidget {
       leading: PlayerImage(image: player.playerPhoto, size: context.rMin(30)),
       title: Text(
         player.playerName,
-        style: AppStyles.body12(context).copyWith(fontWeight: FontWeight.w500),
+        style: context.regular12White.copyWith(fontWeight: FontWeight.w500),
       ),
       subtitle: Align(
         alignment: AlignmentDirectional.centerStart,
@@ -63,7 +63,7 @@ class SquadPlayersItem extends StatelessWidget {
           horizontalPadding: 6,
           verticalPadding: 2,
           markGap: 4,
-          textStyle: AppStyles.body10(context),
+          textStyle: context.regular10White,
           onTap: nationalTeamId == 0
               ? null
               : () => GoRouter.of(context).push(
@@ -79,7 +79,7 @@ class SquadPlayersItem extends StatelessWidget {
       trailing: player.playerNumber > 0
           ? Text(
               player.playerNumber.toString(),
-              style: AppStyles.body12(context),
+              style: context.regular12White,
             )
           : null,
     );

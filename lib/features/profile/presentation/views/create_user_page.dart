@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/service_locator.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
 import 'package:live_score_app/features/profile/domain/use%20cases/create_user_use_case.dart';
@@ -39,7 +39,7 @@ class CreateUserPage extends StatelessWidget {
                           height: context.rMin(15),
                         ),
                         SizedBox(width: context.w(10)),
-                        Text(t.appName, style: AppStyles.heading16(context)),
+                        Text(t.appName, style: context.medium16White),
                       ],
                     ),
                     Spacer(flex: 2),

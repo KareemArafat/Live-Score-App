@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_state.dart';
@@ -22,7 +22,7 @@ class FavTeamsList extends StatelessWidget {
               child: Center(
                 child: Text(
                   t.noFavoriteTeams,
-                  style: AppStyles.body14(context),
+                  style: context.regular14White,
                 ),
               ),
             );

@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 
 class OnboardingText extends StatelessWidget {
@@ -20,12 +20,12 @@ class OnboardingText extends StatelessWidget {
             duration: Duration(milliseconds: 300),
             child: Row(
               children: [
-                Text(titles[index], style: AppStyles.heading20(context)),
+                Text(titles[index], style: context.bold20White),
                 if (index == 0)
                   CustomGradientWidget(
                     child: Text(
                       t.livescore,
-                      style: AppStyles.heading22(context),
+                      style: context.bold22White,
                     ),
                   ),
               ],
@@ -35,7 +35,7 @@ class OnboardingText extends StatelessWidget {
           AnimatedSlide(
             offset: isOut ? Offset(1.5, 0) : Offset.zero,
             duration: Duration(milliseconds: 300),
-            child: Text(descriptions[index], style: AppStyles.body14(context)),
+            child: Text(descriptions[index], style: context.regular14White),
           ),
         ],
       ),

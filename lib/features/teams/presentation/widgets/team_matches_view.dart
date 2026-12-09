@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/day_matches_loading_indicator.dart';
@@ -51,7 +51,7 @@ class _TeamMatchesViewState extends State<TeamMatchesView>
           return Center(
             child: Text(
               t.noMatchesAvailable,
-              style: AppStyles.body14(context),
+              style: context.regular14White,
             ),
           );
         } else if (state is MatchesFailure) {

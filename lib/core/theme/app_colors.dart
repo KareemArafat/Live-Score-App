@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 
 abstract class AppColors {
+  static const white = Color(0xFFFFFFFF);
+  static const black = Color(0xFF000000);
   static const baseColor1 = Color(0xFF4776E6);
   static const baseColor2 = Color(0xff8E54E9);
   static const secColor1 = Color(0xff02AAB0);

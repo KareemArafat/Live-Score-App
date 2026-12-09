@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/fav_teams/presentation/widgets/fav_icon.dart';
 import 'package:live_score_app/shard/entities/team_entity.dart';
@@ -46,7 +46,7 @@ class FavTeamsItem extends StatelessWidget {
                   ],
                 ),
                 Spacer(),
-                Text(teamEntity.teamName, style: AppStyles.heading16(context)),
+                Text(teamEntity.teamName, style: context.medium16White),
                 SizedBox(height: context.h(6)),
                 Row(
                   children: [
@@ -57,7 +57,7 @@ class FavTeamsItem extends StatelessWidget {
                     SizedBox(width: context.w(6)),
                     Text(
                       teamEntity.countryName,
-                      style: AppStyles.body12(context),
+                      style: context.regular12White,
                     ),
                   ],
                 ),

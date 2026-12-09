@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
@@ -72,7 +72,7 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
                   Center(
                     child: Text(
                       'Lineup is not available',
-                      style: AppStyles.body12(context),
+                      style: context.regular12White,
                     ),
                   )
                 else
@@ -84,7 +84,7 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
                   Center(
                     child: Text(
                       'Lineup is not available',
-                      style: AppStyles.body12(context),
+                      style: context.regular12White,
                     ),
                   )
                 else
@@ -111,8 +111,8 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
             width: 300,
             border: 8,
             linearGradient: AppColors.blueGradient,
-            child: Center(child: Text(text, style: AppStyles.body10(context))),
+            child: Center(child: Text(text, style: context.regular10White)),
           )
-        : Text(text, style: AppStyles.body10(context));
+        : Text(text, style: context.regular10White);
   }
 }

@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/shard/widgets/news_list_item.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_news_cubit/team_news_cubit.dart';
@@ -35,7 +35,7 @@ class _TeamNewsViewState extends State<TeamNewsView>
             return Center(
               child: Text(
                 t.noNewsAvailable,
-                style: AppStyles.body14(context),
+                style: context.regular14White,
               ),
             );
           }

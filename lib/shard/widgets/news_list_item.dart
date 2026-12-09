@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/shard/entities/news_entity.dart';
 
@@ -41,7 +41,7 @@ class NewsListItem extends StatelessWidget {
             onTap: () => openUrl(url: newsEntity.url),
             child: Text(
               newsEntity.title,
-              style: AppStyles.heading16(context).copyWith(
+              style: context.medium16White.copyWith(
                 fontWeight: FontWeight.w500,
                 decoration: TextDecoration.underline,
               ),
@@ -50,9 +50,9 @@ class NewsListItem extends StatelessWidget {
           SizedBox(height: 10),
           Row(
             children: [
-              Text(newsEntity.source, style: AppStyles.grayBody10(context)),
+              Text(newsEntity.source, style: context.regular10GrayColor),
               Spacer(),
-              Text(formattedDate, style: AppStyles.grayBody10(context)),
+              Text(formattedDate, style: context.regular10GrayColor),
             ],
           ),
         ],

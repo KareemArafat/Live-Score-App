@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class TableDetailsBar extends StatelessWidget {
   const TableDetailsBar({super.key});
@@ -36,7 +36,7 @@ class TableDetailsBar extends StatelessWidget {
       flex: flex,
       child: Align(
         alignment: alignment,
-        child: Text(text, style: AppStyles.grayBody12(context)),
+        child: Text(text, style: context.regular12GrayColor),
       ),
     );
   }

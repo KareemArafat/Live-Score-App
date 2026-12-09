@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
 import 'package:live_score_app/features/leagues/presentation/widgets/league_season.dart';
@@ -34,13 +34,13 @@ class LeaguePageTitle extends StatelessWidget {
                 children: [
                   Text(
                     leagueNameSplit(leagueEntity.leagueName),
-                    style: AppStyles.heading18(context),
+                    style: context.medium18White,
                   ),
                   Text(
                     leagueEntity.isNational
                         ? t.international
                         : leagueEntity.countryName,
-                    style: AppStyles.grayBody12(context),
+                    style: context.regular12GrayColor,
                   ),
                 ],
               ),

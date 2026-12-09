@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/players/domain/entities/player_game_entity.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
 
@@ -56,7 +56,7 @@ class PlayerMatchRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(dateText, style: AppStyles.grayBody10(context)),
+              Text(dateText, style: context.regular10GrayColor),
               Spacer(),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -69,7 +69,7 @@ class PlayerMatchRow extends StatelessWidget {
                 ),
                 child: Text(
                   game.competitionName.toUpperCase(),
-                  style: AppStyles.grayBody10(context),
+                  style: context.regular10GrayColor,
                 ),
               ),
             ],
@@ -83,7 +83,7 @@ class PlayerMatchRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(teamName, style: AppStyles.heading16(context)),
+                    Text(teamName, style: context.medium16White),
                     SizedBox(height: context.h(2)),
                     Row(
                       children: [
@@ -99,12 +99,12 @@ class PlayerMatchRow extends StatelessWidget {
                             ),
                             child: Text(
                               result,
-                              style: AppStyles.body10(context),
+                              style: context.regular10White,
                             ),
                           ),
                         if (result.isNotEmpty) SizedBox(width: context.w(6)),
                         if (score.isNotEmpty)
-                          Text(score, style: AppStyles.body12(context)),
+                          Text(score, style: context.regular12White),
                       ],
                     ),
                   ],
@@ -122,7 +122,7 @@ class PlayerMatchRow extends StatelessWidget {
                   ),
                   child: Text(
                     "${game.minutes}'",
-                    style: AppStyles.body10(context),
+                    style: context.regular10White,
                   ),
                 ),
                 SizedBox(width: context.w(6)),
@@ -139,7 +139,7 @@ class PlayerMatchRow extends StatelessWidget {
                   ),
                   child: Text(
                     game.rating!.toStringAsFixed(1),
-                    style: AppStyles.blockBody12(context).copyWith(
+                    style: context.regular12Black.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),

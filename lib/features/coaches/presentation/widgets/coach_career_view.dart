@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_profile_entity.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_transfer_entity.dart';
 import 'package:live_score_app/shard/widgets/team_identity.dart';
@@ -34,7 +34,7 @@ class CoachCareerView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.careerTab, style: AppStyles.heading16(context)),
+        Text(t.careerTab, style: context.medium16White),
         SizedBox(height: context.h(10)),
         for (int index = 0; index < transfers.length; index++) ...[
           if (index > 0) SizedBox(height: context.h(8)),
@@ -64,11 +64,11 @@ class CoachCareerView extends StatelessWidget {
                   transfer.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppStyles.body12(context),
+                  style: context.regular12White,
                 ),
               ),
               SizedBox(width: context.w(8)),
-              Text(_date(transfer), style: AppStyles.grayBody10(context)),
+              Text(_date(transfer), style: context.regular10GrayColor),
             ],
           ),
           SizedBox(height: context.h(10)),

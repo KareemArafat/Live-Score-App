@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_entity.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_bench.dart';
@@ -45,7 +45,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                   ),
                   child: Text(
                     lineup.lineupStatus,
-                    style: AppStyles.body12(context),
+                    style: context.regular12White,
                   ),
                 ),
               ),
@@ -58,11 +58,11 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                 ),
                 child: Row(
                   children: [
-                    Text('Formation', style: AppStyles.body12(context)),
+                    Text('Formation', style: context.regular12White),
                     Spacer(),
                     Text(
                       lineup.lineupFormation,
-                      style: AppStyles.body12(context),
+                      style: context.regular12White,
                     ),
                   ],
                 ),

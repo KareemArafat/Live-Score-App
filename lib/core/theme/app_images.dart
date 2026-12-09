@@ -3,7 +3,6 @@ abstract class AppImages {
   static const String background = 'assets/images/background.png';
   static const String logo = 'assets/images/logo.png';
   static const String defaultPlayer = 'assets/images/default_player.png';
-  static const String defaultTeam = 'assets/images/default_team.png';
 
   // navigation bar icons
   static const String matches = 'assets/icons/matches.png';

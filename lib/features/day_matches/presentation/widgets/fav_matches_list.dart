@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
@@ -41,7 +41,7 @@ class FavMatchesList extends StatelessWidget {
                     Flexible(
                       child: Text(
                         t.favoriteMatches,
-                        style: AppStyles.heading16(context),
+                        style: context.medium16White,
                       ),
                     ),
                   ],

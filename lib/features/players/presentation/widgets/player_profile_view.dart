@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/domain/entities/player_competition_stats_entity.dart';
@@ -48,7 +48,7 @@ class PlayerProfileView extends StatelessWidget {
             _leagueStats(context, profile),
             if (profile.trophies.isNotEmpty) ...[
               SizedBox(height: context.h(20)),
-              Text(t.trophies, style: AppStyles.heading16(context)),
+              Text(t.trophies, style: context.medium16White),
               SizedBox(height: context.h(8)),
               _trophies(context, profile.trophies),
             ],
@@ -56,7 +56,7 @@ class PlayerProfileView extends StatelessWidget {
               SizedBox(height: context.h(20)),
               Text(
                 t.competitionsThisSeason,
-                style: AppStyles.heading16(context),
+                style: context.medium16White,
               ),
               SizedBox(height: context.h(8)),
               _competitions(context, profile.seasonCompetitions),
@@ -174,7 +174,7 @@ class PlayerProfileView extends StatelessWidget {
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppStyles.heading16(context),
+                style: context.medium16White,
               ),
             ),
           ],
@@ -184,7 +184,7 @@ class PlayerProfileView extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppStyles.grayBody12(context),
+          style: context.regular12GrayColor,
         ),
       ],
     );
@@ -212,7 +212,7 @@ class PlayerProfileView extends StatelessWidget {
       children: [
         Text(
           '${competition.competitionName} stats',
-          style: AppStyles.heading16(context),
+          style: context.medium16White,
         ),
         SizedBox(height: context.h(8)),
         _boxes(context, profile, competition),
@@ -315,7 +315,7 @@ class PlayerProfileView extends StatelessWidget {
               value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppStyles.heading16(context),
+              style: context.medium16White,
             ),
             SizedBox(height: context.h(4)),
             _label(context, 'Rating'),
@@ -369,10 +369,10 @@ class PlayerProfileView extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppStyles.grayBody10(context),
+                  style: context.regular10GrayColor,
                 ),
                 SizedBox(height: context.h(2)),
-                Text('(${trophy.count})', style: AppStyles.body10(context)),
+                Text('(${trophy.count})', style: context.regular10White),
               ],
             ),
           );
@@ -411,7 +411,7 @@ class PlayerProfileView extends StatelessWidget {
                 if (categories[index].isNotEmpty) ...[
                   Text(
                     categories[index],
-                    style: AppStyles.grayBody12(context),
+                    style: context.regular12GrayColor,
                   ),
                   SizedBox(height: context.h(10)),
                 ],
@@ -431,7 +431,7 @@ class PlayerProfileView extends StatelessWidget {
                               item.competitionName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppStyles.body12(context),
+                              style: context.regular12White,
                             ),
                           ),
                         ],
@@ -446,7 +446,7 @@ class PlayerProfileView extends StatelessWidget {
   }
 
   Widget _label(BuildContext context, String text) {
-    final TextStyle style = AppStyles.grayBody10(context);
+    final TextStyle style = context.regular10GrayColor;
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(text, maxLines: 1, style: style),
@@ -468,7 +468,7 @@ class PlayerProfileView extends StatelessWidget {
               value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppStyles.heading16(context),
+              style: context.medium16White,
             ),
             SizedBox(height: context.h(4)),
             _label(context, label),

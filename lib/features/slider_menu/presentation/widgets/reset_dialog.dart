@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_animated_button.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 
@@ -34,11 +34,11 @@ class ResetDialog extends StatelessWidget {
                 size: context.rMin(26),
               ),
               SizedBox(height: context.h(10)),
-              Text(t.resetApp, style: AppStyles.heading16(context)),
+              Text(t.resetApp, style: context.medium16White),
               SizedBox(height: context.h(8)),
               Text(
                 t.resetMessage,
-                style: AppStyles.grayBody12(context),
+                style: context.regular12GrayColor,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: context.h(18)),
@@ -67,7 +67,7 @@ class ResetDialog extends StatelessWidget {
                             child: Center(
                               child: Text(
                                 t.cancel,
-                                style: AppStyles.grayBody12(context),
+                                style: context.regular12GrayColor,
                               ),
                             ),
                           ),
@@ -80,7 +80,7 @@ class ResetDialog extends StatelessWidget {
                       widget: Center(
                         child: Text(
                           t.reset,
-                          style: AppStyles.body12(context),
+                          style: context.regular12White,
                         ),
                       ),
                       onTap: () {

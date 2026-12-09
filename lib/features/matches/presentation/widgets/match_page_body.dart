@@ -75,7 +75,6 @@ class _MatchPageBodyState extends State<MatchPageBody>
         AppImages.redCard,
         AppImages.substitution,
         AppImages.defaultPlayer,
-        AppImages.defaultTeam,
       ]) {
         precacheImage(AssetImage(asset), context).catchError((Object _) {});
       }

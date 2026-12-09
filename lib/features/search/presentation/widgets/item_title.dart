@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 
 class ItemTitle extends StatelessWidget {
@@ -15,9 +15,7 @@ class ItemTitle extends StatelessWidget {
         linearGradient: AppColors.greenGradient,
         child: Text(
           title,
-          style: AppStyles.heading16(
-            context,
-          ).copyWith(fontWeight: FontWeight.bold),
+          style: context.medium16White.copyWith(fontWeight: FontWeight.bold),
         ),
       ),
     );

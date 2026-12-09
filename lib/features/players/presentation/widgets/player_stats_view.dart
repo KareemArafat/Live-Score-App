@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/domain/entities/player_competition_stats_entity.dart';
@@ -85,7 +85,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
         final competitions = profile.competitionStats;
         if (competitions.isEmpty) {
           return Center(
-            child: Text(t.noStatsAvailable, style: AppStyles.body14(context)),
+            child: Text(t.noStatsAvailable, style: context.regular14White),
           );
         }
         final competition = _selected(profile);
@@ -99,7 +99,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
               child: DropdownButtonHideUnderline(
                 child: DropdownButton2<int>(
                   value: competition.competitionId,
-                  hint: Text('', style: AppStyles.body12(context)),
+                  hint: Text('', style: context.regular12White),
                   items: [
                     for (final item in competitions)
                       DropdownMenuItem<int>(
@@ -108,7 +108,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
                           item.competitionName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppStyles.body12(context),
+                          style: context.regular12White,
                         ),
                       ),
                   ],
@@ -196,7 +196,7 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
           }
         }
         if (title.isNotEmpty) {
-          children.add(Text(title, style: AppStyles.heading16(context)));
+          children.add(Text(title, style: context.medium16White));
           children.add(SizedBox(height: context.h(6)));
         }
         categoryId = stat.categoryId;
@@ -232,10 +232,10 @@ class _PlayerStatsViewState extends State<PlayerStatsView> {
       child: Row(
         children: [
           Expanded(
-            child: Text(stat.statName, style: AppStyles.body12(context)),
+            child: Text(stat.statName, style: context.regular12White),
           ),
           SizedBox(width: context.w(8)),
-          Text(stat.value, style: AppStyles.body12(context)),
+          Text(stat.value, style: context.regular12White),
           SizedBox(width: context.w(8)),
           SizedBox(
             width: context.w(64),

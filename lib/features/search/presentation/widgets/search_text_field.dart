@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class SearchTextField extends StatelessWidget {
   const SearchTextField({
@@ -21,7 +21,7 @@ class SearchTextField extends StatelessWidget {
       child: TextField(
         focusNode: focusNode,
         controller: controller,
-        style: AppStyles.body14(context),
+        style: context.regular14White,
         cursorColor: AppColors.baseColor1,
         decoration: InputDecoration(
           isDense: true,
@@ -29,7 +29,7 @@ class SearchTextField extends StatelessWidget {
           fillColor: Colors.white.withValues(alpha: 0.04),
           contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
           hintText: t.searchHint,
-          hintStyle: AppStyles.body14(context),
+          hintStyle: context.regular14White,
           prefixIcon: Padding(
             padding: EdgeInsets.symmetric(horizontal: context.w(8)),
             child: Icon(

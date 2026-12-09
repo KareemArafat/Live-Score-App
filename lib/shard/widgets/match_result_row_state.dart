@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/entities/match_status.dart';
@@ -28,9 +28,7 @@ class MatchResultRowState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   matchEntity.homeTeamGoals.toString(),
-                  style: AppStyles.body10(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular10White.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
               CustomGradientBorder(
@@ -41,7 +39,7 @@ class MatchResultRowState extends StatelessWidget {
                 child: Center(
                   child: Text(
                     matchStatus.text!,
-                    style: AppStyles.body8(context),
+                    style: context.regular8White,
                   ),
                 ),
               ),
@@ -50,13 +48,11 @@ class MatchResultRowState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   matchEntity.awayTeamGoals.toString(),
-                  style: AppStyles.body10(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular10White.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
           )
-        : Text(matchStatus.text!, style: AppStyles.grayBody10(context));
+        : Text(matchStatus.text!, style: context.regular10GrayColor);
   }
 }

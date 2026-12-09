@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_widget.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
 import 'package:live_score_app/features/day_matches/presentation/views/day_matches_page.dart';
@@ -110,7 +110,7 @@ class _PageNavigationBarState extends State<PageNavigationBar> {
       children: [
         SizedBox(height: 2),
         Image.asset(image, height: context.rMin(25)),
-        Text(label, style: AppStyles.body10(context)),
+        Text(label, style: context.regular10White),
       ],
     );
   }

@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class StatsGoalsDetailsBar extends StatelessWidget {
   const StatsGoalsDetailsBar({super.key});
@@ -14,23 +14,23 @@ class StatsGoalsDetailsBar extends StatelessWidget {
         children: [
           SizedBox(
             width: context.w(16),
-            child: Text(t.rank, style: AppStyles.grayBody12(context)),
+            child: Text(t.rank, style: context.regular12GrayColor),
           ),
           SizedBox(width: context.w(6)),
           SizedBox(width: context.w(50)),
-          Text(t.name, style: AppStyles.grayBody12(context)),
+          Text(t.name, style: context.regular12GrayColor),
           Spacer(),
           SizedBox(
             width: context.w(50),
             child: Center(
-              child: Text(t.goal, style: AppStyles.grayBody12(context)),
+              child: Text(t.goal, style: context.regular12GrayColor),
             ),
           ),
           SizedBox(width: context.w(6)),
           SizedBox(
             width: context.w(50),
             child: Center(
-              child: Text(t.penalty, style: AppStyles.grayBody12(context)),
+              child: Text(t.penalty, style: context.regular12GrayColor),
             ),
           ),
         ],

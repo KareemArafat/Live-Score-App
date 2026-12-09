@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
@@ -30,7 +30,7 @@ class LeagueTitle extends StatelessWidget {
               Flexible(
                 child: Text(
                   leagueNameSplit(name),
-                  style: AppStyles.heading16(context),
+                  style: context.medium16White,
                 ),
               ),
             ],

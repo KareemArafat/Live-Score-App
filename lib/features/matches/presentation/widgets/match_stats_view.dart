@@ -8,7 +8,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/total_stats
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class MatchStatsView extends StatefulWidget {
   const MatchStatsView({super.key});
@@ -39,7 +39,7 @@ class _MatchStatsViewState extends State<MatchStatsView>
               return Center(
                 child: Text(
                   t.matchStatsNotAvailable,
-                  style: AppStyles.body14(context),
+                  style: context.regular14White,
                   textAlign: TextAlign.center,
                 ),
               );

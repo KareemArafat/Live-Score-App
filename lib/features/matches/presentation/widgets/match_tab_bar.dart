@@ -1,6 +1,6 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class MatchTabBar extends StatelessWidget {
   const MatchTabBar({
@@ -18,8 +18,8 @@ class MatchTabBar extends StatelessWidget {
     return TabBar(
       dividerColor: Colors.transparent,
       overlayColor: WidgetStateProperty.all(Colors.transparent),
-      unselectedLabelStyle: AppStyles.grayBody12(context),
-      labelStyle: AppStyles.body12(context),
+      unselectedLabelStyle: context.regular12GrayColor,
+      labelStyle: context.regular12White,
       tabAlignment: TabAlignment.center,
       padding: EdgeInsets.only(top: 20, bottom: 10),
       isScrollable: true,

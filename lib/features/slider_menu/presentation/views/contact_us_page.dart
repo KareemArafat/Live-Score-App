@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/core/widgets/custom_scaffold.dart';
 import 'package:live_score_app/features/slider_menu/presentation/widgets/support_button.dart';
@@ -15,7 +15,7 @@ class ContactUs extends StatelessWidget {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         backgroundColor: Colors.transparent,
-        title: Text(t.contactTitle, style: AppStyles.heading18(context)),
+        title: Text(t.contactTitle, style: context.medium18White),
         iconTheme: IconThemeData(color: Colors.white),
       ),
       body: SingleChildScrollView(
@@ -26,14 +26,12 @@ class ContactUs extends StatelessWidget {
             children: [
               Text(
                 t.contactIntro,
-                style: AppStyles.body14(context),
+                style: context.regular14White,
               ),
               SizedBox(height: 40),
               Text(
                 t.getInTouch,
-                style: AppStyles.body14(
-                  context,
-                ).copyWith(fontWeight: FontWeight.bold),
+                style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 20),
               SupportButton(
@@ -46,7 +44,7 @@ class ContactUs extends StatelessWidget {
               ),
               Text(
                 t.emailBody,
-                style: AppStyles.grayBody12(context),
+                style: context.regular12GrayColor,
               ),
               SizedBox(height: 16),
               SupportButton(
@@ -56,13 +54,13 @@ class ContactUs extends StatelessWidget {
               ),
               Text(
                 t.whatsappBody,
-                style: AppStyles.grayBody12(context),
+                style: context.regular12GrayColor,
               ),
 
               SizedBox(height: 40),
               Text(
                 t.contactThanks,
-                style: AppStyles.body14(context),
+                style: context.regular14White,
               ),
             ],
           ),

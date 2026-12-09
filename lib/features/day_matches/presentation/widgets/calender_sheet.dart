@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarSheet extends StatefulWidget {
@@ -31,7 +31,7 @@ class _CalendarSheetState extends State<CalendarSheet> {
           daysOfWeekHeight: context.h(50),
           shouldFillViewport: true,
           headerStyle: HeaderStyle(
-            titleTextStyle: AppStyles.body12(context),
+            titleTextStyle: context.regular12White,
             headerPadding: EdgeInsets.zero,
             headerMargin: const EdgeInsets.only(bottom: 8),
             titleCentered: true,
@@ -43,11 +43,11 @@ class _CalendarSheetState extends State<CalendarSheet> {
             ),
           ),
           calendarStyle: CalendarStyle(
-            defaultTextStyle: AppStyles.blockBody10(context),
-            weekendTextStyle: AppStyles.blockBody10(context),
-            todayTextStyle: AppStyles.blockBody10(context),
-            outsideTextStyle: AppStyles.blockBody10(context),
-            selectedTextStyle: AppStyles.body10(context),
+            defaultTextStyle: context.regular10Black,
+            weekendTextStyle: context.regular10Black,
+            todayTextStyle: context.regular10Black,
+            outsideTextStyle: context.regular10Black,
+            selectedTextStyle: context.regular10White,
             todayDecoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.baseColor1, width: 1.4),

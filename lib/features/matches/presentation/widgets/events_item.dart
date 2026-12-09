@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/enums.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
@@ -32,7 +32,7 @@ class EventsItem extends StatelessWidget {
             child: Center(
               child: Text(
                 "${eventEntity.time}'",
-                style: AppStyles.body8(context),
+                style: context.regular8White,
               ),
             ),
           ),
@@ -49,9 +49,9 @@ class EventsItem extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(_playerName(context), style: AppStyles.body12(context)),
+            Text(_playerName(context), style: context.regular12White),
             if (_eventSubTitle() != null)
-              Text(_eventSubTitle()!, style: AppStyles.grayBody10(context)),
+              Text(_eventSubTitle()!, style: context.regular10GrayColor),
           ],
         ),
       ],
@@ -70,9 +70,9 @@ class EventsItem extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(_playerName(context), style: AppStyles.body12(context)),
+            Text(_playerName(context), style: context.regular12White),
             if (_eventSubTitle() != null)
-              Text(_eventSubTitle()!, style: AppStyles.grayBody10(context)),
+              Text(_eventSubTitle()!, style: context.regular10GrayColor),
           ],
         ),
       ],

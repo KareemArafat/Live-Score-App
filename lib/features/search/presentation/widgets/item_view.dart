@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class ItemView extends StatelessWidget {
@@ -18,7 +18,7 @@ class ItemView extends StatelessWidget {
     return ListTile(
       dense: true,
       visualDensity: VisualDensity.comfortable,
-      title: Text(itemName, style: AppStyles.body14(context)),
+      title: Text(itemName, style: context.regular14White),
       leading: TeamImage(image: itemImage, size: 20),
       onTap: onTap,
     );

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/profile/presentation/manager/profile%20cubit/profile_cubit.dart';
 
@@ -29,7 +29,7 @@ class UserNameTextField extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: context.w(15)),
                 child: TextField(
-                  style: AppStyles.body12(context),
+                  style: context.regular12White,
                   cursorHeight: context.h(30),
                   onChanged: (value) =>
                       context.read<ProfileCubit>().updateName(name: value),
@@ -45,7 +45,7 @@ class UserNameTextField extends StatelessWidget {
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: t.userName,
-                    hintStyle: AppStyles.grayBody12(context),
+                    hintStyle: context.regular12GrayColor,
                     isDense: true,
                     contentPadding: EdgeInsets.symmetric(
                       vertical: context.h(16),
@@ -57,9 +57,7 @@ class UserNameTextField extends StatelessWidget {
             SizedBox(height: context.h(6)),
             Text(
               failure?.errMess ?? ' ',
-              style: AppStyles.body12(
-                context,
-              ).copyWith(color: Colors.redAccent),
+              style: context.regular12White.copyWith(color: Colors.redAccent),
               textAlign: TextAlign.center,
             ),
           ],

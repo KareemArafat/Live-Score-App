@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_details_section_state.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
@@ -57,7 +57,7 @@ class MatchDetailsSection extends StatelessWidget {
                       Text(
                         textAlign: TextAlign.center,
                         match.homeTeam.teamName,
-                        style: AppStyles.body14(context),
+                        style: context.regular14White,
                       ),
                     ],
                   ),
@@ -87,7 +87,7 @@ class MatchDetailsSection extends StatelessWidget {
                   }
                   return Padding(
                     padding: EdgeInsets.only(top: context.h(8)),
-                    child: Text('-', style: AppStyles.body14(context)),
+                    child: Text('-', style: context.regular14White),
                   );
                 },
               ),
@@ -110,7 +110,7 @@ class MatchDetailsSection extends StatelessWidget {
                       Text(
                         textAlign: TextAlign.center,
                         match.awayTeam.teamName,
-                        style: AppStyles.body14(context),
+                        style: context.regular14White,
                       ),
                     ],
                   ),

@@ -3,7 +3,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/service_locator.dart';
 import 'package:live_score_app/features/fav_teams/presentation/manager/manage_fav_teams_cubit/manage_fav_teams_cubit.dart';
@@ -56,7 +56,7 @@ class TeamPageTitle extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(team.teamName, style: AppStyles.heading18(context)),
+              Text(team.teamName, style: context.medium18White),
               if ((!team.isNational || team.nationalRank > 0) &&
                   (team.isNational || team.countryName.isNotEmpty))
                 TeamIdentity(
@@ -72,7 +72,7 @@ class TeamPageTitle extends StatelessWidget {
                   horizontalPadding: 6,
                   verticalPadding: 2,
                   markGap: 4,
-                  textStyle: AppStyles.body10(context),
+                  textStyle: context.regular10White,
                   onTap: team.isNational ||
                           team.countryId == 0 ||
                           team.countryName.isEmpty

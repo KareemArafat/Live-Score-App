@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/shard/entities/table_entity.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
 
@@ -21,7 +21,7 @@ class TableItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppStyles.body10(context).copyWith(color: textColor);
+    final style = context.regular10White.copyWith(color: textColor);
 
     return InkWell(
       onTap: () => GoRouter.of(

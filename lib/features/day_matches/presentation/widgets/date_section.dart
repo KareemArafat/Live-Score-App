@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/day_matches/presentation/manager/day_matches_cubit/day_matches_cubit.dart';
 import 'package:live_score_app/features/day_matches/presentation/widgets/calender_sheet.dart';
 
@@ -87,7 +87,7 @@ class _DateSectionState extends State<DateSection> {
                     size: context.sp(20),
                   ),
                 ),
-                Text(dayDate, style: AppStyles.grayBody12(context)),
+                Text(dayDate, style: context.regular12GrayColor),
               ],
             ),
             Row(
@@ -114,7 +114,7 @@ class _DateSectionState extends State<DateSection> {
             ),
           ],
         ),
-        Text(dayName, style: AppStyles.heading16(context)),
+        Text(dayName, style: context.medium16White),
       ],
     );
   }

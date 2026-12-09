@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class TeamIdentity extends StatelessWidget {
@@ -58,7 +58,7 @@ class TeamIdentity extends StatelessWidget {
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: textStyle ?? AppStyles.body12(context),
+                style: textStyle ?? context.regular12White,
               ),
             ),
           ],

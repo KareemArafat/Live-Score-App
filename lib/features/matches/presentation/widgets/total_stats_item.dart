@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_total_stats_entity/match_stat_entity.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
@@ -19,13 +19,13 @@ class TotalStatsItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         children: [
-          Text(homeTeamStats.statName, style: AppStyles.body10(context)),
+          Text(homeTeamStats.statName, style: context.regular10White),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(
                 width: 30,
-                child: Text(homeTeamStats.statValue, style: AppStyles.body10(context)),
+                child: Text(homeTeamStats.statValue, style: context.regular10White),
               ),
               SizedBox(width: 5),
               Expanded(
@@ -72,7 +72,7 @@ class TotalStatsItem extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.end,
                   awayTeamStats.statValue,
-                  style: AppStyles.body10(context),
+                  style: context.regular10White,
                 ),
               ),
             ],

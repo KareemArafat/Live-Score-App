@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class CustomErrorWidget extends StatelessWidget {
   const CustomErrorWidget({
@@ -26,7 +26,7 @@ class CustomErrorWidget extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               errorMess,
-              style: AppStyles.body14(context).copyWith(color: textColor),
+              style: context.regular14White.copyWith(color: textColor),
             ),
           ),
           IconButton(

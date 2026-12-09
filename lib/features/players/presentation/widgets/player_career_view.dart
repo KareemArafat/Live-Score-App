@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/domain/entities/player_transfer_entity.dart';
@@ -32,7 +32,7 @@ class PlayerCareerView extends StatelessWidget {
         final transfers = state.profile.transfers;
         if (transfers.isEmpty) {
           return Center(
-            child: Text(t.noCareerAvailable, style: AppStyles.body14(context)),
+            child: Text(t.noCareerAvailable, style: context.regular14White),
           );
         }
         return ListView.separated(
@@ -64,10 +64,10 @@ class PlayerCareerView extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(transfer.title, style: AppStyles.body12(context)),
+                child: Text(transfer.title, style: context.regular12White),
               ),
               SizedBox(width: context.w(8)),
-              Text(_date(transfer.date), style: AppStyles.grayBody10(context)),
+              Text(_date(transfer.date), style: context.regular10GrayColor),
             ],
           ),
           SizedBox(height: context.h(10)),

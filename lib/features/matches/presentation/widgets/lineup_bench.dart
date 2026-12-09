@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_entity.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_player.dart';
@@ -29,7 +29,7 @@ class LineupBench extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.substitutions, style: AppStyles.heading16(context)),
+          Text(t.substitutions, style: context.medium16White),
           SizedBox(height: context.h(10)),
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -70,24 +70,18 @@ class LineupBench extends StatelessWidget {
                               children: [
                                 Text(
                                   player.playerName,
-                                  style: AppStyles.body14(
-                                    context,
-                                  ).copyWith(fontSize: context.sp(16)),
+                                  style: context.regular14White.copyWith(fontSize: context.sp(16)),
                                 ),
                                 Text(
                                   player.positionName,
-                                  style: AppStyles.body12(
-                                    context,
-                                  ).copyWith(fontSize: context.sp(14)),
+                                  style: context.regular12White.copyWith(fontSize: context.sp(14)),
                                 ),
                               ],
                             ),
                           ),
                           Text(
                             player.playerNum.toString(),
-                            style: AppStyles.body14(
-                              context,
-                            ).copyWith(fontSize: context.sp(16)),
+                            style: context.regular14White.copyWith(fontSize: context.sp(16)),
                           ),
                         ],
                       ),

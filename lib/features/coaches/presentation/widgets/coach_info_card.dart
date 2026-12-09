@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_profile_entity.dart';
 import 'package:live_score_app/shard/widgets/circular_flag.dart';
@@ -34,10 +34,10 @@ class CoachInfoCard extends StatelessWidget {
               children: [
                 Text(
                   profile.age == null ? '-' : t.years(age: profile.age!),
-                  style: AppStyles.heading16(context),
+                  style: context.medium16White,
                 ),
                 SizedBox(height: context.h(4)),
-                Text(profile.birthdate, style: AppStyles.grayBody12(context)),
+                Text(profile.birthdate, style: context.regular12GrayColor),
               ],
             ),
           ),
@@ -52,11 +52,11 @@ class CoachInfoCard extends StatelessWidget {
                       size: context.rMin(10),
                     ),
                     SizedBox(width: context.w(6)),
-                    Text(countryCode, style: AppStyles.heading16(context)),
+                    Text(countryCode, style: context.medium16White),
                   ],
                 ),
                 SizedBox(height: context.h(4)),
-                Text(t.country, style: AppStyles.grayBody12(context)),
+                Text(t.country, style: context.regular12GrayColor),
               ],
             ),
           ),

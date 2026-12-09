@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/shard/entities/match_status.dart';
 
@@ -39,9 +39,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   homeTeamGoals.toString(),
-                  style: AppStyles.body14(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular14White.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
               CustomGradientBorder(
@@ -52,7 +50,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Center(
                   child: Text(
                     matchStatus.text!,
-                    style: AppStyles.body12(context),
+                    style: context.regular12White,
                   ),
                 ),
               ),
@@ -61,9 +59,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   awayTeamGoals.toString(),
-                  style: AppStyles.body14(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.w500),
+                  style: context.regular14White.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -76,13 +72,13 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Center(
                   child: Text(
                     matchStatus.text!,
-                    style: AppStyles.grayBody12(context),
+                    style: context.regular12GrayColor,
                   ),
                 ),
               ),
               if (day.isNotEmpty) ...[
                 SizedBox(height: 5),
-                Text(day, style: AppStyles.grayBody12(context)),
+                Text(day, style: context.regular12GrayColor),
               ],
             ],
           );

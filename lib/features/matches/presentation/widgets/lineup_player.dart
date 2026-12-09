@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_images.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/events_entity.dart';
 import 'package:live_score_app/features/matches/domain/entities/match_details_entity/lineup_member_entity.dart';
 import 'package:live_score_app/shard/widgets/player_image.dart';
@@ -181,9 +181,7 @@ class LineupPlayer extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           "$substitutionTime'",
-                          style: AppStyles.body8(
-                            context,
-                          ).copyWith(fontWeight: FontWeight.bold),
+                          style: context.regular8White.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -213,9 +211,7 @@ class LineupPlayer extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           player.rate.toString(),
-                          style: AppStyles.body8(
-                            context,
-                          ).copyWith(fontWeight: FontWeight.bold),
+                          style: context.regular8White.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -238,9 +234,7 @@ class LineupPlayer extends StatelessWidget {
                         : player.playerShortName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppStyles.blockBody10(
-                      context,
-                    ).copyWith(color: Colors.white),
+                    style: context.regular10Black.copyWith(color: Colors.white),
                   ),
                 ),
               ),

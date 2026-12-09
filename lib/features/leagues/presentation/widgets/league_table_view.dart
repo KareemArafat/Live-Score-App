@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_table_cubit/league_table_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
@@ -47,7 +47,7 @@ class _LeagueTableViewState extends State<LeagueTableView>
             return Center(
               child: Text(
                 t.noTableAvailable,
-                style: AppStyles.body14(context),
+                style: context.regular14White,
               ),
             );
           }

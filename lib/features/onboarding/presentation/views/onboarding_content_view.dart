@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/widgets/custom_animated_button.dart';
 import 'package:live_score_app/features/onboarding/presentation/widgets/onboarding_indicator.dart';
@@ -49,7 +49,7 @@ class OnboardingContentView extends StatelessWidget {
                 ? CustomAnimatedButton(
                     widget: Text(
                       t.getStarted,
-                      style: AppStyles.body14(context).copyWith(height: 1),
+                      style: context.regular14White.copyWith(height: 1),
                     ),
                     onTap: () => goToCreateUser(),
                   )
@@ -59,7 +59,7 @@ class OnboardingContentView extends StatelessWidget {
                       CustomAnimatedButton(
                         widget: Text(
                           t.skip,
-                          style: AppStyles.body14(context).copyWith(height: 1),
+                          style: context.regular14White.copyWith(height: 1),
                         ),
                         onTap: () => goToCreateUser(),
                       ),

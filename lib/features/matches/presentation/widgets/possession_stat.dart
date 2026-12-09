@@ -1,7 +1,7 @@
 import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class PossessionStat extends StatelessWidget {
@@ -27,7 +27,7 @@ class PossessionStat extends StatelessWidget {
             percent: parsePercentage(homeTeamPossession),
             center: Text(
               homeTeamPossession,
-              style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.w600),
+              style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
             ),
             circularStrokeCap: CircularStrokeCap.round,
           ),
@@ -35,7 +35,7 @@ class PossessionStat extends StatelessWidget {
           Spacer(),
           Text(
             t.possession,
-            style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.w600),
+            style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
           ),
           Spacer(),
           CircularPercentIndicator(
@@ -47,7 +47,7 @@ class PossessionStat extends StatelessWidget {
             percent: parsePercentage(awayTeamPossession),
             center: Text(
               awayTeamPossession,
-              style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.w600),
+              style: context.regular14White.copyWith(fontWeight: FontWeight.w600),
             ),
             circularStrokeCap: CircularStrokeCap.round,
           ),

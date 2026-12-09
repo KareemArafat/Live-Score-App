@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_const.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
@@ -56,9 +56,7 @@ class SliderMenu extends StatelessWidget {
             SizedBox(height: context.h(12)),
             Text(
               user?.name ?? '',
-              style: AppStyles.heading16(
-                context,
-              ).copyWith(fontWeight: FontWeight.bold),
+              style: context.medium16White.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: context.h(12)),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/shard/entities/league_entity.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
@@ -25,7 +25,7 @@ class AllLeaguesListItem extends StatelessWidget {
           children: [
             TeamImage(image: leagueEntity.leagueImage, size: context.rMin(30)),
             SizedBox(width: context.w(12)),
-            Text(leagueEntity.leagueName, style: AppStyles.heading16(context)),
+            Text(leagueEntity.leagueName, style: context.medium16White),
           ],
         ),
       ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
@@ -38,7 +38,7 @@ class PlayerPageTitle extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name, style: AppStyles.heading18(context)),
+                    Text(name, style: context.medium18White),
                     if (profile != null) ...[
                       SizedBox(height: context.h(8)),
                       Row(

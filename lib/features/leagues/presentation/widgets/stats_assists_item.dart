@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/functions.dart';
 import 'package:live_score_app/features/leagues/domain/entities/league_stats_entity/league_player_states_entity.dart';
@@ -38,7 +38,7 @@ class StatsAssistsItem extends StatelessWidget {
           children: [
             SizedBox(
               width: context.w(16),
-              child: Text(rank.toString(), style: AppStyles.body12(context)),
+              child: Text(rank.toString(), style: context.regular12White),
             ),
             SizedBox(width: context.w(6)),
             PlayerImage(image: player.playerImage, size: context.rMin(40)),
@@ -51,9 +51,7 @@ class StatsAssistsItem extends StatelessWidget {
                     player.playerName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppStyles.body14(
-                      context,
-                    ).copyWith(fontWeight: FontWeight.bold),
+                    style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: context.h(2)),
                   Row(
@@ -73,7 +71,7 @@ class StatsAssistsItem extends StatelessWidget {
                           horizontalPadding: 6,
                           verticalPadding: 2,
                           markGap: 4,
-                          textStyle: AppStyles.body10(context),
+                          textStyle: context.regular10White,
                           onTap: player.teamId == 0
                               ? null
                               : () => GoRouter.of(context).push(
@@ -97,7 +95,7 @@ class StatsAssistsItem extends StatelessWidget {
               child: Center(
                 child: Text(
                   player.assists.toString(),
-                  style: AppStyles.body12(context),
+                  style: context.regular12White,
                 ),
               ),
             ),

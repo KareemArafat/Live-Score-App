@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_colors.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/squad_players_item.dart';
@@ -35,9 +35,7 @@ class SquadPositionSection extends StatelessWidget {
                 padding: EdgeInsets.only(left: context.w(6)),
                 child: Text(
                   sectionName,
-                  style: AppStyles.body14(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.bold),
+                  style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
               SizedBox(height: context.h(6)),

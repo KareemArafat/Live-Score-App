@@ -2,7 +2,7 @@ import 'package:live_score_app/core/localization/translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_matches_cubit/player_matches_cubit.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
 import 'package:live_score_app/features/players/presentation/widgets/player_career_view.dart';
@@ -48,8 +48,8 @@ class _PlayerTabBarState extends State<PlayerTabBar>
         TabBar(
           dividerColor: Colors.transparent,
           overlayColor: WidgetStateProperty.all(Colors.transparent),
-          unselectedLabelStyle: AppStyles.body14(context),
-          labelStyle: AppStyles.body14(context),
+          unselectedLabelStyle: context.regular14White,
+          labelStyle: context.regular14White,
           tabAlignment: TabAlignment.center,
           padding: EdgeInsets.symmetric(vertical: context.h(12)),
           isScrollable: true,

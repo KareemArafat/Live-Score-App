@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/widgets/match_result_row_state.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
@@ -26,7 +26,7 @@ class MatchResultRow extends StatelessWidget {
     required TextAlign textAlign,
     required EdgeInsets padding,
   }) {
-    final style = AppStyles.body10(context);
+    final style = context.regular10White;
     return Padding(
       padding: padding,
       child: LayoutBuilder(
@@ -56,7 +56,7 @@ class MatchResultRow extends StatelessWidget {
           GoRouter.of(context).push(AppRouters.matchPage, extra: matchEntity),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: context.w(8),
+          horizontal: context.w(12),
           vertical: context.rMin(12),
         ),
         child: Row(
@@ -66,10 +66,9 @@ class MatchResultRow extends StatelessWidget {
                 children: [
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => GoRouter.of(context).push(
-                      AppRouters.teamPage,
-                      extra: matchEntity.homeTeam,
-                    ),
+                    onTap: () => GoRouter.of(
+                      context,
+                    ).push(AppRouters.teamPage, extra: matchEntity.homeTeam),
                     child: TeamImage(
                       image: matchEntity.homeTeam.teamImage,
                       size: context.rMin(16),
@@ -102,10 +101,9 @@ class MatchResultRow extends StatelessWidget {
                   SizedBox(width: context.w(6)),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => GoRouter.of(context).push(
-                      AppRouters.teamPage,
-                      extra: matchEntity.awayTeam,
-                    ),
+                    onTap: () => GoRouter.of(
+                      context,
+                    ).push(AppRouters.teamPage, extra: matchEntity.awayTeam),
                     child: TeamImage(
                       image: matchEntity.awayTeam.teamImage,
                       size: context.rMin(16),

@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/theme/app_images.dart';
 
 class TeamImage extends StatelessWidget {
   const TeamImage({
@@ -15,6 +14,9 @@ class TeamImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (image.isEmpty) {
+      return SizedBox(height: size, width: size);
+    }
     final int decodeWidth =
         (size * MediaQuery.of(context).devicePixelRatio).ceil();
     return CachedNetworkImage(
@@ -24,8 +26,8 @@ class TeamImage extends StatelessWidget {
       memCacheWidth: decodeWidth,
       fit: BoxFit.contain,
       alignment: onLeft ? Alignment.centerLeft : Alignment.center,
-      progressIndicatorBuilder: (_, _, _) => Image.asset(AppImages.defaultTeam),
-      errorWidget: (_, _, _) => Image.asset(AppImages.defaultTeam),
+      progressIndicatorBuilder: (_, _, _) => SizedBox(height: size, width: size),
+      errorWidget: (_, _, _) => SizedBox(height: size, width: size),
     );
   }
 }

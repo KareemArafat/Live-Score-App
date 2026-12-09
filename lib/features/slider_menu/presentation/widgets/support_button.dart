@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 
 class SupportButton extends StatelessWidget {
   const SupportButton({
@@ -29,7 +29,7 @@ class SupportButton extends StatelessWidget {
           SizedBox(width: 10),
           Text(
             '$text Support',
-            style: AppStyles.body14(context).copyWith(fontWeight: FontWeight.bold),
+            style: context.regular14White.copyWith(fontWeight: FontWeight.bold),
           ),
         ],
       ),

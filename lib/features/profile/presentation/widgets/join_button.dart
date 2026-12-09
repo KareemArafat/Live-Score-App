@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
-import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/generated/app_styles.dart';
 import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/core/utils/shard_pref.dart';
 import 'package:live_score_app/core/widgets/custom_animated_button.dart';
@@ -29,7 +29,7 @@ class JoinButton extends StatelessWidget {
           if (state is ProfileLoading) return CustomLoadingWidget();
           return Center(
             child: CustomAnimatedButton(
-              widget: Text(t.joinNow, style: AppStyles.heading16(context)),
+              widget: Text(t.joinNow, style: context.medium16White),
               onTap: () => context.read<ProfileCubit>().createUser(),
             ),
           );
