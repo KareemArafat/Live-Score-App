@@ -13,6 +13,7 @@ class TeamNewsCubit extends Cubit<TeamNewsState> {
   void getTeamNews({required int teamId}) async {
     emit(TeamNewsInitial());
     final result = await getTeamNewsUseCase.execute(teamId: teamId);
+    if (isClosed) return;
 
     result.fold(
       (l) => emit(TeamNewsFailure(errMess: l.errorMessage)),

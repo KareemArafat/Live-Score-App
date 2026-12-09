@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
 
 class SquadEntity extends Equatable {
-  final SquadPlayerEntity coach;
+  final SquadPlayerEntity? coach;
   final List<SquadPlayerEntity> goalkeepers;
   final List<SquadPlayerEntity> defenders;
   final List<SquadPlayerEntity> midfielders;

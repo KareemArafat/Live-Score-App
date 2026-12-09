@@ -24,7 +24,7 @@ class Athlete extends SquadPlayerEntity {
     required this.imageVersion,
   }) : super(
          playerId: id ?? 0,
-         playerName: name ?? 'UnKnown Player',
+         playerName: name ?? '',
          playerPhoto: ApiConst.playerTeamImage(id ?? 0),
          playerNumber: jerseyNum ?? 0,
          countryId: nationalityId ?? 0,

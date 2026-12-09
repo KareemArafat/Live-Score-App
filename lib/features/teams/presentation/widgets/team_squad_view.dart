@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_entity.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
@@ -32,7 +33,11 @@ class _TeamSquadViewState extends State<TeamSquadView>
         if (state is TeamSquadSuccess) {
           SquadEntity squad = state.squad;
           return ListView(
-            padding: EdgeInsets.only(left: 12, right: 12, top: 12),
+            padding: EdgeInsets.only(
+              left: context.w(12),
+              right: context.w(12),
+              top: context.h(12),
+            ),
             children: [
               SquadPositionSection(sectionName: 'Coach', coach: squad.coach),
               SquadPositionSection(

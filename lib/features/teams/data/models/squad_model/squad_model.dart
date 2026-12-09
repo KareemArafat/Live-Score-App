@@ -20,12 +20,14 @@ class SquadModel extends Equatable {
   List<Object?> get props => [squads];
 
   SquadEntity toEntity() {
-    late SquadPlayerEntity coach;
+    SquadPlayerEntity? coach;
     List<SquadPlayerEntity> goalkeepers = [];
     List<SquadPlayerEntity> defenders = [];
     List<SquadPlayerEntity> midfielders = [];
     List<SquadPlayerEntity> attackers = [];
-    final players = squads[0].athletes;
+    final List<SquadPlayerEntity> players = squads.isEmpty
+        ? []
+        : squads[0].athletes;
     for (var player in players) {
       switch (player.positionId) {
         case 0:

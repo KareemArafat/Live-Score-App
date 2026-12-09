@@ -12,6 +12,7 @@ class TeamSquadCubit extends Cubit<TeamSquadState> {
   void getTeamSquad({required int teamId}) async {
     emit(TeamSquadLoading());
     var result = await getTeamSquadUseCase.execute(teamId: teamId);
+    if (isClosed) return;
 
     result.fold(
       (l) => emit(TeamSquadFailure(errorMess: l.errorMessage)),

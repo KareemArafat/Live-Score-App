@@ -13,8 +13,10 @@ class MatchResultRowState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final matchTimeFormat = DateTime.parse(matchEntity.date).toLocal();
-    final matchTime = DateFormat('h:mm a').format(matchTimeFormat);
+    final matchTimeFormat = DateTime.tryParse(matchEntity.date)?.toLocal();
+    final matchTime = matchTimeFormat == null
+        ? ''
+        : DateFormat('h:mm a').format(matchTimeFormat);
     final matchStatus = MatchStatus()
       ..getMatchStatus(matchEntity.status, matchEntity.minutes, matchTime);
 

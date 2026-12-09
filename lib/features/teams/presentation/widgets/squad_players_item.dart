@@ -17,17 +17,22 @@ class SquadPlayersItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+      contentPadding: EdgeInsets.symmetric(
+        vertical: context.h(4),
+        horizontal: context.w(8),
+      ),
       visualDensity: const VisualDensity(vertical: -4),
       dense: true,
-      leading: PlayerImage(image: player.playerPhoto, size: context.rMin(16)),
+      minLeadingWidth: context.rMin(30),
+      horizontalTitleGap: context.w(12),
+      leading: PlayerImage(image: player.playerPhoto, size: context.rMin(30)),
       title: Text(
         player.playerName,
         style: AppStyles.body12(context).copyWith(fontWeight: FontWeight.w500),
       ),
       subtitle: Row(
         children: [
-          CircularFlag(image: player.countryFlag, size: context.rMin(12)),
+          CircularFlag(image: player.countryFlag, size: context.rMin(6)),
           SizedBox(width: context.w(6)),
           Text(player.countryName, style: AppStyles.grayBody10(context)),
         ],

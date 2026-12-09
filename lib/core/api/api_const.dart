@@ -36,6 +36,8 @@ abstract class ApiConst {
       "$baseUrl/squads/?competitors=$teamId";
   static String teamMatchesEndPoint(int teamId) =>
       "$baseUrl/games/fixtures/?competitors=$teamId";
+  static String teamMoreMatchesEndPoint(int teamId, int afterGame) =>
+      "/web/games/?langId=1&timezoneId=-1&userCountryId=-1&competitors=$teamId&games=1&aftergame=$afterGame&direction=-1";
   static String teamStandingEndPoint(int teamId, int? leagueId) =>
       "$baseUrl/standings/?competitions=$leagueId&competitor=$teamId";
   static String teamNewsEndPoint(int teamId) =>

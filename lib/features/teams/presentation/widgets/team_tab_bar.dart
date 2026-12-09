@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_news_view.dart';
 import 'package:live_score_app/features/teams/presentation/widgets/team_standing_view.dart';
@@ -48,22 +49,24 @@ class _TeamTabBarState extends State<TeamTabBar>
           unselectedLabelStyle: AppStyles.body14(context),
           labelStyle: AppStyles.body14(context),
           tabAlignment: TabAlignment.center,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: EdgeInsets.symmetric(vertical: context.h(12)),
           isScrollable: true,
           controller: tabController,
           tabs: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Squad'),
-            ),
+            if (widget.teamEntity.squad)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: Text('Squad'),
+              ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               child: Text('Matches'),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text('Standing'),
-            ),
+            if (widget.teamEntity.standing)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: Text('Standing'),
+              ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               child: Text('News'),

@@ -22,16 +22,18 @@ class TeamPageTitle extends StatelessWidget {
       child: Row(
         children: [
           TeamImage(image: team.teamImage, size: context.rMin(60)),
+          SizedBox(width: context.w(12)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(team.teamName, style: AppStyles.heading18(context)),
-              Text(
-                team.isNational
-                    ? 'Rank ${team.nationalRank}'
-                    : team.countryName,
-                style: AppStyles.grayBody12(context),
-              ),
+              if (!team.isNational || team.nationalRank > 0)
+                Text(
+                  team.isNational
+                      ? 'Rank ${team.nationalRank}'
+                      : team.countryName,
+                  style: AppStyles.grayBody12(context),
+                ),
             ],
           ),
           Spacer(),

@@ -19,6 +19,8 @@ class SquadPositionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final squadPlayers = players ?? const <SquadPlayerEntity>[];
+    if (coach == null && squadPlayers.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(bottom: context.h(16)),
       child: CustomGradientBorder(
@@ -42,7 +44,7 @@ class SquadPositionSection extends StatelessWidget {
               coach != null
                   ? SquadPlayersItem(player: coach!, isCoach: true)
                   : Column(
-                      children: players!
+                      children: squadPlayers
                           .map((player) => SquadPlayersItem(player: player))
                           .toList(),
                     ),

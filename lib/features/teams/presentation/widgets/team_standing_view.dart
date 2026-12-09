@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/teams/presentation/manager/team_standing_cubit/team_standing_cubit.dart';
 import 'package:live_score_app/shard/widgets/table_details_bar.dart';
@@ -29,6 +31,14 @@ class _TeamStandingViewState extends State<TeamStandingView>
       builder: (context, state) {
         if (state is TeamTableRankSuccess) {
           final tableRows = state.table.rows;
+          if (tableRows.isEmpty) {
+            return Center(
+              child: Text(
+                'No Standing Available',
+                style: AppStyles.body14(context),
+              ),
+            );
+          }
           return ListView.builder(
             padding: EdgeInsets.only(top: 12),
             itemCount: tableRows.length + 1,
@@ -47,7 +57,12 @@ class _TeamStandingViewState extends State<TeamStandingView>
             },
           );
         } else if (state is TeamTableRankFailure) {
-          return Center(child: Text(state.errorMess));
+          return CustomErrorWidget(
+            errorMess: state.errorMess,
+            onPressed: () => context
+                .read<TeamStandingCubit>()
+                .getTeamStanding(teamId: widget.teamId),
+          );
         } else {
           return CustomLoadingWidget();
         }
