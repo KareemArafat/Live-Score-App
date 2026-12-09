@@ -28,6 +28,7 @@ class Athlete extends SquadPlayerEntity {
          playerPhoto: ApiConst.playerTeamImage(id ?? 0),
          playerNumber: jerseyNum ?? 0,
          countryId: nationalityId ?? 0,
+         nationalTeamId: nationalTeamId,
          countryName: getCountryName(nationalityId ?? 0),
          countryFlag: ApiConst.teamImage(nationalTeamId ?? 0),
          positionId: position?.id ?? 100,

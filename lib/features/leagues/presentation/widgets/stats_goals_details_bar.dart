@@ -16,6 +16,7 @@ class StatsGoalsDetailsBar extends StatelessWidget {
             child: Text('#', style: AppStyles.grayBody12(context)),
           ),
           SizedBox(width: context.w(6)),
+          SizedBox(width: context.w(50)),
           Text('Name', style: AppStyles.grayBody12(context)),
           Spacer(),
           SizedBox(

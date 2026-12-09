@@ -16,6 +16,8 @@ class AthletesStatRow extends LeaguePlayersStatsEntity {
     required this.stats,
     String? teamName,
     String? teamLogo,
+    String? teamFlag,
+    bool? teamIsNational,
   }) : super(
          playerId: playerStatsInfo?.id ?? 0,
          playerName: playerStatsInfo?.name ?? '',
@@ -23,6 +25,8 @@ class AthletesStatRow extends LeaguePlayersStatsEntity {
          teamId: playerStatsInfo?.competitorId ?? 0,
          teamName: teamName ?? '',
          teamLogo: teamLogo ?? '',
+         teamFlag: teamFlag ?? '',
+         teamIsNational: teamIsNational ?? false,
          goals: stats[0].value ?? '0',
          assists: stats[0].value ?? '0',
          penalties: stats.length > 1 ? stats[1].value : '#',
@@ -41,7 +45,12 @@ class AthletesStatRow extends LeaguePlayersStatsEntity {
     );
   }
 
-  AthletesStatRow copyWith({String? teamName, String? teamLogo}) {
+  AthletesStatRow copyWith({
+    String? teamName,
+    String? teamLogo,
+    String? teamFlag,
+    bool? teamIsNational,
+  }) {
     return AthletesStatRow(
       position: position,
       secondaryStatName: secondaryStatName,
@@ -49,6 +58,8 @@ class AthletesStatRow extends LeaguePlayersStatsEntity {
       stats: stats,
       teamName: teamName ?? this.teamName,
       teamLogo: teamLogo ?? this.teamLogo,
+      teamFlag: teamFlag ?? this.teamFlag,
+      teamIsNational: teamIsNational ?? this.teamIsNational,
     );
   }
 }

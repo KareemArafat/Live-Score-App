@@ -29,6 +29,7 @@ class MatchDetailsSectionState extends StatelessWidget {
         : DateFormat('h:mm a').format(matchTimeFormat.toLocal());
     final matchStatus = MatchStatus()
       ..getMatchStatus(status, minutes, matchTime);
+    final String day = _relativeDay(matchTimeFormat?.toLocal());
 
     return matchStatus.circleActive!
         ? Row(
@@ -67,6 +68,37 @@ class MatchDetailsSectionState extends StatelessWidget {
               ),
             ],
           )
-        : Text(matchStatus.text!, style: AppStyles.grayBody12(context));
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: context.rMin(35),
+                child: Center(
+                  child: Text(
+                    matchStatus.text!,
+                    style: AppStyles.grayBody12(context),
+                  ),
+                ),
+              ),
+              if (day.isNotEmpty) ...[
+                SizedBox(height: 5),
+                Text(day, style: AppStyles.grayBody12(context)),
+              ],
+            ],
+          );
+  }
+
+  String _relativeDay(DateTime? date) {
+    if (date == null) return '';
+    final DateTime now = DateTime.now();
+    final int difference = DateTime.utc(
+      date.year,
+      date.month,
+      date.day,
+    ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+    if (difference < 0) return '';
+    if (difference == 0) return 'Today';
+    if (difference == 1) return 'Tomorrow';
+    return '$difference days';
   }
 }

@@ -7,6 +7,7 @@ import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
 import 'package:live_score_app/shard/entities/matches_list_entity.dart';
 import 'package:live_score_app/shard/entities/table_entity.dart';
 import 'package:live_score_app/shard/entities/news_entity.dart';
+import 'package:live_score_app/shard/entities/team_entity.dart';
 
 class TeamRepoImpl extends TeamRepo {
   final TeamRemoteDataSource _teamRemoteDataSource;
@@ -86,6 +87,22 @@ class TeamRepoImpl extends TeamRepo {
       final newsModel = await _teamRemoteDataSource.getTeamNews(teamId: teamId);
 
       return right(newsModel.toEntityList());
+    } catch (e) {
+      if (e is DioException) return left(ServerFailure.fromDio(e));
+
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, TeamEntity>> getCompetitor({
+    required int teamId,
+  }) async {
+    try {
+      final teamEntity = await _teamRemoteDataSource.getCompetitor(
+        teamId: teamId,
+      );
+      return right(teamEntity);
     } catch (e) {
       if (e is DioException) return left(ServerFailure.fromDio(e));
 

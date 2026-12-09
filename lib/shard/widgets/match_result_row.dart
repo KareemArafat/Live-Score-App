@@ -11,6 +11,44 @@ class MatchResultRow extends StatelessWidget {
   const MatchResultRow({super.key, required this.matchEntity});
   final MatchEntity matchEntity;
 
+  double _textWidth(String text, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      maxLines: 1,
+      textDirection: TextDirection.ltr,
+    )..layout();
+    return painter.width;
+  }
+
+  Widget _teamName(
+    BuildContext context,
+    String name, {
+    required TextAlign textAlign,
+    required EdgeInsets padding,
+  }) {
+    final style = AppStyles.body10(context);
+    return Padding(
+      padding: padding,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          String value = name;
+          if (constraints.maxWidth.isFinite &&
+              _textWidth(name, style) > constraints.maxWidth) {
+            final parts = name.trim().split(RegExp(r'\s+'));
+            if (parts.length > 1) value = parts.last;
+          }
+          return Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: textAlign,
+            style: style,
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -23,29 +61,58 @@ class MatchResultRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            TeamImage(
-              image: matchEntity.homeTeam.teamImage,
-              size: context.rMin(16),
-            ),
-            SizedBox(width: context.w(6)),
             Expanded(
-              child: Text(
-                matchEntity.homeTeam.teamName,
-                style: AppStyles.body10(context),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => GoRouter.of(context).push(
+                      AppRouters.teamPage,
+                      extra: matchEntity.homeTeam,
+                    ),
+                    child: TeamImage(
+                      image: matchEntity.homeTeam.teamImage,
+                      size: context.rMin(16),
+                    ),
+                  ),
+                  SizedBox(width: context.w(6)),
+                  Expanded(
+                    child: _teamName(
+                      context,
+                      matchEntity.homeTeam.teamName,
+                      textAlign: TextAlign.left,
+                      padding: EdgeInsets.only(right: context.w(6)),
+                    ),
+                  ),
+                ],
               ),
             ),
             MatchResultRowState(matchEntity: matchEntity),
             Expanded(
-              child: Text(
-                textAlign: TextAlign.right,
-                matchEntity.awayTeam.teamName,
-                style: AppStyles.body10(context),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _teamName(
+                      context,
+                      matchEntity.awayTeam.teamName,
+                      textAlign: TextAlign.right,
+                      padding: EdgeInsets.only(left: context.w(6)),
+                    ),
+                  ),
+                  SizedBox(width: context.w(6)),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => GoRouter.of(context).push(
+                      AppRouters.teamPage,
+                      extra: matchEntity.awayTeam,
+                    ),
+                    child: TeamImage(
+                      image: matchEntity.awayTeam.teamImage,
+                      size: context.rMin(16),
+                    ),
+                  ),
+                ],
               ),
-            ),
-            SizedBox(width: context.w(6)),
-            TeamImage(
-              image: matchEntity.awayTeam.teamImage,
-              size: context.rMin(16),
             ),
           ],
         ),

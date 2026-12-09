@@ -6,6 +6,7 @@ class SquadPlayerEntity extends Equatable {
   final String playerPhoto;
   final int playerNumber;
   final int countryId;
+  final int? nationalTeamId;
   final String countryName;
   final String countryFlag;
   final int positionId;
@@ -17,6 +18,7 @@ class SquadPlayerEntity extends Equatable {
     required this.playerPhoto,
     required this.playerNumber,
     required this.countryId,
+    this.nationalTeamId,
     required this.countryName,
     required this.countryFlag,
     required this.positionId,
@@ -30,6 +32,7 @@ class SquadPlayerEntity extends Equatable {
     playerPhoto,
     playerNumber,
     countryId,
+    nationalTeamId,
     countryName,
     countryFlag,
     positionId,

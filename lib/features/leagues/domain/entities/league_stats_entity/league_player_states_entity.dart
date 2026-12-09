@@ -7,6 +7,8 @@ class LeaguePlayersStatsEntity extends Equatable {
   final int teamId;
   final String teamName;
   final String teamLogo;
+  final String teamFlag;
+  final bool teamIsNational;
   final String? goals;
   final String? assists;
   final String? penalties;
@@ -18,6 +20,8 @@ class LeaguePlayersStatsEntity extends Equatable {
     required this.teamId,
     required this.teamName,
     required this.teamLogo,
+    this.teamFlag = '',
+    this.teamIsNational = false,
     this.goals,
     this.assists,
     this.penalties,
@@ -31,6 +35,8 @@ class LeaguePlayersStatsEntity extends Equatable {
     teamId,
     teamName,
     teamLogo,
+    teamFlag,
+    teamIsNational,
     goals,
     assists,
     penalties,

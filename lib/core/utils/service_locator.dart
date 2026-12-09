@@ -46,6 +46,7 @@ import 'package:live_score_app/features/teams/domain/repos/team_repo.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_more_team_matches_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_matches_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_news_use_case.dart';
+import 'package:live_score_app/features/teams/domain/use_cases/get_team_competitor_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_squad_use_case.dart';
 import 'package:live_score_app/features/teams/domain/use_cases/get_team_standing_use_case.dart';
 
@@ -98,6 +99,7 @@ void setupGetIt() {
   getIt.registerLazySingleton(() => GetMoreTeamMatchesUseCase(getIt()));
   getIt.registerLazySingleton(() => GetTeamStandingUseCase(getIt()));
   getIt.registerLazySingleton(() => GetTeamNewsUseCase(getIt()));
+  getIt.registerLazySingleton(() => GetTeamCompetitorUseCase(getIt()));
 
   getIt.registerLazySingleton(() => GetPlayerProfileUseCase(getIt()));
   getIt.registerLazySingleton(() => GetPlayerGamesUseCase(getIt()));

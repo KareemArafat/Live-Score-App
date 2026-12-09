@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
+import 'package:live_score_app/core/utils/app_routers.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_details_section_state.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_tab_bar.dart';
@@ -38,21 +39,28 @@ class MatchDetailsSection extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: context.screenWidth / 3.5,
-                child: Column(
-                  children: [
-                    TeamImage(
-                      image: match.homeTeam.teamImage,
-                      size: context.rMin(35),
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      textAlign: TextAlign.center,
-                      match.homeTeam.teamName,
-                      style: AppStyles.body14(context),
-                    ),
-                  ],
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => GoRouter.of(context).push(
+                  AppRouters.teamPage,
+                  extra: match.homeTeam,
+                ),
+                child: SizedBox(
+                  width: context.screenWidth / 3.5,
+                  child: Column(
+                    children: [
+                      TeamImage(
+                        image: match.homeTeam.teamImage,
+                        size: context.rMin(35),
+                      ),
+                      SizedBox(height: 5),
+                      Text(
+                        textAlign: TextAlign.center,
+                        match.homeTeam.teamName,
+                        style: AppStyles.body14(context),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Spacer(),
@@ -84,21 +92,28 @@ class MatchDetailsSection extends StatelessWidget {
                 },
               ),
               Spacer(),
-              SizedBox(
-                width: context.screenWidth / 3.5,
-                child: Column(
-                  children: [
-                    TeamImage(
-                      image: match.awayTeam.teamImage,
-                      size: context.rMin(35),
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      textAlign: TextAlign.center,
-                      match.awayTeam.teamName,
-                      style: AppStyles.body14(context),
-                    ),
-                  ],
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => GoRouter.of(context).push(
+                  AppRouters.teamPage,
+                  extra: match.awayTeam,
+                ),
+                child: SizedBox(
+                  width: context.screenWidth / 3.5,
+                  child: Column(
+                    children: [
+                      TeamImage(
+                        image: match.awayTeam.teamImage,
+                        size: context.rMin(35),
+                      ),
+                      SizedBox(height: 5),
+                      Text(
+                        textAlign: TextAlign.center,
+                        match.awayTeam.teamName,
+                        style: AppStyles.body14(context),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

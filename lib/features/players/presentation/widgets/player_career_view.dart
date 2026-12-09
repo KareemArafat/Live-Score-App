@@ -7,7 +7,7 @@ import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/features/players/domain/entities/player_transfer_entity.dart';
 import 'package:live_score_app/features/players/presentation/manager/player_profile_cubit/player_profile_cubit.dart';
 import 'package:live_score_app/shard/entities/player_entity.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shard/widgets/team_identity.dart';
 
 class PlayerCareerView extends StatelessWidget {
   const PlayerCareerView({super.key, required this.player});
@@ -72,14 +72,10 @@ class PlayerCareerView extends StatelessWidget {
           SizedBox(height: context.h(10)),
           Row(
             children: [
-              TeamImage(image: transfer.clubImage, size: context.rMin(24)),
-              SizedBox(width: context.w(10)),
-              Expanded(
-                child: Text(
-                  transfer.clubName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppStyles.body12(context),
+              Flexible(
+                child: TeamIdentity(
+                  name: transfer.clubName,
+                  image: transfer.clubImage,
                 ),
               ),
             ],

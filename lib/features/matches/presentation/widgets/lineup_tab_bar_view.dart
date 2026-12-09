@@ -72,6 +72,7 @@ class _LineupTabBarViewState extends State<LineupTabBarView>
                 LineupCoach(
                   coachName: lineup.coach!.playerImage,
                   coachImage: lineup.coach!.playerName,
+                  coachId: lineup.coach!.playerId,
                 ),
               if (lineup.substitutions?.isNotEmpty ?? false) ...[
                 SizedBox(height: 8),

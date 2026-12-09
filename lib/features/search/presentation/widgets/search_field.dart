@@ -92,6 +92,13 @@ class _SearchFieldState extends State<SearchField> {
                   (player) => ItemView(
                     itemName: player.playerName,
                     itemImage: player.playerImage,
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouters.playerPage, extra: player);
+                      searchController.clear();
+                      searchFocusNode.unfocus();
+                    },
                   ),
                 ),
               ],

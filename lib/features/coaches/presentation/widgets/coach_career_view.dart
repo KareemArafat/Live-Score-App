@@ -3,7 +3,7 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_profile_entity.dart';
 import 'package:live_score_app/features/coaches/domain/entities/coach_transfer_entity.dart';
-import 'package:live_score_app/shard/widgets/team_image.dart';
+import 'package:live_score_app/shard/widgets/team_identity.dart';
 
 class CoachCareerView extends StatelessWidget {
   const CoachCareerView({super.key, required this.profile});
@@ -73,14 +73,10 @@ class CoachCareerView extends StatelessWidget {
           SizedBox(height: context.h(10)),
           Row(
             children: [
-              TeamImage(image: transfer.clubImage, size: context.rMin(24)),
-              SizedBox(width: context.w(10)),
-              Expanded(
-                child: Text(
-                  transfer.clubName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppStyles.body12(context),
+              Flexible(
+                child: TeamIdentity(
+                  name: transfer.clubName,
+                  image: transfer.clubImage,
                 ),
               ),
             ],

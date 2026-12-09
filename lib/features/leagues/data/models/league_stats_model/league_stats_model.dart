@@ -28,6 +28,8 @@ class LeagueStatsModel {
       return player.copyWith(
         teamName: team?.name ?? '',
         teamLogo: ApiConst.teamImage(team?.id ?? 0),
+        teamFlag: team?.countryImage ?? '',
+        teamIsNational: team?.isNational ?? false,
       );
     }).toList();
     final assistsList = playersStats!.athletesStats[2].rows.map((player) {
@@ -35,6 +37,8 @@ class LeagueStatsModel {
       return player.copyWith(
         teamName: team?.name ?? '',
         teamLogo: ApiConst.teamImage(team?.id ?? 0),
+        teamFlag: team?.countryImage ?? '',
+        teamIsNational: team?.isNational ?? false,
       );
     }).toList();
 

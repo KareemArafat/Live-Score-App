@@ -242,6 +242,29 @@ const Map<String, String> _positionCodes = <String, String>{
   'forward': 'FW',
 };
 
+TeamEntity teamEntityOf({
+  required int id,
+  required String name,
+  required String image,
+}) {
+  return TeamEntity(
+    teamId: id,
+    teamName: name,
+    teamImage: image,
+    isNational: false,
+    nationalRank: 0,
+    countryId: 0,
+    countryName: '',
+    countryImage: '',
+    leagueId: 0,
+    leagueName: '',
+    leagueImage: '',
+    squad: false,
+    standing: false,
+    transfers: false,
+  );
+}
+
 String getCountryCode(int id) {
   final Map countriesCodesMap = {
     for (var item in AppConst.countiesList) item['id']: item['isoCode'],
