@@ -7,6 +7,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/total_stats
 import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
+import 'package:live_score_app/core/theme/app_styles.dart';
 
 class MatchStatsView extends StatefulWidget {
   const MatchStatsView({super.key});
@@ -33,8 +34,21 @@ class _MatchStatsViewState extends State<MatchStatsView>
         builder: (context, state) {
           if (state is MatchStatsSuccess) {
             final MatchTotalStatsEntity matchStats = state.matchStats;
+            if (matchStats.homeStats.isEmpty || matchStats.awayStats.isEmpty) {
+              return Center(
+                child: Text(
+                  'Statistics are not available for this match',
+                  style: AppStyles.body14(context),
+                  textAlign: TextAlign.center,
+                ),
+              );
+            }
+            final int statsCount =
+                matchStats.homeStats.length < matchStats.awayStats.length
+                ? matchStats.homeStats.length
+                : matchStats.awayStats.length;
             return ListView.builder(
-              itemCount: matchStats.homeStats.length,
+              itemCount: statsCount,
               itemBuilder: (context, index) {
                 if (index == 0) {
                   return PossessionStat(

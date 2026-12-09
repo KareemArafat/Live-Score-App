@@ -2,16 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/events_view.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_tab_bar.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_stats_view.dart';
-import 'package:live_score_app/shard/entities/match_entity.dart';
-import 'package:provider/provider.dart';
 
 class MatchTabBarView extends StatelessWidget {
-  const MatchTabBarView({super.key, required this.tabController});
+  const MatchTabBarView({
+    super.key,
+    required this.tabController,
+    required this.showLineup,
+    required this.showStats,
+  });
   final TabController tabController;
+  final bool showLineup;
+  final bool showStats;
 
   @override
   Widget build(BuildContext context) {
-    final match = context.read<MatchEntity>();
     return Expanded(
       child: Container(
         color: Colors.white.withAlpha(15),
@@ -19,8 +23,8 @@ class MatchTabBarView extends StatelessWidget {
           controller: tabController,
           children: [
             EventsView(),
-            if (match.matchHasLineups) MatchLineupTabBar(),
-            if (match.matchHasStats) MatchStatsView(),
+            if (showLineup) MatchLineupTabBar(),
+            if (showStats) MatchStatsView(),
           ],
         ),
       ),

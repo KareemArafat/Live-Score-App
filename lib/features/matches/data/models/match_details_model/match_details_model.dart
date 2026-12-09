@@ -132,14 +132,14 @@ class MatchDetailsModel {
     }
 
     return MatchDetailsEntity(
-      matchId: id!,
-      leagueId: competitionId!,
+      matchId: id ?? 0,
+      leagueId: competitionId ?? 0,
       leagueName: competitionDisplayName ?? '',
-      leagueImage: ApiConst.leagueImage(competitionId!),
+      leagueImage: ApiConst.leagueImage(competitionId ?? 0),
       homeTeamGoals: homeCompetitor?.score?.toInt() ?? 0,
       awayTeamGoals: awayCompetitor?.score?.toInt() ?? 0,
       minutes: gameTime?.toInt() ?? 0,
-      matchStatus: statusText!,
+      matchStatus: statusText ?? '',
       events: eventsList,
       homeLineUp: hasLineups ?? false
           ? homeCompetitor?.toEntity(membersMap)
@@ -150,14 +150,27 @@ class MatchDetailsModel {
       hasLineups: hasLineups ?? false,
       hasStats: hasStats ?? false,
       hasStandings: hasStandings ?? false,
+      isAvailable: id != null,
       info: MatchInfoEntity(
-        startTime: startTime!,
-        leagueName: competitionDisplayName!,
-        leagueImage: ApiConst.leagueImage(competitionId!),
-        venueName: venue?.shortName,
+        startTime: startTime ?? '',
+        leagueName: competitionDisplayName ?? '',
+        leagueImage: ApiConst.leagueImage(competitionId ?? 0),
+        venueName: venueDisplayName(venue),
         venueCapacity: venue?.capacity,
-        officialName: officials[0].name,
+        officialName: officials.isEmpty ? null : officials[0].name,
       ),
     );
   }
+}
+
+String? venueDisplayName(Venue? venue) {
+  if (venue == null) return null;
+  final name = venue.name;
+  if (name != null && name.isNotEmpty) return name;
+  final slug = venue.shortName ?? '';
+  if (slug.isEmpty) return null;
+  return slug.replaceAll('-', ' ').replaceAllMapped(
+    RegExp(r'(^|\s|\()([a-z])'),
+    (match) => '${match[1]}${match[2]!.toUpperCase()}',
+  );
 }

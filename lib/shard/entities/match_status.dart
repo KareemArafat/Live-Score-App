@@ -30,7 +30,7 @@ class MatchStatus {
 
       case MatchStatusEnum.firstHalf:
       case MatchStatusEnum.secondHalf:
-        text = '$minutes\'';
+        text = minutes == null ? '' : '$minutes\'';
         circleActive = true;
         break;
 

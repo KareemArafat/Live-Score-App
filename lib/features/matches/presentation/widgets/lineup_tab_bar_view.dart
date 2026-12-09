@@ -56,12 +56,15 @@ class LineupTabBarView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 50),
-              LineupCoach(
-                coachName: lineup.coach.playerImage,
-                coachImage: lineup.coach.playerName,
-              ),
-              SizedBox(height: 8),
-              LineupBench(lineup: lineup, events: events),
+              if (lineup.coach != null)
+                LineupCoach(
+                  coachName: lineup.coach!.playerImage,
+                  coachImage: lineup.coach!.playerName,
+                ),
+              if (lineup.substitutions?.isNotEmpty ?? false) ...[
+                SizedBox(height: 8),
+                LineupBench(lineup: lineup, events: events),
+              ],
             ]),
           ),
         ),

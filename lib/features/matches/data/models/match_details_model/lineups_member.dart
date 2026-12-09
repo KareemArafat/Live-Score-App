@@ -76,10 +76,10 @@ class LineupsMember {
 
   LineupMemberEntity toEntity(Map<int, MemberEntity> members) {
     return LineupMemberEntity(
-      lineupPlayerId: id!,
-      lineupCountryId: nationalId!,
-      teamId: competitorId!,
-      playerId: members[id]!.playerId,
+      lineupPlayerId: id ?? 0,
+      lineupCountryId: nationalId ?? 0,
+      teamId: competitorId ?? 0,
+      playerId: members[id]?.playerId ?? 0,
       playerName: members[id]?.playerName ?? 'Un Known',
       playerShortName: members[id]?.playerShortName ?? 'Un Known',
       playerImage: members[id]?.playerImage ?? '',

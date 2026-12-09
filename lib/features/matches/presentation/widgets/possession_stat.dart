@@ -56,6 +56,6 @@ class PossessionStat extends StatelessWidget {
   }
 
   double parsePercentage(String percentage) {
-    return double.parse(percentage.replaceAll('%', '')) / 100;
+    return (double.tryParse(percentage.replaceAll('%', '')) ?? 0) / 100;
   }
 }

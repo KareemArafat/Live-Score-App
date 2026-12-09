@@ -18,6 +18,7 @@ class MatchDetailsEntity {
   final bool hasLineups;
   final bool hasStats;
   final bool hasStandings;
+  final bool isAvailable;
 
   MatchDetailsEntity({
     required this.matchId,
@@ -35,5 +36,6 @@ class MatchDetailsEntity {
     required this.hasLineups,
     required this.hasStats,
     required this.hasStandings,
+    required this.isAvailable,
   });
 }

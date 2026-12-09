@@ -21,12 +21,12 @@ class Member extends MemberEntity {
     required this.nameForUrl,
     required this.imageVersion,
   }) : super(
-         memberId: id!,
-         teamId: competitorId!,
-         playerId: athleteId!,
-         playerName: name!,
-         playerShortName: shortName ?? name,
-         playerImage: ApiConst.playerTeamImage(athleteId),
+         memberId: id ?? 0,
+         teamId: competitorId ?? 0,
+         playerId: athleteId ?? 0,
+         playerName: name ?? '',
+         playerShortName: shortName ?? name ?? '',
+         playerImage: ApiConst.playerTeamImage(athleteId ?? 0),
          number: jerseyNumber,
        );
 

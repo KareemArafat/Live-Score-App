@@ -4,21 +4,31 @@ import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.da
 import 'package:live_score_app/core/theme/app_colors.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_gradient_border.dart';
-import 'package:live_score_app/features/matches/domain/entities/match_details_entity/match_details_entity.dart';
 import 'package:live_score_app/shard/entities/match_status.dart';
 
 class MatchDetailsSectionState extends StatelessWidget {
-  const MatchDetailsSectionState({super.key, required this.matchEntity});
-  final MatchDetailsEntity matchEntity;
+  const MatchDetailsSectionState({
+    super.key,
+    required this.startTime,
+    required this.status,
+    required this.minutes,
+    required this.homeTeamGoals,
+    required this.awayTeamGoals,
+  });
+  final String startTime;
+  final String status;
+  final int? minutes;
+  final int homeTeamGoals;
+  final int awayTeamGoals;
 
   @override
   Widget build(BuildContext context) {
-    final matchTimeFormat = DateTime.parse(
-      matchEntity.info.startTime,
-    ).toLocal();
-    final matchTime = DateFormat('h:mm a').format(matchTimeFormat);
+    final matchTimeFormat = DateTime.tryParse(startTime);
+    final matchTime = matchTimeFormat == null
+        ? ''
+        : DateFormat('h:mm a').format(matchTimeFormat.toLocal());
     final matchStatus = MatchStatus()
-      ..getMatchStatus(matchEntity.matchStatus, matchEntity.minutes, matchTime);
+      ..getMatchStatus(status, minutes, matchTime);
 
     return matchStatus.circleActive!
         ? Row(
@@ -27,7 +37,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 width: context.w(40),
                 child: Text(
                   textAlign: TextAlign.center,
-                  matchEntity.homeTeamGoals.toString(),
+                  homeTeamGoals.toString(),
                   style: AppStyles.body14(
                     context,
                   ).copyWith(fontWeight: FontWeight.w500),
@@ -41,7 +51,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 child: Center(
                   child: Text(
                     matchStatus.text!,
-                    style: AppStyles.body10(context),
+                    style: AppStyles.body12(context),
                   ),
                 ),
               ),
@@ -49,7 +59,7 @@ class MatchDetailsSectionState extends StatelessWidget {
                 width: context.w(40),
                 child: Text(
                   textAlign: TextAlign.center,
-                  matchEntity.awayTeamGoals.toString(),
+                  awayTeamGoals.toString(),
                   style: AppStyles.body14(
                     context,
                   ).copyWith(fontWeight: FontWeight.w500),

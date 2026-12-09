@@ -29,12 +29,18 @@ class MatchTotalStatsModel {
   MatchTotalStatsEntity toEntity() {
     final List<MatchStatEntity> homeStats = [];
     final List<MatchStatEntity> awayStats = [];
+    if (competitors.length < 2) {
+      return MatchTotalStatsEntity(homeStats: homeStats, awayStats: awayStats);
+    }
+    final homeId = competitors[0].id;
+    final awayId = competitors[1].id;
     for (var item in statistics) {
-      if (item.competitorId == competitors[0].id &&
-          AppConst.matchStatsIdsList.contains(item.id)) {
+      if (!AppConst.matchStatsIdsList.contains(item.id)) {
+        continue;
+      }
+      if (item.competitorId == homeId) {
         homeStats.add(item);
-      } else if (item.competitorId == competitors[1].id &&
-          AppConst.matchStatsIdsList.contains(item.id)) {
+      } else if (item.competitorId == awayId) {
         awayStats.add(item);
       }
     }

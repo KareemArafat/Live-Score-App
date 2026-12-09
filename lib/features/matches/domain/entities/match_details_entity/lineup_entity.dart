@@ -5,8 +5,8 @@ class LineupEntity {
   final String teamName;
   final String lineupStatus;
   final String lineupFormation;
-  final LineupMemberEntity coach;
-  final LineupMemberEntity goalKeeper;
+  final LineupMemberEntity? coach;
+  final LineupMemberEntity? goalKeeper;
   final List<LineupMemberEntity> line2;
   final List<LineupMemberEntity> line3;
   final List<LineupMemberEntity> line4;

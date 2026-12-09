@@ -64,14 +64,30 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
               controller: _tabController,
               physics: NeverScrollableScrollPhysics(),
               children: [
-                LineupTabBarView(
-                  lineup: state.matchDetails.homeLineUp!,
-                  events: state.matchDetails.events,
-                ),
-                LineupTabBarView(
-                  lineup: state.matchDetails.awayLineUp!,
-                  events: state.matchDetails.events,
-                ),
+                if (state.matchDetails.homeLineUp == null)
+                  Center(
+                    child: Text(
+                      'Lineup is not available',
+                      style: AppStyles.body12(context),
+                    ),
+                  )
+                else
+                  LineupTabBarView(
+                    lineup: state.matchDetails.homeLineUp!,
+                    events: state.matchDetails.events,
+                  ),
+                if (state.matchDetails.awayLineUp == null)
+                  Center(
+                    child: Text(
+                      'Lineup is not available',
+                      style: AppStyles.body12(context),
+                    ),
+                  )
+                else
+                  LineupTabBarView(
+                    lineup: state.matchDetails.awayLineUp!,
+                    events: state.matchDetails.events,
+                  ),
               ],
             );
           } else if (state is MatchDetailsFailure) {

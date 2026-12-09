@@ -10,8 +10,15 @@ import 'package:live_score_app/shard/entities/match_entity.dart';
 import 'package:live_score_app/shard/widgets/team_image.dart';
 
 class MatchDetailsSection extends StatelessWidget {
-  const MatchDetailsSection({super.key, required this.tabController});
+  const MatchDetailsSection({
+    super.key,
+    required this.tabController,
+    required this.showLineup,
+    required this.showStats,
+  });
   final TabController tabController;
+  final bool showLineup;
+  final bool showStats;
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +59,22 @@ class MatchDetailsSection extends StatelessWidget {
               BlocBuilder<MatchDetailsCubit, MatchDetailsState>(
                 builder: (context, state) {
                   if (state is MatchDetailsSuccess) {
+                    final details = state.matchDetails;
+                    if (details.isAvailable) {
+                      return MatchDetailsSectionState(
+                        startTime: details.info.startTime,
+                        status: details.matchStatus,
+                        minutes: details.minutes,
+                        homeTeamGoals: details.homeTeamGoals,
+                        awayTeamGoals: details.awayTeamGoals,
+                      );
+                    }
                     return MatchDetailsSectionState(
-                      matchEntity: state.matchDetails,
+                      startTime: match.date,
+                      status: match.status,
+                      minutes: match.minutes,
+                      homeTeamGoals: match.homeTeamGoals,
+                      awayTeamGoals: match.awayTeamGoals,
                     );
                   }
                   return Padding(
@@ -83,7 +104,11 @@ class MatchDetailsSection extends StatelessWidget {
             ],
           ),
         ),
-        MatchTabBar(tabController: tabController),
+        MatchTabBar(
+          tabController: tabController,
+          showLineup: showLineup,
+          showStats: showStats,
+        ),
       ],
     );
   }

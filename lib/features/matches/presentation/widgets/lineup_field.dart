@@ -56,7 +56,8 @@ class LineupField extends StatelessWidget {
                 .map((player) => LineupPlayer(player: player, events: events))
                 .toList(),
           ),
-          LineupPlayer(player: lineup.goalKeeper, events: events),
+          if (lineup.goalKeeper != null)
+            LineupPlayer(player: lineup.goalKeeper!, events: events),
         ],
       ),
     );

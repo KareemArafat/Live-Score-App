@@ -49,7 +49,7 @@ class EventsItem extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(eventEntity.playerName, style: AppStyles.body12(context)),
+            Text(_playerName(context), style: AppStyles.body12(context)),
             if (_eventSubTitle() != null)
               Text(_eventSubTitle()!, style: AppStyles.grayBody10(context)),
           ],
@@ -70,13 +70,21 @@ class EventsItem extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(eventEntity.playerName, style: AppStyles.body12(context)),
+            Text(_playerName(context), style: AppStyles.body12(context)),
             if (_eventSubTitle() != null)
               Text(_eventSubTitle()!, style: AppStyles.grayBody10(context)),
           ],
         ),
       ],
     );
+  }
+
+  String _playerName(BuildContext context) {
+    if (eventEntity.playerName.isNotEmpty) return eventEntity.playerName;
+    final match = context.read<MatchEntity>();
+    return match.homeTeam.teamId == eventEntity.teamId
+        ? match.homeTeam.teamName
+        : match.awayTeam.teamName;
   }
 
   String _eventImage() {

@@ -29,7 +29,7 @@ class LineupBench extends StatelessWidget {
           SizedBox(height: context.h(10)),
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: lineup.substitutions!
+            children: (lineup.substitutions ?? [])
                 .map(
                   (player) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),

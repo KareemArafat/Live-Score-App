@@ -20,6 +20,7 @@ class MatchDetailsRepoImpl extends MatchDetailsRepo {
       );
       return right(matchDetails.toEntity());
     } catch (e) {
+      if (e is Failure) return left(e);
       if (e is DioException) return left(ServerFailure.fromDio(e));
       return left(ServerFailure(e.toString()));
     }
@@ -35,6 +36,7 @@ class MatchDetailsRepoImpl extends MatchDetailsRepo {
       );
       return right(matchStats.toEntity());
     } catch (e) {
+      if (e is Failure) return left(e);
       if (e is DioException) return left(ServerFailure.fromDio(e));
       return left(ServerFailure(e.toString()));
     }

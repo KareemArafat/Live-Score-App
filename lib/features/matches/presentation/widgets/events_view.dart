@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/features/matches/presentation/manager/match_details_cubit/match_details_cubit.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
+import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/events_list.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/match_info.dart';
 
@@ -23,6 +24,15 @@ class _EventsViewState extends State<EventsView>
       child: BlocBuilder<MatchDetailsCubit, MatchDetailsState>(
         builder: (context, state) {
           if (state is MatchDetailsSuccess) {
+            if (!state.matchDetails.isAvailable) {
+              return Center(
+                child: Text(
+                  'Match details are not available',
+                  textAlign: TextAlign.center,
+                  style: AppStyles.body14(context),
+                ),
+              );
+            }
             final events = state.matchDetails.events;
             return CustomScrollView(
               slivers: [

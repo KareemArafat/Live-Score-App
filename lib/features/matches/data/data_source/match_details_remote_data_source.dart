@@ -15,13 +15,23 @@ class MatchDetailsRemoteDataSourceImpl extends MatchDetailsRemoteDataSource {
 
   @override
   Future<MatchDetailsModel> getMatchDetails({required int matchId}) async {
-    var response = await _apiServices.get(
-      endPoint: ApiConst.matchDetailsEndPoint(matchId),
-    );
-    MatchDetailsModel matchDetails = MatchDetailsModel.fromJson(
-      response['game'],
-    );
-    return matchDetails;
+    for (int attempt = 0; attempt < 3; attempt++) {
+      var response = await _apiServices.get(
+        endPoint: ApiConst.matchDetailsEndPoint(matchId),
+      );
+      final game = response['game'] as Map<String, dynamic>?;
+      if (game != null) {
+        try {
+          return MatchDetailsModel.fromJson(game);
+        } catch (_) {
+          if (attempt == 2) rethrow;
+        }
+      }
+      if (attempt < 2) {
+        await Future.delayed(const Duration(milliseconds: 400));
+      }
+    }
+    return MatchDetailsModel.fromJson(const <String, dynamic>{});
   }
 
   @override

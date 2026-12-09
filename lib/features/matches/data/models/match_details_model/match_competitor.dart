@@ -63,7 +63,7 @@ class MatchCompetitor {
     );
   }
 
-  LineupEntity toEntity(Map<int, MemberEntity> members) {
+  LineupEntity? toEntity(Map<int, MemberEntity> members) {
     LineupMemberEntity? coach;
     LineupMemberEntity? goalKeeper;
     final List<LineupMemberEntity> line2 = [];
@@ -72,13 +72,24 @@ class MatchCompetitor {
     final List<LineupMemberEntity> line5 = [];
     final List<LineupMemberEntity> substitutions = [];
 
-    for (var item in lineups!.members) {
+    final lineup = lineups;
+    if (lineup == null) return null;
+
+    final hasFieldLines = lineup.members.any(
+      (item) =>
+          item.statusText == 'Starting' && (item.yardFormation?.line ?? 0) > 1,
+    );
+
+    for (var item in lineup.members) {
       if (item.statusText == 'Substitute') {
         substitutions.add(item.toEntity(members));
       } else if (item.statusText == 'Management') {
         coach = item.toEntity(members);
       } else if (item.statusText == 'Starting') {
-        switch (item.yardFormation!.line) {
+        final int line = hasFieldLines
+            ? (item.yardFormation?.line ?? 0)
+            : (item.position?.id ?? 0);
+        switch (line) {
           case 1:
             goalKeeper = item.toEntity(members);
             break;
@@ -92,7 +103,11 @@ class MatchCompetitor {
             line4.add(item.toEntity(members));
             break;
           default:
-            line5.add(item.toEntity(members));
+            if (hasFieldLines) {
+              line5.add(item.toEntity(members));
+            } else {
+              line3.add(item.toEntity(members));
+            }
             break;
         }
       }
@@ -103,8 +118,8 @@ class MatchCompetitor {
       teamName: name ?? '',
       lineupStatus: lineups?.status ?? '',
       lineupFormation: lineups?.formation ?? '',
-      coach: coach!,
-      goalKeeper: goalKeeper!,
+      coach: coach,
+      goalKeeper: goalKeeper,
       line2: line2,
       line3: line3,
       line4: line4,
