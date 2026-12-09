@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
+import 'package:live_score_app/core/utils/app_routers.dart';
+import 'package:live_score_app/features/coaches/domain/entities/coach_entity.dart';
+import 'package:live_score_app/shard/entities/player_entity.dart';
 import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/features/teams/domain/entities/squad_player_entity.dart';
 import 'package:live_score_app/shard/widgets/circular_flag.dart';
@@ -17,6 +21,20 @@ class SquadPlayersItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: () => GoRouter.of(context).push(
+        isCoach ? AppRouters.coachPage : AppRouters.playerPage,
+        extra: isCoach
+            ? CoachEntity(
+                coachId: player.playerId,
+                coachName: player.playerName,
+                coachImage: player.playerPhoto,
+              )
+            : PlayerEntity(
+                playerId: player.playerId,
+                playerName: player.playerName,
+                playerImage: player.playerPhoto,
+              ),
+      ),
       contentPadding: EdgeInsets.symmetric(
         vertical: context.h(4),
         horizontal: context.w(8),

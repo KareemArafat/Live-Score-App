@@ -23,6 +23,15 @@ import 'package:live_score_app/features/matches/data/repos/match_details_repo_im
 import 'package:live_score_app/features/matches/domain/repos/match_details_repo.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_details_use_case.dart';
 import 'package:live_score_app/features/matches/domain/use_cases/get_match_stats_use_case.dart';
+import 'package:live_score_app/features/coaches/data/data_sources/coach_remote_data_source.dart';
+import 'package:live_score_app/features/coaches/data/repos/coach_repo_impl.dart';
+import 'package:live_score_app/features/coaches/domain/repos/coach_repo.dart';
+import 'package:live_score_app/features/coaches/domain/use_cases/get_coach_profile_use_case.dart';
+import 'package:live_score_app/features/players/data/data_sources/player_remote_data_source.dart';
+import 'package:live_score_app/features/players/data/repos/player_repo_impl.dart';
+import 'package:live_score_app/features/players/domain/repos/player_repo.dart';
+import 'package:live_score_app/features/players/domain/use_cases/get_player_games_use_case.dart';
+import 'package:live_score_app/features/players/domain/use_cases/get_player_profile_use_case.dart';
 import 'package:live_score_app/features/profile/data/data source/profile_local_data_source.dart';
 import 'package:live_score_app/features/profile/data/repos/profile_repo_imp.dart';
 import 'package:live_score_app/features/profile/domain/repos/profile_repo.dart';
@@ -59,6 +68,12 @@ void setupGetIt() {
   getIt.registerLazySingleton<MatchDetailsRepo>(
     () => MatchDetailsRepoImpl(MatchDetailsRemoteDataSourceImpl(getIt())),
   );
+  getIt.registerLazySingleton<PlayerRepo>(
+    () => PlayerRepoImpl(PlayerRemoteDataSourceImpl(getIt())),
+  );
+  getIt.registerLazySingleton<CoachRepo>(
+    () => CoachRepoImpl(CoachRemoteDataSourceImpl(getIt())),
+  );
   getIt.registerLazySingleton<FavTeamsRepo>(
     () => FavTeamsRepoImpl(FavTeamsLocalDataSourceImpl()),
   );
@@ -83,6 +98,10 @@ void setupGetIt() {
   getIt.registerLazySingleton(() => GetMoreTeamMatchesUseCase(getIt()));
   getIt.registerLazySingleton(() => GetTeamStandingUseCase(getIt()));
   getIt.registerLazySingleton(() => GetTeamNewsUseCase(getIt()));
+
+  getIt.registerLazySingleton(() => GetPlayerProfileUseCase(getIt()));
+  getIt.registerLazySingleton(() => GetPlayerGamesUseCase(getIt()));
+  getIt.registerLazySingleton(() => GetCoachProfileUseCase(getIt()));
 
   /// 🔹 Matches UseCases
   getIt.registerLazySingleton(() => GetMatchDetailsUseCase(getIt()));

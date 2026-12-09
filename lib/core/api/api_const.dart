@@ -43,6 +43,13 @@ abstract class ApiConst {
   static String teamNewsEndPoint(int teamId) =>
       "$baseUrl/news/?competitors=$teamId&isPreview=false";
 
+  static String playerProfileEndPoint(int playerId) =>
+      "$baseUrl/athletes/?appTypeId=5&langId=1&timezoneName=Africa%2FCairo&userCountryId=131&athletes=$playerId&fullDetails=true";
+  static String playerGamesEndPoint(int playerId) =>
+      "$baseUrl/athletes/games/?appTypeId=5&langId=1&timezoneName=Africa%2FCairo&userCountryId=131&athleteId=$playerId";
+  static String competitorsEndPoint(String ids) =>
+      "$baseUrl/competitors/?competitors=$ids";
+
   // matches feature
   static String matchDetailsEndPoint(int matchId) =>
       "$baseUrl/game/?timezoneName=Africa/Cairo&userCountryId=131&gameId=$matchId";
