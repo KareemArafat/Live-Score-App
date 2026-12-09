@@ -7,7 +7,7 @@ import 'package:live_score_app/features/matches/presentation/widgets/lineup_benc
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_coach.dart';
 import 'package:live_score_app/features/matches/presentation/widgets/lineup_field.dart';
 
-class LineupTabBarView extends StatelessWidget {
+class LineupTabBarView extends StatefulWidget {
   const LineupTabBarView({
     super.key,
     required this.lineup,
@@ -17,7 +17,19 @@ class LineupTabBarView extends StatelessWidget {
   final List<EventEntity> events;
 
   @override
+  State<LineupTabBarView> createState() => _LineupTabBarViewState();
+}
+
+class _LineupTabBarViewState extends State<LineupTabBarView>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
+    final lineup = widget.lineup;
+    final events = widget.events;
     return CustomScrollView(
       slivers: [
         SliverPadding(

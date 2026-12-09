@@ -61,10 +61,29 @@ class LineupPlayer extends StatelessWidget {
     final size = photoSize ?? context.rMin(40);
     final limit = maxWidth;
     final nameWidth = limit == null || limit > size * 1.8 ? size * 1.8 : limit;
-    final goals = getPlayerGoals();
+    int goals = 0;
+    bool hasYellowCard = false;
+    bool hasRedCard = false;
+    bool hasSubstitution = false;
+    int substitutionTime = 0;
+    bool substitutionTimeSet = false;
+    for (var event in events) {
+      if (event.eventName == 'Goal' && isPlayerEvent(event)) goals++;
+      if (player.playerId != event.playerId &&
+          player.playerId != event.extraPlayerId) {
+        continue;
+      }
+      if (event.eventName == 'Yellow Card') hasYellowCard = true;
+      if (event.eventName == 'Red Card') hasRedCard = true;
+      if (event.eventName == 'Substitution') {
+        hasSubstitution = true;
+        if (!substitutionTimeSet) {
+          substitutionTime = event.time;
+          substitutionTimeSet = true;
+        }
+      }
+    }
     final assists = player.getStat('Assists');
-    final hasSubstitution = getPlayerStat('Substitution');
-    final substitutionTime = getPlayerEventTime('Substitution');
 
     return Column(
       children: [
@@ -77,14 +96,14 @@ class LineupPlayer extends StatelessWidget {
               child: PlayerImage(image: player.playerImage, size: size),
             ),
 
-            if (getPlayerStat('Yellow Card'))
+            if (hasYellowCard)
               Positioned(
                 left: -size * 0.1,
                 top: size * 0.36,
                 child: Image.asset(AppImages.yellowCard, height: size * 0.23),
               ),
 
-            if (getPlayerStat('Red Card'))
+            if (hasRedCard)
               Positioned(
                 left: -size * 0.1,
                 top: size * 0.6,

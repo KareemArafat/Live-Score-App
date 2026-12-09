@@ -15,10 +15,13 @@ class TeamImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int decodeWidth =
+        (size * MediaQuery.of(context).devicePixelRatio).ceil();
     return CachedNetworkImage(
       height: size,
       width: size,
       imageUrl: image,
+      memCacheWidth: decodeWidth,
       fit: BoxFit.contain,
       alignment: onLeft ? Alignment.centerLeft : Alignment.center,
       progressIndicatorBuilder: (_, _, _) => Image.asset(AppImages.defaultTeam),

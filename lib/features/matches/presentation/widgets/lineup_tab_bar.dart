@@ -17,7 +17,7 @@ class MatchLineupTabBar extends StatefulWidget {
 }
 
 class _MatchLineupTabBarState extends State<MatchLineupTabBar>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late TabController _tabController;
   int index = 0;
 
@@ -34,7 +34,11 @@ class _MatchLineupTabBarState extends State<MatchLineupTabBar>
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     return NestedScrollView(
       headerSliverBuilder: (context, innerBoxIsScrolled) => [
         SliverToBoxAdapter(

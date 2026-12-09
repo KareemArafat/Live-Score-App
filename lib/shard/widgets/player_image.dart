@@ -9,6 +9,8 @@ class PlayerImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int decodeWidth =
+        (size * MediaQuery.of(context).devicePixelRatio).ceil();
     return Container(
       height: size,
       decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white),
@@ -17,6 +19,7 @@ class PlayerImage extends StatelessWidget {
         offset: Offset(0, size * 0.1),
         child: CachedNetworkImage(
           imageUrl: image,
+          memCacheWidth: decodeWidth,
           progressIndicatorBuilder: (context, url, progress) =>
               Image.asset(AppImages.defaultPlayer),
           errorWidget: (context, url, error) =>
