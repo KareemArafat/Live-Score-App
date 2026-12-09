@@ -13,6 +13,7 @@ class AllLeaguesCubit extends Cubit<AllLeaguesState> {
   Future<void> getAllLeagues() async {
     emit(AllLeaguesLoading());
     var result = await getLeaguesListUseCase.execute();
+    if (isClosed) return;
     result.fold(
       (l) => emit(AllLeaguesFailure(errorMess: l.errorMessage)),
       (r) => emit(AllLeaguesSuccess(leaguesList: r)),

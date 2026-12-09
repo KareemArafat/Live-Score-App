@@ -26,6 +26,7 @@ class LeaguesRemoteDataSourceImpl extends LeaguesRemoteDataSource {
     );
     final List<LeagueModel> leagues = [];
     for (var item in response['competitions']) {
+      if (item['id'] == null || item['name'] == null) continue;
       leagues.add(LeagueModel.fromJson(item));
     }
     return leagues;

@@ -21,7 +21,7 @@ void main() async {
   final isSeen = await ShardPref.getOnBoarding();
   runApp(
     DevicePreview(
-      enabled: !kReleaseMode,
+      enabled: kReleaseMode,
       builder: (context) => LiveScoreApp(isSeen: isSeen),
     ),
   );

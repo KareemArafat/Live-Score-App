@@ -9,8 +9,10 @@ class LeagueTableCubit extends Cubit<LeagueTableState> {
   LeagueTableCubit(this.getLeagueTableUseCase) : super(TableInitial());
 
   final GetLeagueTableUseCase getLeagueTableUseCase;
+  int? season;
 
   void getLeagueTable({required int leagueId, required int? season}) async {
+    this.season = season;
     emit(TableLoading());
 
     var result = await getLeagueTableUseCase.execute(
@@ -18,9 +20,14 @@ class LeagueTableCubit extends Cubit<LeagueTableState> {
       season: season,
     );
 
+    if (isClosed) return;
+
     result.fold(
       (l) => emit(TableFailure(errorMess: l.errorMessage)),
-      (r) => emit(TableSuccess(table: r)),
+      (r) {
+        this.season = r.currentSeason;
+        emit(TableSuccess(table: r));
+      },
     );
   }
 }

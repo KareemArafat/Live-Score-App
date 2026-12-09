@@ -18,12 +18,16 @@ class PlayersStats extends Equatable {
       athletesStats: json["athletesStats"] == null
           ? []
           : List<AthletesStat>.from(
-              json["athletesStats"]!.map((x) => AthletesStat.fromJson(x)),
+              json["athletesStats"]!["tables"].map(
+                (x) => AthletesStat.fromJson(x),
+              ),
             ),
       competitorsStats: json["competitorsStats"] == null
           ? []
           : List<CompetitorsStat>.from(
-              json["competitorsStats"]!.map((x) => CompetitorsStat.fromJson(x)),
+              json["competitorsStats"]!["tables"].map(
+                (x) => CompetitorsStat.fromJson(x),
+              ),
             ),
       athletesInfoText: json["athletesInfoText"],
     );

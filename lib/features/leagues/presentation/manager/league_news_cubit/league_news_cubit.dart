@@ -13,6 +13,7 @@ class LeagueNewsCubit extends Cubit<LeagueNewsState> {
   Future<void> getLeagueNews({required int leagueId}) async {
     emit(NewsLoading());
     var result = await _getLeagueNewsUseCase.execute(leagueId: leagueId);
+    if (isClosed) return;
     result.fold(
       (l) => emit(NewsFailure(errMess: l.errorMessage)),
       (r) => emit(NewsSuccess(newsList: r)),

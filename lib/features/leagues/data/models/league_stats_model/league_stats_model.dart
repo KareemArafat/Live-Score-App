@@ -26,15 +26,15 @@ class LeagueStatsModel {
     final goalsList = playersStats!.athletesStats[0].rows.map((player) {
       final team = teamsMap[player.teamId];
       return player.copyWith(
-        teamName: team!.name ?? '',
-        teamLogo: ApiConst.teamImage(team.id!),
+        teamName: team?.name ?? '',
+        teamLogo: ApiConst.teamImage(team?.id ?? 0),
       );
     }).toList();
     final assistsList = playersStats!.athletesStats[2].rows.map((player) {
       final team = teamsMap[player.teamId];
       return player.copyWith(
-        teamName: team!.name ?? '',
-        teamLogo: ApiConst.teamImage(team.id!),
+        teamName: team?.name ?? '',
+        teamLogo: ApiConst.teamImage(team?.id ?? 0),
       );
     }).toList();
 

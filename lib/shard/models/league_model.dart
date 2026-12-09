@@ -50,16 +50,16 @@ class LeagueModel extends LeagueEntity {
     this.hasHistory,
     this.isActive,
   }) : super(
-         leagueId: id!,
-         leagueName: name!,
-         leagueImage: ApiConst.leagueImage(id),
-         countryId: competitionCountryId!,
-         countryName: getCountryName(competitionCountryId),
-         countryImage: getCountryImage(competitionCountryId),
+         leagueId: id ?? 0,
+         leagueName: name ?? '',
+         leagueImage: ApiConst.leagueImage(id ?? 0),
+         countryId: competitionCountryId ?? 0,
+         countryName: getCountryName(competitionCountryId ?? 0),
+         countryImage: getCountryImage(competitionCountryId ?? 0),
          standings: hasStandings ?? false,
          stats: hasStats ?? false,
          seasonNum: currentSeasonNum ?? 0,
-         isNational: competitorsType != 1,
+         isNational: competitorsType != null && competitorsType != 1,
        );
 
   factory LeagueModel.fromJson(Map<String, dynamic> json) => LeagueModel(

@@ -22,6 +22,7 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
   Future<void> getLeagueMatches({required int leagueId}) async {
     emit(MatchesLoading());
     final result = await _getLeagueMatchesUseCase.execute(leagueId: leagueId);
+    if (isClosed) return;
     result.fold((l) => emit(MatchesFailure(errorMess: l.errorMessage)), (r) {
       pages.clear();
       endNext = endPrevious = false;
@@ -48,18 +49,19 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
     if (index > 0) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[--index]));
     }
-    final result = await _getMoreLeagueMatchesUseCase.execute(
-      pageUrl: pages[index].previousPage!,
-    );
+    final pageUrl = pages[index].previousPage;
+    if (pageUrl == null) {
+      endPrevious = true;
+      return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
+    }
+    final result = await _getMoreLeagueMatchesUseCase.execute(pageUrl: pageUrl);
+    if (isClosed) return;
     result.fold(
       (l) => emit(PreviousMatchesFailure(errorMess: l.errorMessage)),
       (r) {
-        if (r.previousPage == null) {
-          endPrevious = true;
-          return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
-        }
         pages.insert(0, r);
         index = 0;
+        if (r.previousPage == null) endPrevious = true;
         emit(MatchesSuccess(leagueMatchesEntity: r));
       },
     );
@@ -81,18 +83,19 @@ class LeagueMatchesCubit extends Cubit<LeagueMatchesState> {
     if (index + 1 < pages.length) {
       return emit(MatchesSuccess(leagueMatchesEntity: pages[++index]));
     }
-    final result = await _getMoreLeagueMatchesUseCase.execute(
-      pageUrl: pages[index].nextPage!,
-    );
+    final pageUrl = pages[index].nextPage;
+    if (pageUrl == null) {
+      endNext = true;
+      return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
+    }
+    final result = await _getMoreLeagueMatchesUseCase.execute(pageUrl: pageUrl);
+    if (isClosed) return;
     result.fold((l) => emit(NextMatchesFailure(errorMess: l.errorMessage)), (
       r,
     ) {
-      if (r.nextPage == null) {
-        endNext = true;
-        return emit(MatchesSuccess(leagueMatchesEntity: pages[index]));
-      }
       pages.add(r);
       index++;
+      if (r.nextPage == null) endNext = true;
       emit(MatchesSuccess(leagueMatchesEntity: r));
     });
   }

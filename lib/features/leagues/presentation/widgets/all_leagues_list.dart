@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/core/widgets/custom_loading_widget.dart';
 import 'package:live_score_app/shard/entities/league_entity.dart';
@@ -15,6 +16,16 @@ class AllLeaguesList extends StatelessWidget {
       builder: (context, state) {
         if (state is AllLeaguesSuccess) {
           final List<LeagueEntity> leaguesList = state.leaguesList;
+          if (leaguesList.isEmpty) {
+            return SliverFillRemaining(
+              child: Center(
+                child: Text(
+                  'No Leagues Available',
+                  style: AppStyles.body14(context),
+                ),
+              ),
+            );
+          }
           return SliverList(
             delegate: SliverChildBuilderDelegate(
               childCount: leaguesList.length,

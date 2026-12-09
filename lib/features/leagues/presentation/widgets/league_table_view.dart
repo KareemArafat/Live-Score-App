@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/responsive_helpers/size_helper_extensions.dart';
+import 'package:live_score_app/core/theme/app_styles.dart';
 import 'package:live_score_app/core/widgets/custom_error_widget.dart';
 import 'package:live_score_app/features/leagues/presentation/manager/league_table_cubit/league_table_cubit.dart';
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
@@ -29,20 +30,26 @@ class _LeagueTableViewState extends State<LeagueTableView>
     super.initState();
   }
 
-  void setSeasonsList(List seasons) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<LeagueEntityProvider>().setSeasons(seasons);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return BlocBuilder<LeagueTableCubit, LeagueTableState>(
+    return BlocConsumer<LeagueTableCubit, LeagueTableState>(
+      listener: (context, state) {
+        if (state is TableSuccess) {
+          context.read<LeagueEntityProvider>().setSeasons(state.table.seasons);
+        }
+      },
       builder: (context, state) {
         if (state is TableSuccess) {
-          setSeasonsList(state.table.seasons);
           final tableList = state.table.rows;
+          if (tableList.isEmpty) {
+            return Center(
+              child: Text(
+                'No Table Available',
+                style: AppStyles.body14(context),
+              ),
+            );
+          }
           return ListView.builder(
             padding: EdgeInsets.only(top: context.h(24)),
             itemCount: tableList.length + 1,
@@ -58,7 +65,7 @@ class _LeagueTableViewState extends State<LeagueTableView>
             errorMess: state.errorMess,
             onPressed: () => cubit.getLeagueTable(
               leagueId: leagueEntity.leagueId,
-              season: leagueEntity.seasonNum,
+              season: cubit.season,
             ),
           );
         } else {

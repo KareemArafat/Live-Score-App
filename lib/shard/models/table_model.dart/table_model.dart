@@ -5,9 +5,9 @@ import 'package:live_score_app/shard/models/table_model.dart/standing.dart';
 class TableModel extends TableEntity {
   TableModel({required this.standings, required this.seasonsFilter})
     : super(
-        rows: standings[0].rows,
+        rows: standings.isEmpty ? [] : standings[0].rows,
         seasons: seasonsFilter,
-        currentSeason: standings[0].seasonNum ?? 0,
+        currentSeason: standings.isEmpty ? 0 : standings[0].seasonNum ?? 0,
       );
   final List<Standing> standings;
   final List<SeasonsFilter> seasonsFilter;

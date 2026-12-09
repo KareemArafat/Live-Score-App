@@ -16,6 +16,8 @@ class LeaguePlayersStatsCubit extends Cubit<LeaguePlayersStatsState> {
       leagueId: leagueId,
     );
 
+    if (isClosed) return;
+
     result.fold(
       (l) => emit(StatsFailure(errorMess: l.errorMessage)),
       (r) => emit(StatsSuccess(playersStats: r)),

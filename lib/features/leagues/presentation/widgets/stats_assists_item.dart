@@ -22,7 +22,7 @@ class StatsAssistsItem extends StatelessWidget {
             child: Text(rank.toString(), style: AppStyles.body12(context)),
           ),
           SizedBox(width: context.w(6)),
-          PlayerImage(image: player.playerImage, size: context.rMin(15)),
+          PlayerImage(image: player.playerImage, size: context.rMin(30)),
           SizedBox(width: context.w(6)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,7 +37,7 @@ class StatsAssistsItem extends StatelessWidget {
               Row(
                 children: [
                   TeamImage(image: player.teamLogo, size: context.rMin(10)),
-                  SizedBox(width: context.w(2)),
+                  SizedBox(width: context.w(6)),
                   Text(player.teamName, style: AppStyles.grayBody10(context)),
                 ],
               ),

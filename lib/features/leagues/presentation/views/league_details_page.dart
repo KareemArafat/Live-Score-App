@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_score_app/core/utils/service_locator.dart';
@@ -68,6 +69,7 @@ class LeagueEntityProvider extends ChangeNotifier {
   LeagueEntityProvider(this.leagueEntity);
 
   void setSeasons(List seasonsList) {
+    if (listEquals(seasons, seasonsList)) return;
     seasons = seasonsList;
     notifyListeners();
   }

@@ -8,25 +8,26 @@ import 'package:live_score_app/features/leagues/presentation/manager/league_tabl
 import 'package:live_score_app/features/leagues/presentation/views/league_details_page.dart';
 import 'package:live_score_app/shard/entities/table_entity.dart';
 
-class LeagueSeason extends StatefulWidget {
+class LeagueSeason extends StatelessWidget {
   const LeagueSeason({super.key});
-
-  @override
-  State<LeagueSeason> createState() => _LeagueSeasonState();
-}
-
-class _LeagueSeasonState extends State<LeagueSeason> {
-  SeasonEntity? selectedSeason;
 
   @override
   Widget build(BuildContext context) {
     final leagueProvider = context.watch<LeagueEntityProvider>();
+    final tableCubit = context.watch<LeagueTableCubit>();
+    final seasons = leagueProvider.seasons;
+    SeasonEntity? selectedSeason;
+    if (seasons != null) {
+      for (final season in seasons) {
+        if (season.num == tableCubit.season) selectedSeason = season;
+      }
+    }
 
     return DropdownButtonHideUnderline(
       child: DropdownButton2<SeasonEntity>(
         value: selectedSeason,
-        hint: Text('2026/2027', style: AppStyles.body12(context)),
-        items: leagueProvider.seasons?.map((season) {
+        hint: Text('', style: AppStyles.body12(context)),
+        items: seasons?.map((season) {
           return DropdownMenuItem<SeasonEntity>(
             value: season,
             child: Text(season.name, style: AppStyles.body12(context)),
@@ -34,13 +35,10 @@ class _LeagueSeasonState extends State<LeagueSeason> {
         }).toList(),
         onChanged: (value) {
           if (value != null && value != selectedSeason) {
-            setState(() {
-              selectedSeason = value;
-              BlocProvider.of<LeagueTableCubit>(context).getLeagueTable(
-                leagueId: leagueProvider.leagueEntity.leagueId,
-                season: value.num,
-              );
-            });
+            BlocProvider.of<LeagueTableCubit>(context).getLeagueTable(
+              leagueId: leagueProvider.leagueEntity.leagueId,
+              season: value.num,
+            );
           }
         },
         buttonStyleData: ButtonStyleData(
@@ -49,7 +47,6 @@ class _LeagueSeasonState extends State<LeagueSeason> {
             horizontal: context.w(8),
             vertical: context.h(2),
           ),
-
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(25),
             gradient: AppColors.blueGradient,
